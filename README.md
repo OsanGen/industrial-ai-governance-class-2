@@ -1,6 +1,6 @@
 # Class 2 · Industrial AI Governance
 
-Open [the presentation](index.html) in a browser. Keep the extracted folder together. The lesson, illustrations, diagrams and fonts work offline.
+Open the [live presentation](https://osangen.github.io/industrial-ai-governance-class-2/) in a browser. For offline use, download and extract this repository, then open `index.html` with the folder contents together.
 
 ## Present the lesson
 
