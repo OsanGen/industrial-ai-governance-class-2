@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Class 2 · Industrial AI Governance</title>
+  <style>@@FONT_RULES@@</style>
+  <link rel="stylesheet" href="deck.css">
+  <script defer src="presenter.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5h5.5c1.5 0 2.7.5 3.5 1.5.8-1 2-1.5 3.5-1.5H21v14h-5.5c-1.5 0-2.7.5-3.5 1.5-.8-1-2-1.5-3.5-1.5H3zM12 6v14"/></symbol>
+    <symbol id="i-index" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="14" width="5" height="5" rx="1"/><path d="M12 6.5h9M12 16.5h9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-diagram" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/></symbol>
+    <symbol id="i-cue" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="m4 6-.2 5 5-1M4 11a8 8 0 1 1 1.4 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m13 6-6 6 6 6m-6-6h13"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m11 6 6 6-6 6m6-6H4"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header class="topbar player-ui">
+    <div class="course"><svg class="icon course-mark" aria-hidden="true"><use href="#i-book"/></svg>
+      <span class="course-name">Industrial AI Governance</span><span class="course-class">Class 2</span></div>
+    <div class="session-tools">
+      <div id="pacing" class="pacing" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span id="pacing-label"></span><time id="remaining" hidden></time>
+        <button id="restart-clock" class="quiet" hidden>Restart clock</button></div>
+      <label class="picker"><svg class="icon" aria-hidden="true"><use href="#i-index"/></svg><span>Slides</span>
+        <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+        <select id="jump" aria-label="Jump to a slide">@@OPTIONS@@</select></label>
+    </div>
+  </header>
+
+  <main id="workspace" aria-label="Class 2 presentation">
+    <div id="deck">
+@@SLIDES@@
+    </div>
+  </main>
+
+  <nav class="controls player-ui" aria-label="Presentation controls">
+    <div class="position"><span id="position-label">Carryover A1</span><span id="position-count">1 / 21</span></div>
+    <div class="teaching-tools">
+      <button id="diagram" title="Show the teaching diagram (D)" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-diagram"/></svg><span>Diagram</span></button>
+      <button id="cue" title="Advance emphasis (Space or C)"><svg class="icon" aria-hidden="true"><use href="#i-cue"/></svg><span id="cue-label">Cue 1 of 2</span></button>
+      <button id="replay" class="icon-button" title="Replay cues (R)" aria-label="Replay cues"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button>
+    </div>
+    <div class="movement">
+      <button id="previous" class="icon-button" title="Previous slide (Left arrow)" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button id="next" class="primary" title="Advance (Right arrow)"><span id="next-label">Next slide</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <button id="full" class="icon-button" aria-label="Enter full screen" title="Full screen (F)"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg></button>
+    </div>
+  </nav>
+
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <header class="figure-heading"><div><p id="figure-context"></p><h2 id="figure-title"></h2></div>
+      <button id="close-figure" class="icon-button" aria-label="Close diagram" title="Close (Escape)" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div id="figure-viewport" tabindex="0" aria-label="Teaching diagram"><div id="figure"></div></div>
+    <ul id="observations" hidden>@@QUESTIONS@@</ul>
+    <footer class="figure-controls">
+      <button id="zoom-figure" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span>Actual size</span></button>
+      <div id="review-controls" hidden>
+        <button id="review-back"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span>Back</span></button>
+        <button id="review-next" class="primary"><span></span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </footer>
+  </dialog>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <template id="fallback-label">@@FALLBACK_LABEL@@</template>
+  <script type="application/json" id="deck-config">@@CONFIG@@</script>
+@@DIAGRAMS@@
+</body>
+</html>

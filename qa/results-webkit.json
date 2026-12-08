@@ -1,0 +1,460 @@
+{
+  "engine": "webkit",
+  "entry": "index.html",
+  "screens": [
+    {
+      "id": "SPC-L01-CARRY-A1",
+      "textCount": 19,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SPC-L01-CARRY-A2",
+      "textCount": 15,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3",
+      "textCount": 16,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-01",
+      "textCount": 9,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-02",
+      "textCount": 13,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-03",
+      "textCount": 19,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-04",
+      "textCount": 25,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-05",
+      "textCount": 16,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-06",
+      "textCount": 9,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-07",
+      "textCount": 12,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-08",
+      "textCount": 18,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-09",
+      "textCount": 11,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-10",
+      "textCount": 12,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-11",
+      "textCount": 11,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-12",
+      "textCount": 18,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-13",
+      "textCount": 27,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-14",
+      "textCount": 12,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-15",
+      "textCount": 11,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-16",
+      "textCount": 13,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-17",
+      "textCount": 20,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SLD-L02-18",
+      "textCount": 31,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SPC-L01-CARRY-A1",
+      "textCount": 19,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SPC-L01-CARRY-A2",
+      "textCount": 15,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3",
+      "textCount": 16,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-01",
+      "textCount": 9,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-02",
+      "textCount": 13,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-03",
+      "textCount": 19,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-04",
+      "textCount": 25,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-05",
+      "textCount": 16,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-06",
+      "textCount": 9,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-07",
+      "textCount": 12,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-08",
+      "textCount": 18,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-09",
+      "textCount": 11,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-10",
+      "textCount": 12,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-11",
+      "textCount": 11,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-12",
+      "textCount": 18,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-13",
+      "textCount": 27,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-14",
+      "textCount": 12,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-15",
+      "textCount": 11,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-16",
+      "textCount": 13,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-17",
+      "textCount": 20,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SLD-L02-18",
+      "textCount": 31,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SPC-L01-CARRY-A1",
+      "textCount": 19,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SPC-L01-CARRY-A2",
+      "textCount": 15,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3",
+      "textCount": 16,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-01",
+      "textCount": 9,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-02",
+      "textCount": 13,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-03",
+      "textCount": 19,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-04",
+      "textCount": 25,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-05",
+      "textCount": 16,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-06",
+      "textCount": 9,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-07",
+      "textCount": 12,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-08",
+      "textCount": 18,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-09",
+      "textCount": 11,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-10",
+      "textCount": 12,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-11",
+      "textCount": 11,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-12",
+      "textCount": 18,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-13",
+      "textCount": 27,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-14",
+      "textCount": 12,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-15",
+      "textCount": 11,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-16",
+      "textCount": 13,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-17",
+      "textCount": 20,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SLD-L02-18",
+      "textCount": 31,
+      "problems": [],
+      "view": "390x844"
+    }
+  ],
+  "interactionChecks": [
+    {
+      "check": "Launch opens the first carryover screen",
+      "pass": true
+    },
+    {
+      "check": "Backward and forward navigation restore static copy",
+      "pass": true
+    },
+    {
+      "check": "Slide 15 opens the labeled static scenario",
+      "pass": true
+    },
+    {
+      "check": "Static review displays the two evidence states",
+      "pass": true
+    },
+    {
+      "check": "Review continues to slide 16",
+      "pass": true
+    },
+    {
+      "check": "Browser Back returns to slide 15",
+      "pass": true
+    },
+    {
+      "check": "Role assignment begins the 30-minute activity",
+      "pass": true
+    },
+    {
+      "check": "Slide 18 continues the remaining 27 minutes",
+      "pass": true
+    },
+    {
+      "check": "Returning to roles does not reset the clock",
+      "pass": true
+    },
+    {
+      "check": "Reload retains the running activity",
+      "pass": true
+    },
+    {
+      "check": "Timer expiry leaves the activity on screen",
+      "pass": true
+    },
+    {
+      "check": "Closing returns to the assignment on slide 6",
+      "pass": true
+    },
+    {
+      "check": "Keyboard focus is visible on the controls",
+      "pass": true
+    },
+    {
+      "check": "Print view includes all 21 screens",
+      "pass": true
+    },
+    {
+      "check": "Script-free reading view exposes the full lesson copy",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "browserVersion": "27.2",
+  "fonts": [
+    [
+      "Inter",
+      "loaded"
+    ],
+    [
+      "Sora",
+      "loaded"
+    ]
+  ],
+  "cuesChecked": 42,
+  "status": "PASS"
+}
