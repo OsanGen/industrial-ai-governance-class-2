@@ -54,6 +54,11 @@
       "SPC-L01-CARRY-A2": 12,
       "SPC-L01-CARRY-A3": 8
     },
+    "carryoverActivity": {
+      "label": "Activity download",
+      "title": "Stop the Line · r005 student activity",
+      "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/"
+    },
     "aliases": {
       "SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"
     },

@@ -89,7 +89,9 @@ def reading_navigation(pages, closing_pages, handouts, aliases):
         controls = []
         handout = next((item for item in handouts if item["phase"] == phase), None)
         if handout:
-            controls.append(f'<a class="reading-handout" href="{handout["href"]}" target="_blank" rel="noopener">Learner handout</a>')
+            label = escape(handout.get("label", "Learner handout"))
+            href = escape(handout["href"], quote=True)
+            controls.append(f'<a class="reading-handout" href="{href}" target="_blank" rel="noopener">{label}</a>')
         for label, target in (("Previous", previous), ("Next", following)):
             controls.append(f'<a href="#{target}">{label}</a>' if target else f'<span aria-disabled="true">{label}</span>')
         variant = " closing-nav" if closing else ""
@@ -140,6 +142,9 @@ def render(root, lesson, handouts):
     chapters = teaching_pages(root, lesson)
     sections = [("Opening", opening_pages(root, machine)), *ordered_sections(lesson, case, machine, chapters)]
     config = dict(lesson.player)
+    activity = config.get("carryoverActivity")
+    if activity:
+        handouts = [dict(activity, phase=item["phase"]) if 1 <= item["phase"] <= 3 else item for item in handouts]
     config["handouts"] = handouts
     config["demoFrom"] = chapters[config["demoFrom"]][-1].id
     config["closingPages"] = [page.id for page in chapters[config["closingTarget"]]]

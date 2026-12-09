@@ -16,6 +16,12 @@ The two opening pages build on the published r004 deck at `492ef1951d373ab742360
 
 The 63-stop deck includes opening guidance for the cover and agenda and maps the following 61 stops to their supplied scripts. The hosted viewer decrypts those scripts in the instructor’s browser. Notes follow slide navigation through a same-origin browser channel. A standalone instructor viewer supports manual navigation. Phones open the feature from Tools.
 
+## r005 carryover
+
+The rendered comparison verifies six updated carryover pages and the same illustrations, slide order and closing stops. The two current opening pages remain part of the 63-stop deck. The student link on all ten carryover pages points to the existing r005 download site. Its Markdown matches the supplied ZIP byte for byte. [Activity download](https://stop-the-line-activity.oscarsangenai.chatgpt.site/)
+
+The authoring tests and the desktop and compact browser checks passed in Chromium and WebKit. The private Markdown and JSON agree on the nine changed scripts. The other 52 entries and the Lesson 2 artifact fields match the prior notes. The hosted notes asset uses the existing instructor key. The activity still needs a target-model facilitation trial and classroom timing validation.
+
 ## Diagram corrections
 
 | Fix | Stops | Result | Evidence |

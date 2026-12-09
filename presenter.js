@@ -62,12 +62,15 @@
     clearInterval(clockInterval);
     const source = current.dataset.source || current.id;
     const isActivity = config.activityScreens.includes(source);
-    const carryover = Number(current.dataset.minutes) || config.carryoverMinutes[source] || config.carryoverMinutes[index];
-    byId("pacing").hidden = !carryover && !isActivity;
+    const phase = Number(current.dataset.learnerPhase);
+    const useChatPacing = config.carryoverActivity && phase >= 1 && phase <= 3;
+    const minutesOnSlide = useChatPacing ? 0
+      : Number(current.dataset.minutes) || config.carryoverMinutes[source] || config.carryoverMinutes[index];
+    byId("pacing").hidden = !minutesOnSlide && !isActivity;
     byId("remaining").hidden = !isActivity;
     byId("restart-clock").hidden = true;
     if (!isActivity) {
-      byId("pacing-label").textContent = carryover ? carryover + " min" : "";
+      byId("pacing-label").textContent = minutesOnSlide ? minutesOnSlide + " min" : "";
       return;
     }
     const minutes = source === roles ? totalMinutes : totalMinutes - config.rounds[0];
@@ -133,6 +136,7 @@
     if (handoutLink && handout) {
       handoutLink.href = handout.href;
       handoutLink.title = handout.title;
+      handoutLink.textContent = handout.label || "Learner handout";
     }
     const demo = current.classList.contains("factory-step");
     const opening = current.classList.contains("opening-slide");

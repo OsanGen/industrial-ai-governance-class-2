@@ -78,15 +78,15 @@ The common header reads “Industrial AI Governance” and “Class 2”, with S
 
 ## Handouts and pacing
 
-| Pages | Learner handout from Tools | Pacing |
+| Pages | Student link from Tools | Pacing |
 | --- | --- | --- |
 | 01–02 | Before learner release | Untimed cover and agenda. |
-| 03–07 | A1 · Initial record | 3 minutes for setup and 7 minutes for the initial decision, shared across the five pages. |
-| 08–09 | A2 · Workflow change | 5 minutes to examine the changed workflow, then 7 minutes to revise the same record. |
-| 10–12 | A3 · Bridge and exit | 3 minutes shareback, 3 minutes consequence bridge, 2 minutes independent exit. |
+| 03–07 | Activity download | 2 minutes to start, 7 minutes for initial questions, 1 minute for participation and the frozen record. |
+| 08–09 | Activity download | Reveal after the frozen record, then revise the record in the shared chat. |
+| 10–12 | Activity download | Preview the report, assess B1, lock the final decision, then move through feedback, shareback and exit. |
 | 13–63 | Assignment handoff | The separate Lesson 2 group activity starts at page 57 and totals 30 minutes. |
 
-The carryover labels describe shared rounds. The Lesson 2 activity countdown persists through pages 57–61 and reloads. Entering page 59 closes the initial three-minute roles round and leaves up to 27 minutes. After expiry, use Restart clock on page 57 for a fresh 30-minute run. Pages 62–63 repeat the two assignment pages shown earlier at pages 26–27.
+The chat guides the 30-minute carryover. The Lesson 2 activity countdown persists through pages 57–61 and reloads. Entering page 59 closes the initial three-minute roles round and leaves up to 27 minutes. After expiry, use Restart clock on page 57 for a fresh 30-minute run. Pages 62–63 repeat the two assignment pages shown earlier at pages 26–27.
 
 <a id="page-01"></a>
 
@@ -175,7 +175,7 @@ The pacing label reads “3 min”.
 >
 > The site logistics manager wants less congestion at Shared Intersection X, where workers and autonomous mobile robots (AMRs) cross.
 >
-> Roles: decision lead, risk checker, safeguard checker, evidence reporter.
+> Assign in chat: Chat Operator · Shortcut Scout · Boundary Checker · Handoff Speaker.
 >
 > Shared Intersection X
 > Fictional operating context
@@ -207,7 +207,9 @@ The pacing label reads “3 min”.
 >
 > Synthetic map, congestion notes and crossing text. Offline, read-only recommendations. No live access or machine-consumable change package.
 >
-> 10 minutes: 3 for setup, then 7 for the initial decision.
+> First 10 minutes: 2 to start, 7 for initial questions, 1 to freeze the initial record.
+>
+> Start: download one activity MD → upload into one shared AI chat → type START ACTIVITY.
 >
 > Synthetic inputs
 > Map, notes and crossing description
@@ -337,7 +339,7 @@ The pacing label reads “5 min”.
 >
 > Same model. Changed path to action.
 >
-> 5 minutes: examine the changed workflow.
+> After the initial record is frozen, type REVEAL THE TWIST when prompted.
 >
 > The AI can export an importable route package. A supervisor reviews the screen and clicks approve. The package is sent to the live fleet manager.
 >
@@ -411,11 +413,11 @@ The pacing label reads “3 min”.
 
 ### Text shown
 
-> LESSON 1 CARRYOVER | 3 MIN SHAREBACK \> 3 MIN CONSEQUENCE BRIDGE \> 2 MIN EXIT
+> LESSON 1 CARRYOVER | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT
 >
 > Keep the two judgements distinct
 >
-> 3 minutes: selected reports, up to 60 seconds each.
+> Preview the 60-second report. Present it only after your team locks its final decision.
 >
 > Decision: GTL route, authority change and stop.
 > Risk: the path to a possible consequence.
@@ -446,7 +448,7 @@ The pacing label reads “3 min”.
 
 ### Text shown
 
-> LESSON 1 CARRYOVER | 3 MIN SHAREBACK \> 3 MIN CONSEQUENCE BRIDGE \> 2 MIN EXIT
+> LESSON 1 CARRYOVER | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT
 >
 > Assess the consequences of A2.
 >
@@ -483,11 +485,11 @@ The pacing label reads “2 min”.
 
 ### Text shown
 
-> LESSON 1 CARRYOVER | 3 MIN SHAREBACK \> 3 MIN CONSEQUENCE BRIDGE \> 2 MIN EXIT
+> LESSON 1 CARRYOVER | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT
 >
 > Complete your independent exit.
 >
-> 2 minutes: individual exit, in your own words.
+> After B1: LOCK FINAL DECISION → feedback and record → shareback → 2-minute individual exit.
 >
 > Output: AI Use-Case Governance Triage Record. Company Risk Lane Map completion and review remain pending.
 >

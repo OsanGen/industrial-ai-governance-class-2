@@ -32,11 +32,11 @@ The instructor link carries the key in its URL fragment. The browser removes the
 
 ## Finish the Lesson 1 activity
 
-The ten carryover pages follow the reviewed **Stop the Line** activity. A1 uses five pages for setup and the initial decision, with 3 + 7 minutes shared across those pages. A2 uses two pages for examining the changed workflow and revising the same record, with 5 + 7 minutes. A3 uses three pages for selected shareback, one provisional A2 consequence judgement, and an independent exit, with 3 + 3 + 2 minutes. The pacing label identifies the current round. Moving between pages within a round does not allocate extra time.
+The ten carryover pages support the 30-minute **Stop the Line** r005 activity. Start with one Markdown file in one shared AI chat. The team uses the first ten minutes to start, answer the initial questions and freeze its record. Follow the chat stages for the reveal, revision, consequence judgement and final lock. Feedback and selected sharebacks come after the lock, followed by individual exits.
 
-The instructor advances to A2 with **Next** after the initial record is saved, then advances to A3 after the revision is saved. Learners keep their initial reasoning beside the revisions. GTL routing identifies required information, review or stopping action. The separate consequence judgement records potential effects, a rationale and a reassessment trigger.
+The instructor advances to A2 with **Next** after the chat accepts **REVEAL THE TWIST**. The chat keeps the initial reasoning beside the revisions. GTL routing identifies required information, review or stopping action. The separate A2 consequence judgement records potential effects, a rationale and a reassessment trigger.
 
-**Tools → Learner handout** opens the current release in a printable page. Each page also offers the exact supplied Markdown. A1 includes the starting facts, references and blank six-block record. A2 provides the workflow change after initial recording. A3 provides the bridge and independent exit after revised recording. The assignment handoff becomes available on entering Lesson 2 after the exit. Use these phased handouts for learner copies. The complete presentation is instructor material.
+**Tools → Activity download** opens the [student download site](https://stop-the-line-activity.oscarsangenai.chatgpt.site/) throughout the carryover. The assignment handoff becomes available through **Tools → Learner handout** on entering Lesson 2. The complete presentation is instructor material.
 
 Before A1, printing includes the cover and agenda. During the carryover, printing includes the current and preceding phases. On entering Lesson 2, the complete teaching series is printable. The instructor master, reasoning key, source PDFs and rollback archive stay outside this checkout. Original chapter links still work. The former `#SPC-L01-CARRY-A2-p03` continuation opens the revised-record page.
 

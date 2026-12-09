@@ -242,12 +242,16 @@ async function main() {
       await releasePage.emulateMedia({media:"screen"});
       await releasePage.locator("#next").click();
       behavioral(await releasePage.locator("#SPC-L01-CARRY-A1").isVisible() &&
-        (await releasePage.locator("#learner-handout").getAttribute("href")).endsWith(config.handouts[0].href),
-        "Next from the agenda enters the original A1 release");
+        await releasePage.locator("#learner-handout").getAttribute("href") === config.carryoverActivity.href,
+        "Next from the agenda exposes the shared r005 activity download");
       for(const [id,phase] of [["SPC-L01-CARRY-A1",1],["SPC-L01-CARRY-A2",2],["SPC-L01-CARRY-A3",3],["SLD-L02-01",4]]) {
         await releasePage.locator("#jump").selectOption(id);
-        behavioral((await releasePage.locator("#learner-handout").getAttribute("href")).endsWith(config.handouts[phase-1].href),
-          "The released learner handout matches phase "+phase);
+        const learnerLink = releasePage.locator("#learner-handout");
+        const expected = phase < 4 ? config.carryoverActivity : {href:"handouts/assignment.html", label:"Learner handout"};
+        behavioral((await learnerLink.getAttribute("href")).endsWith(expected.href) &&
+          await learnerLink.textContent() === expected.label &&
+          (phase === 4 || await releasePage.locator("#pacing").isHidden()),
+          "The activity link and pacing match phase " + phase);
         await releasePage.emulateMedia({media:"print"});
         const visible=await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>Number(el.dataset.learnerPhase)));
         behavioral(visible.length>0&&visible.every(value=>value<=phase),"Print excludes later unreleased material in phase "+phase);
@@ -272,7 +276,7 @@ async function main() {
         await releasePage.locator("#next").click();
       }
       behavioral(JSON.stringify(phases)===JSON.stringify(["SPC-L01-CARRY-A3","SPC-L01-CARRY-A3-p02","SPC-L01-CARRY-A3-p03"]),
-        "A3 proceeds through selected shareback, one consequence judgement and independent exit");
+        "A3 keeps its report preview, consequence assessment and final lock pages in order");
     } finally {await releasePage.close();}
 
     await page.setViewportSize({width:1280,height:800});
