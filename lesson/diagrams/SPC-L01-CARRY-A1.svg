@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A1-figure-title SPC-L01-CARRY-A1-figure-desc"><title id="SPC-L01-CARRY-A1-figure-title">L01 carryover: the starting study</title><desc id="SPC-L01-CARRY-A1-figure-desc">A stationary warehouse illustration sits inside an offline synthetic study boundary. A live fleet remains disconnected.</desc>
+<rect id="SPC-L01-CARRY-A1-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A1-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SPC-L01-CARRY-A1-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">L01 carryover: the starting study</text>
+</g>
+<g id="SPC-L01-CARRY-A1-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">The illustrated setting is context. The classroom assistant has no live connection.</text>
+</g>
+<rect id="SPC-L01-CARRY-A1-shape-004" x="58" y="154" width="726" height="438" rx="24" fill="none" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<rect id="SPC-L01-CARRY-A1-shape-005" x="84" y="178" width="214" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A1-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+<text x="191.0" y="202.74" text-anchor="middle">Synthetic inputs</text>
+</g>
+<rect id="SPC-L01-CARRY-A1-shape-007" x="314" y="178" width="204" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A1-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+<text x="416.0" y="202.74" text-anchor="middle">Offline review</text>
+</g>
+<image id="SPC-L01-CARRY-A1-raster-009" href="../../assets/spc_l02_20261208_r001__stk_001_l01_aisle.png" x="66" y="220" width="700" height="350" preserveAspectRatio="xMidYMid meet" />
+<rect id="SPC-L01-CARRY-A1-shape-010" x="880" y="270" width="334" height="150" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SPC-L01-CARRY-A1-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<text x="900" y="314.04" text-anchor="start">Live fleet</text>
+</g>
+<g id="SPC-L01-CARRY-A1-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="20" font-weight="400">
+<text x="900" y="352.76" text-anchor="start">No read or write path</text>
+</g>
+<polyline id="SPC-L01-CARRY-A1-connector-013" points="798,346 850,346" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polyline id="SPC-L01-CARRY-A1-connector-014" points="818,332 832,360" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g id="SPC-L01-CARRY-A1-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="1005.0" y="463.32" text-anchor="middle">Disconnected</text>
+</g>
+<g id="SPC-L01-CARRY-A1-text-016" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">The system boundary must stay explicit before any operational proposal is considered.</text>
+</g>
+</g></svg>

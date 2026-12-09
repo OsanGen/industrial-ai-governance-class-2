@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-16-figure-title SLD-L02-16-figure-desc"><title id="SLD-L02-16-figure-title">Interpret the blocked raw path and bounded candidate</title><desc id="SLD-L02-16-figure-desc">In this fictional scenario, continuous raw worker-facing video uploaded to a general external service is explicitly blocked. A distinct minimum-data candidate remains dashed, with destination controls to verify and evidence pending. Neither the candidate route nor its controls are approved or verified.</desc>
+<rect id="SLD-L02-16-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-16-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-16-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Two proposed paths, two evidence states</text>
+</g>
+<rect id="SLD-L02-16-shape-003" x="65" y="192" width="536" height="251" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-16-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="31" font-weight="700">
+<text x="85" y="238.83" text-anchor="start">Raw worker-facing video</text>
+</g>
+<g id="SLD-L02-16-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="25" font-weight="400">
+<text x="85" y="283.07" text-anchor="start">Continuous upload to a general</text>
+<text x="85" y="313.57" text-anchor="start">external service in this scenario</text>
+</g>
+<polyline id="SLD-L02-16-connector-006" points="121,357 542,357" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-16-connector-007" points="334,337 334,378" fill="none" stroke="#24252A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<g id="SLD-L02-16-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="325.0" y="406.46" text-anchor="middle">BLOCKED</text>
+</g>
+<rect id="SLD-L02-16-shape-009" x="677" y="192" width="536" height="251" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-16-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="30" font-weight="700">
+<text x="697" y="237.9" text-anchor="start">Bounded candidate</text>
+</g>
+<g id="SLD-L02-16-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="24" font-weight="400">
+<text x="697" y="280.92" text-anchor="start">Minimum data, named purpose and</text>
+<text x="697" y="310.20000000000005" text-anchor="start">destination controls to verify</text>
+</g>
+<rect id="SLD-L02-16-shape-012" x="678" y="496" width="535" height="86" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-16-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
+<text x="945.5" y="545.18" text-anchor="middle">Evidence pending</text>
+</g>
+<g id="SLD-L02-16-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="400">
+<text x="65" y="525.32" text-anchor="start">A blocked route and an unapproved</text>
+<text x="65" y="554.6" text-anchor="start">candidate are distinct decisions.</text>
+</g>
+</g></svg>

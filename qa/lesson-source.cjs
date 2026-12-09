@@ -1,0 +1,43 @@
+// Expected teaching copy, cue targets and diagram objects come from editable source files.
+const fs = require("node:fs");
+const path = require("node:path");
+
+module.exports = async function lessonExpectations(page, root, source) {
+  const read = file => fs.readFileSync(file, "utf8");
+  if (source !== "--local") {
+    const handoff = name => JSON.parse(read(path.join(source, "spc_l02_20261208_r002__" + name)));
+    const contract = handoff("SLIDE_CONTRACTS.json");
+    const {visual_demo, activity} = contract.handoffs;
+    return {
+      screens: contract.screens,
+      player: {demoFrom: visual_demo.from_slide, demoReturn: visual_demo.return_slide, closingTarget: activity.closing_target},
+      assets: handoff("ASSET_MANIFEST.json").assets,
+      panels: handoff("PANEL_GEOMETRY.json").panels
+    };
+  }
+  const folder = path.join(root, "lesson");
+  const manifest = JSON.parse(read(path.join(folder, "manifest.json")));
+  const fragments = manifest.sections.flatMap(section => section.slides).map(id => ({
+    id, html: read(path.join(folder, "slides", id + ".html")), svg: read(path.join(folder, "diagrams", id + ".svg"))
+  }));
+  const expected = await page.evaluate(sources => {
+    const parser = new DOMParser();
+    const screens = [], panels = [];
+    for (const {id, html, svg} of sources) {
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const article = template.content.querySelector("article");
+      const text_elements = [...article.querySelectorAll(".copy")].map(el => ({
+        element_id: el.id, text: el.textContent, font_size: parseFloat(el.style.getPropertyValue("--fs")),
+        font_family: el.classList.contains("heading") ? "Sora" : "Inter"
+      }));
+      const cues = JSON.parse(article.dataset.cues).map((target_ids, i) => ({target_ids, order: i + 1}));
+      screens.push({slide_id: id, text_elements, animation: {cues}});
+      const diagram = parser.parseFromString(svg, "image/svg+xml").documentElement;
+      const elements = [...diagram.querySelectorAll("[id]")].map(el => ({element_id: el.id}));
+      panels.push({native_elements: elements, raster_references: []});
+    }
+    return {screens, panels};
+  }, fragments);
+  return {...expected, assets: manifest.assets, player: manifest.player};
+};

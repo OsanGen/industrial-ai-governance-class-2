@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-08-figure-title SLD-L02-08-figure-desc"><title id="SLD-L02-08-figure-title">Compare raw transfer with a minimum-data candidate</title><desc id="SLD-L02-08-figure-desc">An illustrative local component source branches toward keeping raw data local and toward a separately assessed minimum-derived-data candidate. The candidate path is dashed and requires purpose, limits and evidence.</desc>
+<rect id="SLD-L02-08-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-08-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-08-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Compare the minimum information needed</text>
+</g>
+<image id="SLD-L02-08-raster-003" href="../../assets/spc_l02_20261208_r001__stk_004_l02_component.png" x="58" y="165" width="470" height="312" preserveAspectRatio="xMidYMid meet" />
+<rect id="SLD-L02-08-shape-004" x="95" y="492" width="385" height="38" rx="19" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-08-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="287.5" y="518.6" text-anchor="middle">Illustrative local source</text>
+</g>
+<rect id="SLD-L02-08-shape-006" x="655" y="163" width="555" height="164" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-08-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<text x="675" y="207.97" text-anchor="start">Raw data</text>
+</g>
+<g id="SLD-L02-08-text-008" fill="#5A626D" font-family="Inter, sans-serif" font-size="23" font-weight="400">
+<text x="675" y="249.76999999999998" text-anchor="start">Keep local unless a justified path is</text>
+<text x="675" y="277.83" text-anchor="start">supported</text>
+</g>
+<rect id="SLD-L02-08-shape-009" x="655" y="397" width="555" height="177" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-08-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<text x="675" y="441.97" text-anchor="start">Minimum derived data</text>
+</g>
+<g id="SLD-L02-08-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="23" font-weight="400">
+<text x="675" y="483.77" text-anchor="start">Candidate transfer: purpose, limits and</text>
+<text x="675" y="511.83" text-anchor="start">evidence required</text>
+</g>
+<polyline id="SLD-L02-08-connector-012" points="497,299 590,299 590,245 640,245" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-08-arrowhead-013" points="640,245 631.2241743810963,249.79425538604204 631.2241743810963,240.20574461395796" fill="#24252A" />
+<polyline id="SLD-L02-08-connector-014" points="497,350 590,350 590,483 640,483" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SLD-L02-08-arrowhead-015" points="640,483 631.2241743810963,487.79425538604204 631.2241743810963,478.20574461395796" fill="#24252A" />
+<g id="SLD-L02-08-text-016" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">Less data does not automatically mean non-sensitive data. Check what can still be inferred.</text>
+</g>
+</g></svg>

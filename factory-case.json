@@ -5,35 +5,40 @@
       "title": "What Leaves the Factory?",
       "brief": "You’re the data steward for a fictional quality and worker-awareness system at Meridian Precision Works.",
       "id": "VDM-L02-S01",
-      "story": "Five streams meet at one inspection cell. Follow the production camera from a worker-facing frame to an occupancy event."
+      "story": "Five streams meet at one inspection cell. Follow the production camera from a worker-facing frame to an occupancy event.",
+      "view": "cell"
     },
     {
       "tab": "Exposure",
       "title": "What can this stream reveal?",
       "brief": "Compare the original record with a smaller representation. Watch which details disappear and what can still be inferred.",
       "id": "VDM-L02-S02",
-      "story": "A full camera frame reveals faces and the floor plan. A zone event retains presence and time. Repeated events can still reveal shift patterns."
+      "story": "A full camera frame reveals faces and the floor plan. A zone event retains presence and time. Repeated events can still reveal shift patterns.",
+      "view": "exposure"
     },
     {
       "tab": "Routing",
       "title": "Where should each stream go?",
       "brief": "Four processing boundaries are available. You can change any representation or proposed route.",
       "id": "VDM-L02-S03",
-      "story": "Keep raw camera footage at the factory edge. A spindle health feature is a candidate for controlled cloud processing once the destination and controls are verified."
+      "story": "Keep raw camera footage at the factory edge. A spindle health feature is a candidate for controlled cloud processing once the destination and controls are verified.",
+      "view": "routing"
     },
     {
       "tab": "Retention",
       "title": "How many records could persist?",
       "brief": "Explore how the retention window changes the amount held and the controls each route needs.",
       "id": "VDM-L02-S04",
-      "story": "One hypothetical sample per hour adds 24 records per store each day. After seven days, the store holds 168. Backups and support logs can extend that history."
+      "story": "One hypothetical sample per hour adds 24 records per store each day. After seven days, the store holds 168. Backups and support logs can extend that history.",
+      "view": "retention"
     },
     {
       "tab": "Triage matrix",
       "title": "Review the telemetry triage matrix",
       "brief": "Carry one decision, risk, safeguard and evidence question into the slide 16 discussion.",
       "id": "VDM-L02-S05",
-      "story": "Five proposed routes lead to a group decision. The cloud proposals still need evidence of who can access the data and how every retained copy is deleted."
+      "story": "Five proposed routes lead to a group decision. The cloud proposals still need evidence of who can access the data and how every retained copy is deleted.",
+      "view": "matrix"
     }
   ],
   "streams": {

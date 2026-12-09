@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-06-figure-title SLD-L02-06-figure-desc"><title id="SLD-L02-06-figure-title">Assignment evidence connects the L01 map to the L02 matrix</title><desc id="SLD-L02-06-figure-desc">The L01 Risk Lane Map connects to the L02 Telemetry Triage Matrix, then to a versioned team record. Gaps and ownership travel with the team use case.</desc>
+<rect id="SLD-L02-06-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-06-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-06-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Evidence compounds across lessons</text>
+</g>
+<rect id="SLD-L02-06-shape-003" x="70" y="194" width="230" height="38" rx="19" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-06-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="185.0" y="220.6" text-anchor="middle">L01</text>
+</g>
+<rect id="SLD-L02-06-shape-005" x="70" y="258" width="340" height="222" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-06-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<text x="90" y="302.97" text-anchor="start">Risk Lane Map</text>
+</g>
+<g id="SLD-L02-06-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="90" y="343.84" text-anchor="start">Bound the use case</text>
+</g>
+<polyline id="SLD-L02-06-connector-008" points="424,370 466,370" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-06-arrowhead-009" points="466,370 457.22417438109625,374.79425538604204 457.22417438109625,365.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-06-shape-010" x="480" y="194" width="230" height="38" rx="19" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-06-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="595.0" y="220.6" text-anchor="middle">L02</text>
+</g>
+<rect id="SLD-L02-06-shape-012" x="480" y="258" width="340" height="222" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-06-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<text x="500" y="302.97" text-anchor="start">Telemetry Triage</text>
+<text x="500" y="338.35" text-anchor="start">Matrix</text>
+</g>
+<g id="SLD-L02-06-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="500" y="379.21999999999997" text-anchor="start">Decide the data path</text>
+</g>
+<polyline id="SLD-L02-06-connector-015" points="834,370 876,370" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-06-arrowhead-016" points="876,370 867.2241743810963,374.79425538604204 867.2241743810963,365.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-06-shape-017" x="890" y="194" width="230" height="38" rx="19" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-06-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="1005.0" y="220.6" text-anchor="middle">Company track</text>
+</g>
+<rect id="SLD-L02-06-shape-019" x="890" y="258" width="340" height="222" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-06-text-020" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<text x="910" y="302.97" text-anchor="start">Versioned team</text>
+<text x="910" y="338.35" text-anchor="start">record</text>
+</g>
+<g id="SLD-L02-06-text-021" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="910" y="379.21999999999997" text-anchor="start">Preserve gaps and</text>
+<text x="910" y="406.05999999999995" text-anchor="start">ownership</text>
+</g>
+<g id="SLD-L02-06-text-022" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">The company team carries its selected use case forward. A worked example is not a reviewed team submission.</text>
+</g>
+</g></svg>

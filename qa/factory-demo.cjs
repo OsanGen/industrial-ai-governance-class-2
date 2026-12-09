@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {pathToFileURL} = require("node:url");
 
-async function verifyTransitions(browser, entry, behavioral) {
+async function verifyTransitions(browser, entry, behavioral, {beforeIntro, intro, cell, stepIds}) {
   const tab = await browser.newPage({viewport: {width: 1280, height: 800}, reducedMotion: "no-preference"});
   try {
     await tab.addInitScript(() => {
@@ -28,54 +28,58 @@ async function verifyTransitions(browser, entry, behavioral) {
         return transition;
       };
     });
-    await tab.goto(entry + "#SLD-L02-14");
+    const cellIsNext = stepIds[0] === cell;
+    const enterCell = () => cellIsNext ? tab.locator("#next").click() : tab.locator("#jump").selectOption(cell);
+    const leaveCell = () => cellIsNext ? tab.locator("#previous").click() : tab.locator("#jump").selectOption(intro);
+    await tab.goto(entry + "#" + beforeIntro);
     await tab.locator("#next").click();
-    const arrival = await tab.locator("#SLD-L02-15").evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
+    const arrival = await tab.locator("#" + intro).evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
     await tab.locator("#previous").click();
-    const reverse = await tab.locator("#SLD-L02-14").evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
+    const reverse = await tab.locator("#" + beforeIntro).evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
     behavioral(arrival.join(" ") === "0.2s 24px" && reverse === "-24px", "Ordinary navigation uses opposite 200 ms directional glides");
     await tab.locator("#next").click();
-    await tab.locator("#next").click();
+    await enterCell();
     await tab.waitForFunction(() => window.machineFlights[0]?.finished);
-    await tab.locator("#previous").click();
+    await leaveCell();
     await tab.waitForFunction(() => window.machineFlights[1]?.finished);
-    behavioral(await tab.evaluate(() => window.machineFlights.length === 2 && window.machineFlights.every(flight => flight.moved && flight.named) &&
-      window.machineFlights[0].to === "VDM-L02-S01" && window.machineFlights[1].to === "SLD-L02-15"), "The native inspection-machine transition completes both ways with distinct source and destination positions");
+    behavioral(await tab.evaluate(([cell, intro]) => window.machineFlights.length === 2 && window.machineFlights.every(flight => flight.moved && flight.named) &&
+      window.machineFlights[0].to === cell && window.machineFlights[1].to === intro, [cell, intro]), "The native inspection-machine transition completes both ways with distinct source and destination positions");
     await tab.evaluate(() => {
       for (const id of ["next", "previous", "next", "next"]) document.getElementById(id).click();
     });
-    await tab.locator("#VDM-L02-S02:visible").waitFor();
+    await tab.locator("#" + stepIds[1] + ":visible").waitFor();
     await tab.waitForFunction(() => window.machineFlights.every(flight => flight.finished));
-    behavioral(await tab.locator("#VDM-L02-S02").isVisible() && await tab.locator("#deck > article:visible").count() === 1, "Rapid inputs cancel stale transitions and arrive at exactly the requested screen");
+    behavioral(await tab.locator("#" + stepIds[1]).isVisible() && await tab.locator("#deck > article:visible").count() === 1, "Rapid inputs cancel stale transitions and arrive at exactly the requested screen");
     await tab.emulateMedia({reducedMotion: "reduce"});
-    await tab.locator("#jump").selectOption("SLD-L02-15");
+    await tab.locator("#jump").selectOption(intro);
     const count = await tab.evaluate(() => window.machineFlights.length);
-    await tab.locator("#next").click();
-    behavioral(await tab.evaluate(before => window.machineFlights.length === before &&
-      document.querySelector("#VDM-L02-S01").getAnimations({subtree:true}).length === 0, count), "Reduced motion cuts directly into the workbench without animating the machine or streams");
+    await enterCell();
+    behavioral(await tab.evaluate(([before, cell]) => window.machineFlights.length === before &&
+      document.getElementById(cell).getAnimations({subtree:true}).length === 0, [count, cell]), "Reduced motion cuts directly into the workbench without animating the machine or streams");
     await tab.emulateMedia({reducedMotion: "no-preference"});
     await tab.evaluate(() => { document.startViewTransition = undefined; });
-    await tab.locator("#previous").click(); await tab.locator("#next").click();
-    behavioral(await tab.locator("#VDM-L02-S01").evaluate(el => !el.hidden && el.classList.contains("enter-next")), "Browsers without native shared transitions use the ordinary glide");
+    await leaveCell(); await enterCell();
+    behavioral(await tab.locator("#" + cell).evaluate(el => !el.hidden && el.classList.contains("enter-next")), "Browsers without native shared transitions use the ordinary glide");
   } finally { await tab.close(); }
 }
 
-async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
-  await verifyTransitions(browser, entry, behavioral);
-  const keys = ["camera", "lidar", "vibration", "notes", "defects"];
-  const names = ["Production camera", "LiDAR zones", "Vibration telemetry", "Maintenance notes", "Defect images"];
-  const raw = ["Continuous video", "Spatial point cloud", "Spindle waveform", "Full work-order note", "Original defect image"];
-  const minimum = ["Zone occupancy event", "Zone entry event", "Health feature", "Redacted fault summary", "Cropped defect region"];
-  const categories = ["prohibited", "edge", "cloud", "restricted", "cloud"];
-  const labels = ["Prohibited", "Edge-only", "Controlled cloud", "Restricted", "Controlled cloud"];
-  const stepId = n => "VDM-L02-S0" + n;
-  const step = n => page.locator("#" + stepId(n) + ":visible").waitFor();
+async function verifyFactory({page, browser, entry, root, factory, player, ids, behavioral, shot}) {
+  const {streams, routes, steps} = factory;
+  const keys = Object.keys(streams);
+  const testRoutes = {camera: "prohibited", lidar: "edge", vibration: "cloud", notes: "restricted", defects: "cloud"};
+  const stepIds = steps.map(step => step.id);
+  const views = Object.fromEntries(steps.map(step => [step.view, step.id]));
+  const sequence = ids.flatMap(id => id === player.demoFrom ? [id, ...stepIds] : [id]).concat(player.closingTarget);
+  await verifyTransitions(browser, entry, behavioral, {
+    beforeIntro: ids[ids.indexOf(player.demoFrom) - 1], intro: player.demoFrom, cell: views.cell, stepIds
+  });
+  const visit = view => page.locator("#jump").selectOption(views[view]);
+  const visible = id => page.locator("#" + id + ":visible").waitFor();
   const next = () => page.locator("#next").click();
   const previous = () => page.locator("#previous").click();
   const pick = key => page.locator("#pick-" + key).click();
   const chooseForm = form => page.locator(".segmented label:has(#form-" + form + ")").click();
   const matrix = page.locator("#factory-panel .factory-matrix tbody tr");
-  const sequence = (await page.locator("#deck > article").evaluateAll(els => els.map(el => el.id))).concat("SLD-L02-06");
   const active = () => page.locator("#deck > article:visible").getAttribute("id");
   const controls = () => page.locator(".movement button").evaluateAll(buttons => buttons.map(button => {
     const {x, y, width, height} = button.getBoundingClientRect();
@@ -87,11 +91,11 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
   for (const [index, id] of sequence.entries()) {
     if (index) await next();
     await page.locator("#" + id + ":visible").waitFor();
-    forward &&= (await active()) === id && await page.locator("#position-count").innerText() === `${index + 1} / 27`;
+    forward &&= (await active()) === id && await page.locator("#position-count").innerText() === `${index + 1} / ${sequence.length}`;
     anchored &&= JSON.stringify(await controls()) === baseline;
     dialogs ||= await page.locator("dialog[open]").count() > 0;
-    if (id === stepId(5)) {
-      behavioral(await matrix.count() === 5 && (await matrix.locator(".row-source").allTextContents()).every(s => s === "Worked example") &&
+    if (id === views.matrix) {
+      behavioral(await matrix.count() === keys.length && (await matrix.locator(".row-source").allTextContents()).every(s => s === "Worked example") &&
         (await matrix.allInnerTexts()).every(s => !s.includes("Unclassified")), "Next alone produces five explicitly labeled example routes");
     }
   }
@@ -99,77 +103,77 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
   await page.reload();
   for (let index = sequence.length - 2; index >= 0; index--) {
     await previous(); await page.locator("#" + sequence[index] + ":visible").waitFor();
-    backward &&= (await active()) === sequence[index] && await page.locator("#position-count").innerText() === `${index + 1} / 27`;
+    backward &&= (await active()) === sequence[index] && await page.locator("#position-count").innerText() === `${index + 1} / ${sequence.length}`;
   }
   behavioral(forward && backward && await page.locator("#previous").isDisabled(), "The two buttons traverse every stop in both directions, including the repeated slide 6 after reload");
   behavioral(anchored && !dialogs, "Both controls stay in identical positions through the lesson and no review dialog opens");
   await page.locator("#jump").selectOption("SLD-L02-06"); await previous();
   behavioral(await active() === "SLD-L02-05", "The ordinary slide 6 still goes back to slide 5");
-  await page.locator("#jump").selectOption("SLD-L02-15"); await next(); await step(1);
-  for (const [i, key] of keys.entries()) {
+  await visit("cell");
+  for (const key of keys) {
     await pick(key);
-    behavioral(await page.locator(".stream-heading h2").innerText() === names[i] &&
-      (await page.locator(".factory-facts").innerText()).includes(raw[i]), names[i] + " exposes its collection purpose and input");
+    behavioral(await page.locator(".stream-heading h2").innerText() === streams[key].name &&
+      (await page.locator(".factory-facts").innerText()).includes(streams[key].raw.name), streams[key].name + " exposes its collection purpose and input");
   }
   behavioral(await page.locator(".observation-list li:visible").count() === 4 && await page.locator(".case-diagram svg:visible").count() === 1,
     "The production-cell screen contains the four original observations and its teaching diagram");
-  await pick("camera"); await shot("factory-1-cell"); await next(); await step(2);
-  for (const [i, key] of keys.entries()) {
+  await pick("camera"); await shot("factory-1-cell"); await visit("exposure");
+  for (const key of keys) {
     await pick(key); await chooseForm("raw");
     const original = await page.locator(".fact-pair p").allTextContents();
-    behavioral(await page.locator(".sample-record h3").innerText() === raw[i], names[i] + " exposes its raw record");
+    behavioral(await page.locator(".sample-record h3").innerText() === streams[key].raw.name, streams[key].name + " exposes its raw record");
     await chooseForm("minimum");
     const minimized = await page.locator(".fact-pair p").allTextContents();
-    behavioral(await page.locator(".sample-record h3").innerText() === minimum[i] &&
-      original.length === 2 && minimized.every((value, j) => value && value !== original[j]), names[i] + " exposes the change in direct and inferred information");
+    behavioral(await page.locator(".sample-record h3").innerText() === streams[key].minimum.name &&
+      original.length === 2 && minimized.every((value, j) => value && value !== original[j]), streams[key].name + " exposes the change in direct and inferred information");
   }
   await pick("camera"); await chooseForm("raw");
-  await shot("factory-2-exposure"); await next(); await step(3);
+  await shot("factory-2-exposure"); await visit("routing");
   behavioral((await page.locator(".case-diagram svg:visible").textContent()).includes("Evidence pending"), "The evidence comparison is available inline on the routing screen");
   await page.locator("#route-cloud").check();
   behavioral(await page.locator(".case-rule").isVisible(), "A proposed raw camera transfer shows the general-service prohibition");
   await page.locator("#route-cloud").press("ArrowRight");
-  behavioral(await page.locator("#route-restricted").isChecked() && page.url().endsWith("S03"), "Native radio keys keep the current step");
+  behavioral(await page.locator("#route-restricted").isChecked() && page.url().endsWith("#" + views.routing), "Native radio keys keep the current step");
   await chooseForm("minimum");
   behavioral(await page.locator("input[name=factory-route]:checked").count() === 0, "A representation change reopens the learner’s route decision");
   await chooseForm("raw");
-  for (const [i, key] of keys.entries()) {
-    await pick(key); await page.locator("#route-" + categories[i]).check();
-    behavioral(await page.locator("#pick-" + key + " small").innerText() === labels[i], names[i] + " preserves its own chosen boundary");
+  for (const key of keys) {
+    await pick(key); await page.locator("#route-" + (testRoutes[key] || "edge")).check();
+    behavioral(await page.locator("#pick-" + key + " small").innerText() === routes[testRoutes[key] || "edge"].name, streams[key].name + " preserves its own chosen boundary");
   }
-  await pick("vibration"); await shot("factory-3-routes"); await next(); await step(4);
+  await pick("vibration"); await shot("factory-3-routes"); await visit("retention");
   const range = page.locator("#retention-days");
   await range.press("Home");
   behavioral(await page.locator("#sample-total").innerText() === "24", "A day models 24 samples per store");
   await range.press("ArrowRight");
-  behavioral(await range.inputValue() === "2" && page.url().endsWith("S04"), "Slider arrow keys adjust the window without changing screens");
-  await range.press("End"); await page.reload(); await step(4);
+  behavioral(await range.inputValue() === "2" && page.url().endsWith("#" + views.retention), "Slider arrow keys adjust the window without changing screens");
+  await range.press("End"); await page.reload(); await visible(views.retention);
   behavioral(await range.inputValue() === "30" && await page.locator("#sample-total").innerText() === "720" &&
     await page.locator(".day-bars .filled").count() === 30 && (await page.locator(".fact-pair").innerText()).includes("backups"),
     "The 30-day window, 720 samples and secondary-copy controls survive reload");
   await pick("camera"); behavioral((await page.locator(".route-result").innerText()).includes("blocked"), "A prohibited route distinguishes existing stores from new capture");
-  await pick("vibration"); await shot("factory-4-retention"); await next(); await step(5);
+  await pick("vibration"); await shot("factory-4-retention"); await visit("matrix");
   for (const [i, key] of keys.entries()) {
     const cells = await matrix.nth(i).locator("td").allTextContents();
     await page.locator("#matrix-" + key).click();
-    behavioral(cells[0] === (i ? minimum[i] : raw[i]) && cells[1] === labels[i] &&
+    behavioral(cells[0] === (i ? streams[key].minimum.name : streams[key].raw.name) && cells[1] === routes[testRoutes[key] || "edge"].name &&
       await matrix.nth(i).locator(".row-source").innerText() === "Your edit" &&
-      (await page.locator(".shareback h3").innerText()).includes(names[i]) &&
+      (await page.locator(".shareback h3").innerText()).includes(streams[key].name) &&
       (await page.locator(".shareback dt").allTextContents()).join("/") === "Decision/Risk/Safeguard/Evidence",
-      names[i] + " carries its edited decision into the four-part group discussion");
+      streams[key].name + " carries its edited decision into the four-part group discussion");
   }
   await page.locator(".matrix-return").click();
   behavioral(await page.evaluate(() => document.activeElement.id) === "matrix-defects", "Group discussion returns focus to the selected row");
-  await shot("factory-5-matrix"); await next(); await previous(); await step(5);
+  await shot("factory-5-matrix"); await next(); await previous(); await visible(views.matrix);
   behavioral((await matrix.nth(2).innerText()).includes("30 days"), "Previous from slide 16 returns to the edited matrix");
-  await page.goBack(); await page.locator("#SLD-L02-16:visible").waitFor();
-  await page.goForward(); await step(5);
-  behavioral(await matrix.count() === 5, "Browser Back and Forward restore the corresponding lesson and demo screens");
+  await page.goBack(); await visible(sequence[sequence.indexOf(views.matrix) + 1]);
+  await page.goForward(); await visible(views.matrix);
+  behavioral(await matrix.count() === keys.length, "Browser Back and Forward restore the corresponding lesson and demo screens");
   for (const width of [390, 320]) {
-    await page.setViewportSize({width, height: 844}); await page.locator("#jump").selectOption("SLD-L02-15");
+    await page.setViewportSize({width, height: 844}); await page.locator("#jump").selectOption(player.demoFrom);
     const mobileControls = JSON.stringify(await controls());
-    for (let i = 1; i <= 5; i++) {
-      await next(); await step(i);
+    for (let i = 1; i <= steps.length; i++) {
+      await next(); await visible(stepIds[i - 1]);
       const fits = await page.evaluate(() => {
         const area = document.getElementById("workspace"), bar = document.getElementById("next").getBoundingClientRect();
         return area.scrollWidth <= area.clientWidth + 1 && bar.right <= innerWidth && bar.bottom <= innerHeight && bar.top >= 0;
@@ -177,6 +181,7 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
       behavioral(fits && JSON.stringify(await controls()) === mobileControls, `At ${width}px, demo ${i} fits and both controls stay anchored`);
       if (width === 390) await shot("factory-phone-" + i);
     }
+    await visit("matrix");
     await page.locator("#matrix-camera").click();
     behavioral(await page.locator(".shareback").evaluate(el => el === document.activeElement && el.getBoundingClientRect().top < innerHeight),
       `Selecting a row brings group evidence into view at ${width}px`);
@@ -187,7 +192,7 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
     await cached.addInitScript(() => sessionStorage.setItem("meridian.factory-demo.v1", JSON.stringify({selected:"notes", choices:{
       camera:{form:"raw",route:"",days:7}, notes:{form:"minimum",route:"restricted",days:9}
     }})));
-    await cached.goto(entry + "#" + stepId(5));
+    await cached.goto(entry + "#" + views.matrix);
     behavioral((await cached.locator("#factory-panel .factory-matrix tbody tr").nth(3).innerText()).includes("9 days") &&
       await cached.locator("#factory-panel .row-source").nth(3).innerText() === "Your edit" &&
       await cached.locator("#factory-panel .row-source").first().innerText() === "Worked example", "An earlier session keeps its saved row alongside clearly marked examples");
@@ -198,8 +203,8 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
       const unavailable = () => { throw new DOMException("Storage unavailable", "SecurityError"); };
       Storage.prototype.getItem = unavailable; Storage.prototype.setItem = unavailable;
     });
-    await memory.goto(entry + "#" + stepId(3)); await memory.locator("#route-restricted").check();
-    await memory.locator("#next").click(); await memory.locator("#next").click();
+    await memory.goto(entry + "#" + views.routing); await memory.locator("#route-restricted").check();
+    await memory.locator("#jump").selectOption(views.matrix);
     behavioral((await memory.locator("#factory-panel .factory-matrix tbody tr").first().innerText()).includes("Restricted"), "In-memory choices work when session storage is unavailable");
   } finally { await memory.close(); }
 
@@ -208,15 +213,15 @@ async function verifyFactory({page, browser, entry, root, behavioral, shot}) {
   try {
     for (const file of ["index.html", "presenter.js", "deck.css", "factory-demo.css"]) fs.copyFileSync(path.join(root, file), path.join(dir, file));
     fs.symlinkSync(path.join(root,"assets"), path.join(dir,"assets"));
-    await fallback.goto(pathToFileURL(path.join(dir,"index.html")).href + "#SLD-L02-15");
-    for (let i = 1; i <= 5; i++) {
+    await fallback.goto(pathToFileURL(path.join(dir,"index.html")).href + "#" + player.demoFrom);
+    for (let i = 1; i <= steps.length; i++) {
       await fallback.locator("#next").click();
-      behavioral(await fallback.locator("#" + stepId(i) + " .factory-static").isVisible() && !await fallback.locator("dialog[open]").count(),
+      behavioral(await fallback.locator("#" + stepIds[i - 1] + " .factory-static").isVisible() && !await fallback.locator("dialog[open]").count(),
         "Missing interactive script retains readable inline step " + i);
     }
-    behavioral(await fallback.locator("#VDM-L02-S05 tbody tr").count() === 5, "The fallback contains a complete worked matrix");
+    behavioral(await fallback.locator("#" + views.matrix + " tbody tr").count() === keys.length, "The fallback contains a complete worked matrix");
     await fallback.locator("#next").click(); await fallback.locator("#previous").click();
-    behavioral(await fallback.locator("#VDM-L02-S05:visible").count() === 1, "Fallback controls return from slide 16 to the matrix");
+    behavioral(await fallback.locator("#" + stepIds.at(-1) + ":visible").count() === 1, "Fallback controls return from slide 16 to the matrix");
   } finally {await fallback.close(); fs.rmSync(dir, {recursive:true,force:true});}
 }
 

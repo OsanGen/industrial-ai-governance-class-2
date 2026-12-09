@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-02-figure-title SLD-L02-02-figure-desc"><title id="SLD-L02-02-figure-title">L02 fictional quality-inspection case</title><desc id="SLD-L02-02-figure-desc">An illustrative inspection machine appears beside five candidate streams: camera, LiDAR, vibration, maintenance text and defect images. The case is fictional.</desc>
+<rect id="SLD-L02-02-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-02-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-02-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">L02: a new fictional inspection case</text>
+</g>
+<g id="SLD-L02-02-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Five candidate data streams meet one bounded quality task.</text>
+</g>
+<image id="SLD-L02-02-raster-004" href="../../assets/spc_l02_20261208_r001__stk_002_l02_inspection.png" x="55" y="175" width="630" height="420" preserveAspectRatio="xMidYMid meet" />
+<rect id="SLD-L02-02-shape-005" x="734" y="155" width="480" height="72" rx="12" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-02-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="753" y="187.46" text-anchor="start">Camera</text>
+</g>
+<g id="SLD-L02-02-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="753" y="212.81" text-anchor="start">Images of the inspection scene</text>
+</g>
+<rect id="SLD-L02-02-shape-008" x="734" y="243" width="480" height="72" rx="12" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-02-text-009" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="753" y="275.46" text-anchor="start">LiDAR</text>
+</g>
+<g id="SLD-L02-02-text-010" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="753" y="300.81" text-anchor="start">Spatial and zone observations</text>
+</g>
+<rect id="SLD-L02-02-shape-011" x="734" y="331" width="480" height="72" rx="12" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-02-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="753" y="363.46" text-anchor="start">Vibration</text>
+</g>
+<g id="SLD-L02-02-text-013" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="753" y="388.81" text-anchor="start">Equipment signal</text>
+</g>
+<rect id="SLD-L02-02-shape-014" x="734" y="419" width="480" height="72" rx="12" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-02-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="753" y="451.46" text-anchor="start">Maintenance text</text>
+</g>
+<g id="SLD-L02-02-text-016" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="753" y="476.81" text-anchor="start">Notes and operating context</text>
+</g>
+<rect id="SLD-L02-02-shape-017" x="734" y="507" width="480" height="72" rx="12" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-02-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<text x="753" y="539.46" text-anchor="start">Defect images</text>
+</g>
+<g id="SLD-L02-02-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="753" y="564.81" text-anchor="start">Examples associated with quality</text>
+</g>
+<g id="SLD-L02-02-text-020" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">The inspection machine and sensor positions are illustrative, not an engineering design.</text>
+</g>
+</g></svg>

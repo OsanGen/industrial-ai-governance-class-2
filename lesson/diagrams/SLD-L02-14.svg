@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-14-figure-title SLD-L02-14-figure-desc"><title id="SLD-L02-14-figure-title">A data decision connects purpose, movement and consequence</title><desc id="SLD-L02-14-figure-desc">Four fact groups, data type, purpose, movement and consequence, feed a single gate decision. The supported boundary determines what may proceed.</desc>
+<rect id="SLD-L02-14-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-14-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-14-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Make the reason for the gate visible</text>
+</g>
+<rect id="SLD-L02-14-shape-003" x="60" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-14-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
+<text x="80" y="238.18" text-anchor="start">Data type</text>
+</g>
+<g id="SLD-L02-14-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="80" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
+</g>
+<polyline id="SLD-L02-14-connector-006" points="201,356 201,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="SLD-L02-14-shape-007" x="367" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-14-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
+<text x="387" y="238.18" text-anchor="start">Purpose</text>
+</g>
+<g id="SLD-L02-14-text-009" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="387" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
+</g>
+<polyline id="SLD-L02-14-connector-010" points="508,356 508,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="SLD-L02-14-shape-011" x="674" y="196" width="282" height="145" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-14-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
+<text x="694" y="238.18" text-anchor="start">Movement</text>
+</g>
+<g id="SLD-L02-14-text-013" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="694" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
+</g>
+<polyline id="SLD-L02-14-connector-014" points="815,356 815,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="SLD-L02-14-shape-015" x="981" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-14-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
+<text x="1001" y="238.18" text-anchor="start">Consequence</text>
+</g>
+<g id="SLD-L02-14-text-017" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="1001" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
+</g>
+<polyline id="SLD-L02-14-connector-018" points="1122,356 1122,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-14-connector-019" points="641,425 641,468" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-14-arrowhead-020" points="641,468 636.205744613958,459.22417438109625 645.794255386042,459.22417438109625" fill="#24252A" />
+<rect id="SLD-L02-14-shape-021" x="343" y="484" width="596" height="128" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-14-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<text x="363" y="528.04" text-anchor="start">Gate decision</text>
+</g>
+<g id="SLD-L02-14-text-023" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="363" y="568.62" text-anchor="start">Proceed only within the supported boundary</text>
+</g>
+</g></svg>

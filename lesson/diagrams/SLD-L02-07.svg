@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-07-figure-title SLD-L02-07-figure-desc"><title id="SLD-L02-07-figure-title">Uploading can create additional data paths</title><desc id="SLD-L02-07-figure-desc">A dashed proposed upload path branches to logs, support access and backups. Every branch asks for verification of scope and retention, without asserting a particular provider behavior.</desc>
+<rect id="SLD-L02-07-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-07-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-07-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Inspect the paths created by a proposed upload</text>
+</g>
+<g id="SLD-L02-07-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">These branches are questions to verify, not claims about a particular provider.</text>
+</g>
+<rect id="SLD-L02-07-shape-004" x="62" y="257" width="330" height="154" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-07-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<text x="82" y="301.04" text-anchor="start">Source data</text>
+</g>
+<g id="SLD-L02-07-text-006" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="82" y="341.61999999999995" text-anchor="start">What leaves the</text>
+<text x="82" y="368.4599999999999" text-anchor="start">boundary?</text>
+</g>
+<rect id="SLD-L02-07-shape-007" x="510" y="257" width="314" height="154" rx="16" fill="#D9EDF7" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-07-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<text x="530" y="301.04" text-anchor="start">Proposed upload</text>
+</g>
+<g id="SLD-L02-07-text-009" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="530" y="340.68999999999994" text-anchor="start">Verify the destination</text>
+</g>
+<polyline id="SLD-L02-07-connector-010" points="408,334 494,334" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SLD-L02-07-arrowhead-011" points="494,334 485.22417438109625,338.79425538604204 485.22417438109625,329.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-07-shape-012" x="947" y="167" width="278" height="124" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-07-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="967" y="207.32" text-anchor="start">Logs</text>
+</g>
+<g id="SLD-L02-07-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="967" y="244.74" text-anchor="start">Check scope and</text>
+<text x="967" y="266.7" text-anchor="start">retention</text>
+</g>
+<polyline id="SLD-L02-07-connector-015" points="838,334 895,334 895,225 933,225" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SLD-L02-07-arrowhead-016" points="933,225 924.2241743810963,229.79425538604204 924.2241743810963,220.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-07-shape-017" x="947" y="309" width="278" height="124" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-07-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="967" y="349.32" text-anchor="start">Support access</text>
+</g>
+<g id="SLD-L02-07-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="967" y="386.74" text-anchor="start">Check scope and</text>
+<text x="967" y="408.7" text-anchor="start">retention</text>
+</g>
+<polyline id="SLD-L02-07-connector-020" points="838,334 895,334 895,367 933,367" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SLD-L02-07-arrowhead-021" points="933,367 924.2241743810963,371.79425538604204 924.2241743810963,362.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-07-shape-022" x="947" y="451" width="278" height="124" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SLD-L02-07-text-023" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="967" y="491.32" text-anchor="start">Backups</text>
+</g>
+<g id="SLD-L02-07-text-024" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="967" y="528.74" text-anchor="start">Check scope and</text>
+<text x="967" y="550.7" text-anchor="start">retention</text>
+</g>
+<polyline id="SLD-L02-07-connector-025" points="838,334 895,334 895,509 933,509" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SLD-L02-07-arrowhead-026" points="933,509 924.2241743810963,513.794255386042 924.2241743810963,504.20574461395796" fill="#24252A" />
+<g id="SLD-L02-07-text-027" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">Account for secondary copies, access and retention before accepting the boundary.</text>
+</g>
+</g></svg>

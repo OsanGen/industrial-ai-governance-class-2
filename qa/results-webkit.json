@@ -699,11 +699,11 @@
       "pass": true
     },
     {
-      "check": "Print view includes all 21 teaching slides and five worked demo screens",
+      "check": "Print view includes all 21 teaching slides and 5 worked demo screens",
       "pass": true
     },
     {
-      "check": "Script-free reading includes all 337 teaching texts and all five demo screens in order",
+      "check": "Script-free reading includes all 337 teaching texts and all 5 demo screens in order",
       "pass": true
     },
     {

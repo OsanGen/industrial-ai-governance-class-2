@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-18-figure-title SLD-L02-18-figure-desc"><title id="SLD-L02-18-figure-title">Thirty-minute activity timeline and four-part shareback</title><desc id="SLD-L02-18-figure-desc">A vertical six-round timeline shows 3, 5, 8, 6, 5 and 3 minutes, totaling thirty. The opening briefing is already counted on screen 17. Four report fields alongside it are decision, risk, safeguard and evidence.</desc>
+<rect id="SLD-L02-18-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-18-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">30 minutes, including shareback and synthesis</text>
+</g>
+<g id="SLD-L02-18-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Clock starts on screen 17. The opening briefing is included in the first 3 minutes.</text>
+</g>
+<circle id="SLD-L02-18-circle-004" cx="98" cy="177" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="178.81" text-anchor="middle">3 min</text>
+</g>
+<g id="SLD-L02-18-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="184.39" text-anchor="start">Scenario and roles</text>
+</g>
+<polyline id="SLD-L02-18-connector-007" points="98,205 98,222" fill="none" stroke="#5A626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-18-circle-008" cx="98" cy="259" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-009" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="260.81" text-anchor="middle">5 min</text>
+</g>
+<g id="SLD-L02-18-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="266.39" text-anchor="start">Shortcut and risk path</text>
+</g>
+<polyline id="SLD-L02-18-connector-011" points="98,287 98,304" fill="none" stroke="#5A626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-18-circle-012" cx="98" cy="341" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="342.81" text-anchor="middle">8 min</text>
+</g>
+<g id="SLD-L02-18-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="348.39" text-anchor="start">Evidence analysis</text>
+</g>
+<polyline id="SLD-L02-18-connector-015" points="98,369 98,386" fill="none" stroke="#5A626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-18-circle-016" cx="98" cy="423" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="424.81" text-anchor="middle">6 min</text>
+</g>
+<g id="SLD-L02-18-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="430.39" text-anchor="start">Gate decision</text>
+</g>
+<polyline id="SLD-L02-18-connector-019" points="98,451 98,468" fill="none" stroke="#5A626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-18-circle-020" cx="98" cy="505" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-021" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="506.81" text-anchor="middle">5 min</text>
+</g>
+<g id="SLD-L02-18-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="512.39" text-anchor="start">Report preparation</text>
+</g>
+<polyline id="SLD-L02-18-connector-023" points="98,533 98,550" fill="none" stroke="#5A626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-18-circle-024" cx="98" cy="587" r="25" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-025" fill="#24252A" font-family="Inter, sans-serif" font-size="17" font-weight="700">
+<text x="98.0" y="588.81" text-anchor="middle">3 min</text>
+</g>
+<g id="SLD-L02-18-text-026" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
+<text x="143" y="594.39" text-anchor="start">Shareback and synthesis</text>
+</g>
+<polyline id="SLD-L02-18-connector-027" points="612,155 612,632" fill="none" stroke="#5A626D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="SLD-L02-18-shape-028" x="662" y="154" width="551" height="96" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SLD-L02-18-shape-029" x="662" y="154" width="230" height="96" rx="15" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-030" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="684" y="203.25" text-anchor="start">Decision</text>
+</g>
+<g id="SLD-L02-18-text-031" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="924" y="202.46" text-anchor="start">State the choice</text>
+</g>
+<rect id="SLD-L02-18-shape-032" x="662" y="265" width="551" height="96" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SLD-L02-18-shape-033" x="662" y="265" width="230" height="96" rx="15" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-034" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="684" y="314.25" text-anchor="start">Risk</text>
+</g>
+<g id="SLD-L02-18-text-035" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="924" y="313.46" text-anchor="start">Name the</text>
+<text x="924" y="340.29999999999995" text-anchor="start">consequence</text>
+</g>
+<rect id="SLD-L02-18-shape-036" x="662" y="376" width="551" height="96" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SLD-L02-18-shape-037" x="662" y="376" width="230" height="96" rx="15" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-038" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="684" y="425.25" text-anchor="start">Safeguard</text>
+</g>
+<g id="SLD-L02-18-text-039" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="924" y="424.46" text-anchor="start">Name the control</text>
+</g>
+<rect id="SLD-L02-18-shape-040" x="662" y="487" width="551" height="96" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SLD-L02-18-shape-041" x="662" y="487" width="230" height="96" rx="15" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g id="SLD-L02-18-text-042" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="684" y="536.25" text-anchor="start">Evidence</text>
+</g>
+<g id="SLD-L02-18-text-043" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="924" y="535.46" text-anchor="start">Name proof or a gap</text>
+</g>
+</g></svg>

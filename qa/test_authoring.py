@@ -1,0 +1,93 @@
+"""Regression tests for editing and rebuilding a clean presentation checkout."""
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ("lesson", "assets", "fonts", "authoring", "build.py", "factory-case.json",
+          "player.template.html", "presenter.js", "factory-demo.js", "deck.css", "factory-demo.css")
+
+
+class AuthoringTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.index = self.root / "index.html"
+        for name in INPUTS:
+            source = ROOT / name
+            if source.is_dir():
+                shutil.copytree(source, self.root / name, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copyfile(source, self.root / name)
+
+    def run_build(self, *args, expected=0):
+        result = subprocess.run([sys.executable, "build.py", *args], cwd=self.root, text=True, capture_output=True)
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        return result.stdout + result.stderr
+
+    def test_clean_checkout_and_stale_check(self):
+        self.run_build("--check", expected=1)
+        self.assertFalse(self.index.exists())
+        self.run_build()
+        published = self.index.read_bytes()
+        self.assertEqual(published, (ROOT / "index.html").read_bytes())
+        stamp = self.index.stat().st_mtime_ns
+        self.run_build("--check")
+        self.run_build()
+        self.assertEqual(self.index.stat().st_mtime_ns, stamp)
+        with (self.root / "deck.css").open("a") as css:
+            css.write("\n/* stylesheet version test */\n")
+        self.run_build("--check", expected=1)
+        self.assertEqual(published, self.index.read_bytes())
+        self.run_build()
+        versions = rb'(?:src|href)="([\w.-]+)\?v=([a-f0-9]+)"'
+        before = dict(re.findall(versions, published))
+        after = dict(re.findall(versions, self.index.read_bytes()))
+        self.assertEqual(before.keys(), after.keys())
+        self.assertEqual([name for name in before if before[name] != after[name]], [b"deck.css"])
+
+    def test_slide_and_case_edits_reach_all_reading_modes(self):
+        slide = self.root / "lesson/slides/SLD-L02-15.html"
+        slide.write_text(slide.read_text().replace("What Leaves the Factory?", "An updated heading")
+                         .replace("What stays local?", "An updated observation?"))
+        diagram = self.root / "lesson/diagrams/SLD-L02-15.svg"
+        diagram.write_text(diagram.read_text().replace("Visual demo: follow each stream", "An updated diagram"))
+        case_file = self.root / "factory-case.json"
+        case = json.loads(case_file.read_text())
+        steps = case["steps"]
+        steps[1], steps[2] = steps[2], steps[1]
+        case["streams"]["camera"]["example"]["days"] = 11
+        case_file.write_text(json.dumps(case))
+
+        self.run_build()
+        html = self.index.read_text()
+        self.assertIn('<option value="SLD-L02-15">15 · An updated heading</option>', html)
+        self.assertIn('<li>An updated observation?</li>', html)
+        self.assertEqual(html.count("An updated diagram"), 2)
+        routing = html.index('<article id="VDM-L02-S03" class="factory-step" data-step="2" data-view="routing"')
+        exposure = html.index('<article id="VDM-L02-S02" class="factory-step" data-step="3" data-view="exposure"')
+        self.assertLess(routing, exposure)
+        self.assertIn('scope="col">Movement', html[routing:exposure])
+        self.assertIn('<a href="#VDM-L02-S02">Next</a>', html[routing:exposure])
+        self.assertIn('<td data-label="Modeled window">11 days</td>', html)
+        self.run_build("--check")
+
+    def test_broken_cue_is_reported_before_replacing_the_page(self):
+        self.run_build()
+        published = self.index.read_bytes()
+        slide = self.root / "lesson/slides/SLD-L02-15.html"
+        slide.write_text(slide.read_text().replace('id="SLD-L02-15__block_01"', 'id="renamed-block"'))
+        self.assertIn("missing group", self.run_build(expected=1))
+        self.assertEqual(published, self.index.read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

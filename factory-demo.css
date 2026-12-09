@@ -11,7 +11,7 @@
 .factory-intro h1 { margin: 7px 0; font: 600 clamp(28px, 3.6vw, 44px)/1.15 Sora, Arial, sans-serif; letter-spacing: -.045em; }
 .factory-brief { color: var(--lab-muted); font-size: clamp(14px, 1.35vw, 16px); max-width: 88ch; }
 .factory-workbench { display: grid; grid-template-columns: clamp(185px, 19vw, 227px) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: start; }
-.factory-step[data-step="5"] .factory-workbench { grid-template-columns: minmax(0, 1fr); }
+.factory-step[data-view="matrix"] .factory-workbench { grid-template-columns: minmax(0, 1fr); }
 #factory-picker h2, .factory-step legend, .cell-figure figcaption, .factory-facts dt, .sample-record > p, .route-path small, .retention-top label {
   color: var(--lab-muted); font-size: 12px; font-weight: 650;
 }
@@ -160,11 +160,11 @@
   .observation-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 480px) and (max-height: 710px) {
-  .factory-step[data-step="1"] .factory-workbench { display: flex; flex-direction: column; align-items: stretch; }
-  .factory-step[data-step="1"] #factory-panel, .factory-step[data-step="1"] .cell-layout { display: contents; }
-  .factory-step[data-step="1"] .cell-figure { order: -1; border: 1px solid var(--lab-border); border-radius: 8px; }
-  .factory-step[data-step="1"] .cell-figure img { max-height: 140px; }
-  .factory-step[data-step="1"] .cell-readout { background: white; border: 1px solid var(--lab-border); border-radius: 8px; }
+  .factory-step[data-view="cell"] .factory-workbench { display: flex; flex-direction: column; align-items: stretch; }
+  .factory-step[data-view="cell"] #factory-panel, .factory-step[data-view="cell"] .cell-layout { display: contents; }
+  .factory-step[data-view="cell"] .cell-figure { order: -1; border: 1px solid var(--lab-border); border-radius: 8px; }
+  .factory-step[data-view="cell"] .cell-figure img { max-height: 140px; }
+  .factory-step[data-view="cell"] .cell-readout { background: white; border: 1px solid var(--lab-border); border-radius: 8px; }
 }
 @media print {
   .factory-step, .factory-step[hidden] { display: block !important; break-after: page; }

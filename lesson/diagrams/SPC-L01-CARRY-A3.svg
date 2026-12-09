@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A3-figure-title SPC-L01-CARRY-A3-figure-desc"><title id="SPC-L01-CARRY-A3-figure-title">L01 carryover: the shared response structure</title><desc id="SPC-L01-CARRY-A3-figure-desc">Four rows separate decision, risk, safeguard and evidence, each paired with a short guiding question.</desc>
+<rect id="SPC-L01-CARRY-A3-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A3-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SPC-L01-CARRY-A3-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Carry the reasoning forward</text>
+</g>
+<g id="SPC-L01-CARRY-A3-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Four distinct fields keep the decision reviewable.</text>
+</g>
+<rect id="SPC-L01-CARRY-A3-shape-004" x="64" y="160" width="1152" height="94" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-005" x="64" y="160" width="230" height="94" rx="15" fill="#F4DDE8" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A3-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="86" y="209.25" text-anchor="start">Decision</text>
+</g>
+<g id="SPC-L01-CARRY-A3-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="326" y="208.46" text-anchor="start">What may happen next?</text>
+</g>
+<rect id="SPC-L01-CARRY-A3-shape-008" x="64" y="269" width="1152" height="94" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-009" x="64" y="269" width="230" height="94" rx="15" fill="#F4DDE8" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A3-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="86" y="318.25" text-anchor="start">Risk</text>
+</g>
+<g id="SPC-L01-CARRY-A3-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="326" y="317.46" text-anchor="start">What could be affected?</text>
+</g>
+<rect id="SPC-L01-CARRY-A3-shape-012" x="64" y="378" width="1152" height="94" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-013" x="64" y="378" width="230" height="94" rx="15" fill="#F4DDE8" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A3-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="86" y="427.25" text-anchor="start">Safeguard</text>
+</g>
+<g id="SPC-L01-CARRY-A3-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="326" y="426.46" text-anchor="start">What bounds that path?</text>
+</g>
+<rect id="SPC-L01-CARRY-A3-shape-016" x="64" y="487" width="1152" height="94" rx="15" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-017" x="64" y="487" width="230" height="94" rx="15" fill="#F4DDE8" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A3-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="86" y="536.25" text-anchor="start">Evidence</text>
+</g>
+<g id="SPC-L01-CARRY-A3-text-019" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="326" y="535.46" text-anchor="start">What is known or still missing?</text>
+</g>
+</g></svg>

@@ -1,0 +1,7 @@
+{
+  "name": "class-2-presentation-checks",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

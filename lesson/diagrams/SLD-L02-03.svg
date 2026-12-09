@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-03-figure-title SLD-L02-03-figure-desc"><title id="SLD-L02-03-figure-title">Five case streams and what each can contain</title><desc id="SLD-L02-03-figure-desc">Five native line icons label the case streams: camera, LiDAR, vibration, maintenance notes and defect images. Each is paired with a short description of its information form. Location is contextual information, not an extra stream card.</desc>
+<rect id="SLD-L02-03-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-03-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-03-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Five streams, several forms</text>
+</g>
+<g id="SLD-L02-03-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Each stream needs a purpose and an exposure check.</text>
+</g>
+<rect id="SLD-L02-03-shape-004" x="58" y="170" width="228" height="382" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<circle id="SLD-L02-03-circle-005" cx="172" cy="252" r="43" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<rect id="SLD-L02-03-shape-006" x="143" y="232" width="58" height="39" rx="6" fill="none" stroke="#24252A" stroke-width="2" />
+<circle id="SLD-L02-03-circle-007" cx="172" cy="251" r="12" fill="none" stroke="#24252A" stroke-width="2" />
+<rect id="SLD-L02-03-shape-008" x="155" y="224" width="23" height="10" rx="2" fill="#24252A" stroke="none" stroke-width="2" />
+<g id="SLD-L02-03-text-009" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="172.0" y="357.32" text-anchor="middle">Camera</text>
+</g>
+<g id="SLD-L02-03-text-010" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="172.0" y="422.53" text-anchor="middle">Image or video</text>
+</g>
+<rect id="SLD-L02-03-shape-011" x="304" y="170" width="228" height="382" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<circle id="SLD-L02-03-circle-012" cx="418" cy="252" r="43" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<polyline id="SLD-L02-03-connector-013" points="387,267 450.8557521937308,229.01866670643065" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-014" points="387,267 456.126155740733,239.321452147779" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-015" points="387,267 458.0,252.0" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-016" points="387,267 456.126155740733,264.67854785222096" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-017" points="387,267 450.8557521937308,274.9813332935693" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle id="SLD-L02-03-circle-018" cx="387" cy="267" r="6" fill="#24252A" stroke="none" stroke-width="2" />
+<g id="SLD-L02-03-text-019" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="418.0" y="357.32" text-anchor="middle">LiDAR</text>
+</g>
+<g id="SLD-L02-03-text-020" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="418.0" y="422.53" text-anchor="middle">Spatial</text>
+<text x="418.0" y="448.15" text-anchor="middle">measurement</text>
+</g>
+<rect id="SLD-L02-03-shape-021" x="550" y="170" width="228" height="382" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<circle id="SLD-L02-03-circle-022" cx="664" cy="252" r="43" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<polyline id="SLD-L02-03-connector-023" points="629,255 642,255 651,234 663,276 676,237 685,255 701,255" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g id="SLD-L02-03-text-024" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="664.0" y="357.32" text-anchor="middle">Vibration</text>
+</g>
+<g id="SLD-L02-03-text-025" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="664.0" y="422.53" text-anchor="middle">Time-varying</text>
+<text x="664.0" y="448.15" text-anchor="middle">signal</text>
+</g>
+<rect id="SLD-L02-03-shape-026" x="796" y="170" width="228" height="382" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<circle id="SLD-L02-03-circle-027" cx="910" cy="252" r="43" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<rect id="SLD-L02-03-shape-028" x="887" y="226" width="46" height="53" rx="4" fill="none" stroke="#24252A" stroke-width="2" />
+<polyline id="SLD-L02-03-connector-029" points="896,240 923,240" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-030" points="896,251 923,251" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-03-connector-031" points="896,262 923,262" fill="none" stroke="#24252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<g id="SLD-L02-03-text-032" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="910.0" y="357.32" text-anchor="middle">Maintenance</text>
+<text x="910.0" y="386.6" text-anchor="middle">notes</text>
+</g>
+<g id="SLD-L02-03-text-033" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="910.0" y="422.53" text-anchor="middle">Text about</text>
+<text x="910.0" y="448.15" text-anchor="middle">machines and</text>
+<text x="910.0" y="473.77" text-anchor="middle">work</text>
+</g>
+<rect id="SLD-L02-03-shape-034" x="1042" y="170" width="228" height="382" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<circle id="SLD-L02-03-circle-035" cx="1156" cy="252" r="43" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<rect id="SLD-L02-03-shape-036" x="1122" y="226" width="68" height="54" rx="5" fill="none" stroke="#24252A" stroke-width="2" />
+<circle id="SLD-L02-03-circle-037" cx="1156" cy="253" r="16" fill="none" stroke="#24252A" stroke-width="2" />
+<circle id="SLD-L02-03-circle-038" cx="1156" cy="253" r="8" fill="none" stroke="#24252A" stroke-width="2" />
+<circle id="SLD-L02-03-circle-039" cx="1143" cy="242" r="2.5" fill="#24252A" stroke="none" stroke-width="2" />
+<circle id="SLD-L02-03-circle-040" cx="1169" cy="264" r="2.5" fill="#24252A" stroke="none" stroke-width="2" />
+<g id="SLD-L02-03-text-041" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="1156.0" y="357.32" text-anchor="middle">Defect images</text>
+</g>
+<g id="SLD-L02-03-text-042" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="1156.0" y="422.53" text-anchor="middle">Component</text>
+<text x="1156.0" y="448.15" text-anchor="middle">images with</text>
+<text x="1156.0" y="473.77" text-anchor="middle">quality context</text>
+</g>
+<g id="SLD-L02-03-text-043" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">Location is contextual information. A stream label does not determine permission or processing location.</text>
+</g>
+</g></svg>

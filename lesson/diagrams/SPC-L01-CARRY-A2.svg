@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A2-figure-title SPC-L01-CARRY-A2-figure-desc"><title id="SPC-L01-CARRY-A2-figure-title">L01 carryover: a proposed path changes authority</title><desc id="SPC-L01-CARRY-A2-figure-desc">The seven-minute initial round checks capability, autonomy, authority and consequence. Recommendation, proposed package, supervisor approval, and fleet manager are connected in order. Consequence lane, gate, and review route remain separate fields.</desc>
+<rect id="SPC-L01-CARRY-A2-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SPC-L01-CARRY-A2-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">One output can gain an operational path</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Hypothetical proposal. No package is generated or sent.</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+<text x="58" y="140.74" text-anchor="start">Initial round: 7 min</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-005" x="58" y="159" width="284" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="200.0" y="185.6" text-anchor="middle">Capability</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-007" x="365" y="159" width="284" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="507.0" y="185.6" text-anchor="middle">Autonomy</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-009" x="672" y="159" width="284" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="814.0" y="185.6" text-anchor="middle">Authority</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-011" x="979" y="159" width="284" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+<text x="1121.0" y="185.6" text-anchor="middle">Consequence</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-013" x="58" y="259" width="244" height="150" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
+<text x="78" y="296.53" text-anchor="start">Recommend</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-015" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="78" y="337.67" text-anchor="start">Advisory output</text>
+</g>
+<polyline id="SPC-L01-CARRY-A2-connector-016" points="310,334 351,334" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-017" points="351,334 342.22417438109625,338.79425538604204 342.22417438109625,329.20574461395796" fill="#24252A" />
+<rect id="SPC-L01-CARRY-A2-shape-018" x="365" y="259" width="244" height="150" rx="16" fill="#F9E8AA" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SPC-L01-CARRY-A2-text-019" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
+<text x="385" y="296.53" text-anchor="start">Route package</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-020" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="385" y="337.67" text-anchor="start">Proposed importable</text>
+<text x="385" y="360.85" text-anchor="start">output</text>
+</g>
+<polyline id="SPC-L01-CARRY-A2-connector-021" points="617,334 658,334" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-022" points="658,334 649.2241743810963,338.79425538604204 649.2241743810963,329.20574461395796" fill="#24252A" />
+<rect id="SPC-L01-CARRY-A2-shape-023" x="672" y="259" width="244" height="150" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SPC-L01-CARRY-A2-text-024" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
+<text x="692" y="296.53" text-anchor="start">Supervisor</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-025" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="692" y="337.67" text-anchor="start">Approval would send</text>
+</g>
+<polyline id="SPC-L01-CARRY-A2-connector-026" points="924,334 965,334" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-027" points="965,334 956.2241743810963,338.79425538604204 956.2241743810963,329.20574461395796" fill="#24252A" />
+<rect id="SPC-L01-CARRY-A2-shape-028" x="979" y="259" width="244" height="150" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
+<g id="SPC-L01-CARRY-A2-text-029" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
+<text x="999" y="296.53" text-anchor="start">Fleet manager</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-030" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="999" y="337.67" text-anchor="start">Could affect</text>
+<text x="999" y="360.85" text-anchor="start">movement</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-031" x="58" y="473" width="344" height="124" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-032" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="78" y="513.32" text-anchor="start">Consequence lane</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-033" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="78" y="550.74" text-anchor="start">Consequence classification</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-034" x="468" y="473" width="344" height="124" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-035" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="488" y="513.32" text-anchor="start">Gate status</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-036" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="488" y="550.74" text-anchor="start">What may happen next</text>
+</g>
+<rect id="SPC-L01-CARRY-A2-shape-037" x="878" y="473" width="344" height="124" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SPC-L01-CARRY-A2-text-038" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="898" y="513.32" text-anchor="start">Review route</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-039" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<text x="898" y="550.74" text-anchor="start">Who must examine it</text>
+</g>
+<g id="SPC-L01-CARRY-A2-text-040" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">Separate consequence, permission to proceed, and specialist routing. A human click does not erase the path.</text>
+</g>
+</g></svg>

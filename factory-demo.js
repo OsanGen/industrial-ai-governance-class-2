@@ -3,7 +3,7 @@
 (function factoryCase() {
   const data = document.getElementById("factory-case");
   if (!data) return;
-  const {streams, routes, machine} = JSON.parse(data.textContent);
+  const {streams, routes} = JSON.parse(data.textContent);
   const pending = {name: "Unclassified", destination: "Undecided", gate: "Decision required",
     movement: "Choose a category to define whether this representation may move.",
     copies: "Capture, output and log locations are unresolved.", control: "Identify a processing location, permitted recipient and accountable owner."};
@@ -46,13 +46,13 @@
     const picker = lab.querySelector("#factory-picker");
     const streamList = lab.querySelector("#factory-streams");
     const run = loadRun();
-    let step = 0;
+    let view = "cell";
     const choiceFor = key => run.choices[key] || streams[key].example;
     const routeFor = key => routes[choiceFor(key).route] || pending;
     const provenance = key => run.choices[key] ? "Your edit" : "Worked example";
     const edits = () => {
       const count = Object.keys(run.choices).length;
-      return count ? `${count} of 5 rows edited` : "5 example routes";
+      return count ? `${count} of ${keys.length} rows edited` : `${keys.length} example routes`;
     };
     const save = () => {
       try { sessionStorage.setItem(storageKey, JSON.stringify(run)); } catch { /* Keep the in-memory run. */ }
@@ -76,9 +76,11 @@
     }
 
     function cellView(s) {
+      const image = lab.closest(".factory-step").querySelector(".static-machine").cloneNode(false);
+      image.classList.remove("static-machine");
       return `<div class="cell-layout">
         <figure class="cell-figure"><figcaption>Inspection cell</figcaption>
-          <img class="factory-machine" src="assets/${machine}" width="1536" height="1024" alt="Illustrated inspection machine with a component and sensors."></figure>
+          ${image.outerHTML}</figure>
         <div class="cell-readout">${title(s)}
           <dl class="factory-facts"><dt>Purpose</dt><dd>${s.purpose}</dd>
           <dt>Captured input</dt><dd>${s.raw.name}</dd><dt>Context that travels with it</dt><dd>${s.context}</dd></dl></div></div>`;
@@ -158,24 +160,26 @@
         <p class="factory-footnote">The modeled window is a planning assumption. Access, retention and deletion still need verification.</p></div>`;
     }
 
-    const views = [cellView, exposureView, routingView, retentionView, matrixView];
+    const views = {cell: cellView, exposure: exposureView, routing: routingView, retention: retentionView, matrix: matrixView};
 
     function renderPanel(restoreId) {
       const key = run.selected;
       for (const button of streamList.querySelectorAll("button")) {
         const currentKey = button.dataset.stream;
         button.setAttribute("aria-pressed", String(currentKey === key));
-        button.querySelector("small").textContent = step === 2 || step === 3 ? routeFor(currentKey).name : streams[currentKey].type;
+        button.querySelector("small").textContent = view === "routing" || view === "retention" ? routeFor(currentKey).name : streams[currentKey].type;
       }
-      panel.innerHTML = views[step](streams[key], choiceFor(key));
-      if (step === 3) drawRetention();
+      panel.innerHTML = views[view](streams[key], choiceFor(key));
+      if (view === "retention") drawRetention();
       if (restoreId) byId(restoreId)?.focus({preventScroll: true});
     }
 
     function setStep(article) {
-      step = Number(article.dataset.step) - 1;
+      // Earlier published pages identify these views by position.
+      view = article.dataset.view || Object.keys(views)[Number(article.dataset.step) - 1];
+      article.dataset.view = view;
       article.querySelector(".factory-slot").append(lab);
-      picker.hidden = step === 4;
+      picker.hidden = view === "matrix";
       renderPanel();
     }
 
@@ -189,7 +193,7 @@
         run.selected = button.dataset.stream;
         save(); renderPanel(button.id);
         byId("announcement").textContent = `${streams[run.selected].name} selected.`;
-        if (step === 4) byId("factory-group-review").focus();
+        if (view === "matrix") byId("factory-group-review").focus();
         return;
       }
     });

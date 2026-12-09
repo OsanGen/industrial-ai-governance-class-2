@@ -1,4 +1,4 @@
-// Usage: node qa/verify.cjs EXTRACTED_HANDOFF EVIDENCE_DIRECTORY [chromium|webkit]
+// Usage: node qa/verify.cjs (--local|EXTRACTED_HANDOFF) EVIDENCE_DIRECTORY [chromium|webkit]
 // Playwright is a development dependency of this check only.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -6,16 +6,11 @@ const {createHash} = require("node:crypto");
 const {pathToFileURL} = require("node:url");
 const playwright = require("playwright");
 const verifyFactory = require("./factory-demo.cjs");
+const lessonExpectations = require("./lesson-source.cjs");
 
 const [source, evidence, engine = "chromium"] = process.argv.slice(2);
-if (!source || !evidence) throw Error("Pass the handoff directory and a separate output directory.");
+if (!source || !evidence) throw Error("Pass --local or a handoff directory, followed by a separate output directory.");
 const root = path.resolve(__dirname, "..");
-const read = suffix => JSON.parse(fs.readFileSync(path.join(source, "spc_l02_20261208_r002__" + suffix), "utf8"));
-const contract = read("SLIDE_CONTRACTS.json");
-const assets = read("ASSET_MANIFEST.json").assets;
-const expectedPanels = read("PANEL_GEOMETRY.json").panels;
-const screens = contract.screens;
-const ids = screens.map(s => s.slide_id);
 const entry = pathToFileURL(path.join(root, "index.html")).href;
 const errors = [];
 const report = {engine, entry: "index.html", screens: [], interactionChecks: [], errors};
@@ -79,7 +74,7 @@ function inspectLayout({id, expected, compact}) {
     }
   }
   for (const img of slide.querySelectorAll("img")) {
-    if (!img.complete || img.naturalWidth !== 1536 || img.naturalHeight !== 1024) fail("missing scene " + img.id);
+    if (!img.complete || img.naturalWidth !== Number(img.getAttribute("width")) || img.naturalHeight !== Number(img.getAttribute("height"))) fail("missing scene " + img.id);
     if (getComputedStyle(img).objectFit !== "contain") fail("image containment " + img.id);
     const art = box(img.getBoundingClientRect());
     if (!compact && (art.x < 75.8 || art.y < 42.2 || art.r > 1204.2 || art.b > 677.8)) fail("illustration safe margin");
@@ -110,6 +105,10 @@ async function main() {
     if (saveRenders) await locator.screenshot({path: path.join(evidence, name + ".png"), animations: "disabled"});
   };
   try {
+    const {screens, panels: expectedPanels, assets, player} = await lessonExpectations(page, root, source);
+    const ids = screens.map(screen => screen.slide_id);
+    const textCount = screens.reduce((count, screen) => count + screen.text_elements.length, 0);
+    const factory = JSON.parse(fs.readFileSync(path.join(root, "factory-case.json"), "utf8"));
     await page.goto(entry);
     await page.evaluate(() => document.fonts.ready);
     behavioral(await activeId() === ids[0], "Launch opens the first carryover screen");
@@ -242,7 +241,7 @@ async function main() {
     await page.keyboard.press("Home"); await page.keyboard.press("ArrowRight");
     await page.keyboard.press("c"); await page.keyboard.press("ArrowLeft"); await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === ids[1] && !(await emphasized()).length, "Backward and forward navigation restore static copy");
-    await verifyFactory({page, browser, entry, root, behavioral, shot});
+    await verifyFactory({page, browser, entry, root, factory, player, ids, behavioral, shot});
 
     // A new tab/session, with controlled browser time, tests the actual activity clock.
     await page.evaluate(() => sessionStorage.clear());
@@ -251,7 +250,7 @@ async function main() {
     await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "30:00", "Role assignment begins the 30-minute activity");
     await page.locator("#previous").click(); await page.locator("#previous").click();
-    await page.locator("#VDM-L02-S05:visible").waitFor();
+    await page.locator("#" + factory.steps.at(-1).id + ":visible").waitFor();
     await page.clock.fastForward(60000);
     await page.locator("#next").click(); await page.locator("#next").click();
     behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "29:00", "A minute spent in the demo counts toward the existing activity deadline");
@@ -271,18 +270,18 @@ async function main() {
         (getComputedStyle(e).outlineStyle !== "none" || e.closest(".picker")?.matches(":focus-within"));
     }), "Keyboard focus is visible on the controls");
     await page.emulateMedia({media: "print"});
-    behavioral(await page.locator(".slide:visible").count() === 21 && await page.locator(".factory-static:visible").count() === 5,
-      "Print view includes all 21 teaching slides and five worked demo screens");
+    behavioral(await page.locator(".slide:visible").count() === ids.length && await page.locator(".factory-static:visible").count() === factory.steps.length,
+      `Print view includes all ${ids.length} teaching slides and ${factory.steps.length} worked demo screens`);
 
     const staticPage = await browser.newPage({javaScriptEnabled: false, viewport: {width: 1280, height: 720}});
     await staticPage.goto(entry);
-    behavioral(await staticPage.locator(".slide:visible").count() === 21 && await staticPage.locator(".factory-static:visible").count() === 5 &&
-      await staticPage.locator(".copy:visible").count() === 337, "Script-free reading includes all 337 teaching texts and all five demo screens in order");
+    behavioral(await staticPage.locator(".slide:visible").count() === ids.length && await staticPage.locator(".factory-static:visible").count() === factory.steps.length &&
+      await staticPage.locator(".copy:visible").count() === textCount, `Script-free reading includes all ${textCount} teaching texts and all ${factory.steps.length} demo screens in order`);
     await staticPage.goto(entry + "#SLD-L02-15");
     const staticNav = staticPage.locator(".reading-nav:visible");
-    for (let i = 1; i <= 6; i++) await staticNav.getByRole("link", {name: "Next"}).click();
+    for (let i = 0; i <= factory.steps.length; i++) await staticNav.getByRole("link", {name: "Next"}).click();
     await staticNav.getByRole("link", {name: "Previous"}).click();
-    behavioral(staticPage.url().endsWith("#VDM-L02-S05"), "Plain HTML Next and Previous also traverse the complete demo with all scripts disabled");
+    behavioral(staticPage.url().endsWith("#" + factory.steps.at(-1).id), "Plain HTML Next and Previous also traverse the complete demo with all scripts disabled");
     await staticPage.goto(entry + "#SLD-L02-18");
     await staticNav.getByRole("link", {name: "Next"}).click();
     await staticNav.getByRole("link", {name: "Previous"}).click();

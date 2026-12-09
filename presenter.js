@@ -26,7 +26,8 @@
   const clockKey = config.run + ".activityDeadline";
   const pages = Array.from(deck.children).filter(el => el.matches("article"));
   const sequence = [...pages, byId(config.closingTarget)];
-  const firstDemo = pages.find(page => page.classList.contains("factory-step"));
+  const machineStep = pages.find(page => page.dataset.view === "cell") || pages.find(page => page.classList.contains("factory-step"));
+  byId(config.demoFrom).setAttribute("data-machine-source", "");
   const last = sequence.length - 1;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const factory = window.createFactoryDemo?.();
@@ -59,7 +60,7 @@
   function showPacing(index) {
     clearInterval(clockInterval);
     const isActivity = config.activityScreens.includes(current.id);
-    const carryover = config.carryoverMinutes[index];
+    const carryover = config.carryoverMinutes[current.id] ?? config.carryoverMinutes[index];
     byId("pacing").hidden = !carryover && !isActivity;
     byId("remaining").hidden = !isActivity;
     byId("restart-clock").hidden = true;
@@ -134,7 +135,7 @@
     const title = current.querySelector("h1");
     document.title = title.textContent + " · Class 2";
     byId("jump").value = closing ? "closing" : current.id;
-    byId("position-label").textContent = closing ? "Closing · Slide 6" :
+    byId("position-label").textContent = closing ? "Closing · " + current.dataset.short :
       demo ? "Factory · " + current.dataset.short : current.dataset.short;
     byId("position-count").textContent = (index + 1) + " / " + sequence.length;
     byId("previous").disabled = index === 0;
@@ -159,7 +160,7 @@
     }
     const direction = previous < 0 || reducedMotion.matches ? 0 : Math.sign(index - previous);
     const from = sequence[previous]?.id, to = sequence[index].id;
-    const machinePair = (from === config.demoFrom && to === firstDemo.id) || (from === firstDemo.id && to === config.demoFrom);
+    const machinePair = (from === config.demoFrom && to === machineStep.id) || (from === machineStep.id && to === config.demoFrom);
     if (direction && machinePair && !interrupted && typeof document.startViewTransition === "function") {
       try {
         const transition = document.startViewTransition(() => {

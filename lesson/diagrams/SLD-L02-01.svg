@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-01-figure-title SLD-L02-01-figure-desc"><title id="SLD-L02-01-figure-title">From action boundary to data boundary</title><desc id="SLD-L02-01-figure-desc">An action-boundary card asks what the output can change. An arrow carries attention to a data-boundary card asking what information is used and moved. A shared record preserves the use case, rationale, owner, gaps and gate.</desc>
+<rect id="SLD-L02-01-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-01-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-01-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Two boundaries, one governed use case</text>
+</g>
+<rect id="SLD-L02-01-shape-003" x="64" y="180" width="492" height="246" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-01-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="32" font-weight="700">
+<text x="84" y="227.76" text-anchor="start">Action boundary</text>
+</g>
+<g id="SLD-L02-01-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="25" font-weight="400">
+<text x="84" y="272.28999999999996" text-anchor="start">What can the output change?</text>
+</g>
+<g id="SLD-L02-01-text-006" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="87" y="348.53" text-anchor="start">Recommendation / preparation /</text>
+<text x="87" y="374.15" text-anchor="start">execution</text>
+</g>
+<polyline id="SLD-L02-01-connector-007" points="580,302 694,302" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-01-arrowhead-008" points="694,302 685.2241743810963,306.79425538604204 685.2241743810963,297.20574461395796" fill="#24252A" />
+<rect id="SLD-L02-01-shape-009" x="720" y="180" width="496" height="246" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-01-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="32" font-weight="700">
+<text x="740" y="227.76" text-anchor="start">Data boundary</text>
+</g>
+<g id="SLD-L02-01-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="25" font-weight="400">
+<text x="740" y="272.28999999999996" text-anchor="start">What information is used and</text>
+<text x="740" y="302.78999999999996" text-anchor="start">moved?</text>
+</g>
+<g id="SLD-L02-01-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<text x="743" y="348.53" text-anchor="start">Capture / process / transfer / retain</text>
+</g>
+<rect id="SLD-L02-01-shape-013" x="64" y="486" width="1152" height="100" rx="18" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-01-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="89" y="542.25" text-anchor="start">Carry forward: use case, rationale, owner, gaps and gate</text>
+</g>
+</g></svg>

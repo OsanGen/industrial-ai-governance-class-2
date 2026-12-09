@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-09-figure-title SLD-L02-09-figure-desc"><title id="SLD-L02-09-figure-title">Industrial data lifecycle with controls at every stage</title><desc id="SLD-L02-09-figure-desc">Capture, process, and transfer or output form the main path. Retained copies, access and deletion rules attach to every stage. Deletion is not shown as an automatic endpoint.</desc>
+<rect id="SLD-L02-09-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g id="SLD-L02-09-content-inset" transform="translate(58 36) scale(0.9)">
+<g id="SLD-L02-09-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<text x="56" y="69.9" text-anchor="start">Follow the information through its lifecycle</text>
+</g>
+<g id="SLD-L02-09-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<text x="56" y="105.67" text-anchor="start">Retained copies, access and deletion rules apply across every stage.</text>
+</g>
+<rect id="SLD-L02-09-shape-004" x="60" y="206" width="340" height="168" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-09-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="80" y="247.25" text-anchor="start">Capture</text>
+</g>
+<g id="SLD-L02-09-text-006" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="80" y="287.46" text-anchor="start">What is collected?</text>
+</g>
+<polyline id="SLD-L02-09-connector-007" points="413,290 457,290" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-09-arrowhead-008" points="457,290 448.22417438109625,294.79425538604204 448.22417438109625,285.20574461395796" fill="#24252A" />
+<polyline id="SLD-L02-09-connector-009" points="230,386 230,460" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<rect id="SLD-L02-09-shape-010" x="470" y="206" width="340" height="168" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-09-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="490" y="247.25" text-anchor="start">Process</text>
+</g>
+<g id="SLD-L02-09-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="490" y="287.46" text-anchor="start">What is produced?</text>
+</g>
+<polyline id="SLD-L02-09-connector-013" points="823,290 867,290" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-09-arrowhead-014" points="867,290 858.2241743810963,294.79425538604204 858.2241743810963,285.20574461395796" fill="#24252A" />
+<polyline id="SLD-L02-09-connector-015" points="640,386 640,460" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<rect id="SLD-L02-09-shape-016" x="880" y="206" width="340" height="168" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-09-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<text x="900" y="247.25" text-anchor="start">Transfer / output</text>
+</g>
+<g id="SLD-L02-09-text-018" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<text x="900" y="287.46" text-anchor="start">What leaves or is used?</text>
+</g>
+<polyline id="SLD-L02-09-connector-019" points="1050,386 1050,460" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+<rect id="SLD-L02-09-shape-020" x="60" y="464" width="1160" height="130" rx="18" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
+<g id="SLD-L02-09-text-021" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<text x="82" y="504.32" text-anchor="start">At every stage</text>
+</g>
+<g id="SLD-L02-09-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="400">
+<text x="82" y="557.25" text-anchor="start">Retained copies / access / retention / deletion rules</text>
+</g>
+<g id="SLD-L02-09-text-023" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<text x="64" y="661.81" text-anchor="start">Deletion must be specified and verified. It is not an automatic final step after an output.</text>
+</g>
+</g></svg>

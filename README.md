@@ -36,15 +36,29 @@ The Lesson 2 activity clock starts at 30 minutes on slide 17. Moving to slide 18
 
 ## Edit and rebuild
 
-The assembled text and tables are native HTML in [index.html](index.html). Find a screen by its stable ID, such as `SLD-L02-13`. Its teaching diagram is inline SVG in the template named `diagram-SLD-L02-13`. Text labels, shapes and connector coordinates can be edited directly. Save direct edits in a copy if you also plan to regenerate the deck.
+A checkout contains the full editable lesson. Start with the stable slide ID from the live URL. For example, slide 15 uses `SLD-L02-15` for both its HTML and its diagram.
 
-To rebuild the delivered version, run the following from the presentation folder with Python 3 and the original handoff ZIP. The builder also accepts an extracted flat handoff directory.
+| To change | Edit |
+| --- | --- |
+| A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
+| A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
+| Slide order, sections, pacing, or the closing destination | [Lesson manifest](lesson/manifest.json) |
+| The factory walkthrough order, narratives, streams, or worked examples | [Factory case](factory-case.json). Each step’s `view` selects its controls and printable table. |
+| Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), and [deck styles](deck.css) |
+| Factory controls and layout | [Demo script](factory-demo.js) and [demo styles](factory-demo.css) |
+
+From the repository root, build with Python 3.9 or newer and open `index.html` to preview.
 
 ```sh
-python3 build.py ~/Downloads/spc_l02_20261208_r002__CODEX_HANDOFF.zip
+python3 build.py
+python3 build.py --check
 ```
 
-The builder checks the slide order and illustration hashes, then writes `index.html` and the four original PNGs in `assets/`. The static walkthrough and optional interactive controls share the same case data. All assets are bundled for offline use. [Case data](factory-case.json) · [Builder](build.py) · [Player template](player.template.html) · [Presenter controls](presenter.js) · [Deck styles](deck.css) · [Demo script](factory-demo.js) · [Demo styles](factory-demo.css)
+The build uses the Python standard library. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
+
+Commit the edited source files with the rebuilt [index.html](index.html) to publish through the existing GitHub Pages site. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken cue references. [Browser checks](QA.md#repeat-the-browser-checks)
+
+To compare against the original r002 handoff, run `python3 build.py --check /path/to/handoff.zip`. The builder also accepts an extracted handoff directory. Omitting `--check` in this mode builds the original teaching slides with the current player and factory case. The editable lesson files stay available for the next standard build.
 
 Headings use Sora and body copy uses Inter. The bundled Latin font files are embedded when the HTML is built. The font binaries and their licenses travel with this folder. [Sora font](https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-xo6eeIw.woff2) · [Sora license](fonts/Sora-OFL.txt) · [Inter font](https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) · [Inter license](fonts/Inter-OFL.txt)
 
