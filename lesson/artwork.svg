@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson-artwork" width="0" height="0" aria-hidden="true">
+  <!-- Shared illustrations use a 144 by 88 drawing area. Labels remain in HTML. -->
+  <defs>
+    <symbol id="art-camera" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <g fill="none" stroke="#24252A" stroke-width="1.3" stroke-linejoin="round">
+        <path d="M17 24V15H29m98 9v-9h-12M17 64v9h12m98-9v9h-12" stroke-width="2"/>
+        <path d="M24 64h96M43 64V27h47l17 8v29z" fill="#FFFFFF"/>
+        <path d="M90 27v37M43 49h64M48 31h35v15H48zM47 53h13v8H47z"/>
+        <path d="M94 35l8 3v6l-8-3z" fill="#F9E8AA"/>
+        <path d="M103 63l-4-11 3-8h8l4 8-2 11m-10-15-5 6m12-7 8 6" fill="#F9E8AA"/>
+        <circle cx="106" cy="40" r="4.5" fill="#FFFFFF"/>
+        <path d="M67 57h16m-16 3h12" stroke="#5A626D"/>
+      </g>
+    </symbol>
+    <symbol id="art-camera-minimum" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <rect x="27" y="19" width="90" height="49" rx="3" fill="#FFFFFF" stroke="#24252A" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle cx="72" cy="43.5" r="12" fill="none" stroke="#24252A"/>
+      <circle cx="72" cy="43.5" r="5" fill="#24252A"/>
+      <path d="M47 74h50" stroke="#5A626D" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="art-lidar" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <g fill="none" stroke="#3B5862" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".1 5.4" stroke-linejoin="round">
+        <path d="M23 65h96M43 64V27h47l17 8v20m-17-27v36M44 50h57m-51-16h31m-31 7h31m-30 17h34"/>
+        <path d="M98 66l4-14 4-8 4 9 4 12m-15-18 16-2m-12-7 2-4 4 3"/>
+      </g>
+      <path d="M18 72l34-18m-30 7 35-15m-32 2 25-10" stroke="#56666E" stroke-opacity=".4" stroke-dasharray="3 3" fill="none"/>
+      <circle cx="19" cy="72" r="4" fill="#FFFFFF" stroke="#24252A" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="art-lidar-minimum" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <g stroke="#24252A" stroke-width="1.3" fill="#FFFFFF">
+        <rect x="25" y="18" width="94" height="52" rx="2"/>
+        <path d="M56 18v52m32-52v52M25 44h94" stroke="#798990" stroke-dasharray="3 3"/>
+        <path d="M57 45h30v24H57z" fill="#D9EDF7"/>
+        <circle cx="72" cy="56.5" r="4" fill="#24252A"/>
+      </g>
+    </symbol>
+    <symbol id="art-vibration" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <path d="M20 23v43h104M20 44h104" fill="none" stroke="#657880" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M20 45l7-2 5-7 4 12 4 4 5-17 4 7 5-4 5 14 5-29 5 28 5-14 4 9 5-11 5 14 4-3 4 9 5-18 5 6 4-9 5 11 5-4 4 2"
+            fill="none" stroke="#24252A" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="art-vibration-minimum" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <path d="M26 67h92M30 41h87" stroke="#657880" stroke-width="1" stroke-dasharray="4 4"/>
+      <path d="M42 66V52h15v14zm24 0V31h15v35zm24 0V45h15v21z" fill="#FFFFFF" stroke="#24252A" stroke-width="1.5"/>
+      <path d="M66 47h15v19H66z" fill="#24252A"/>
+    </symbol>
+    <symbol id="art-notes" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#F4DDE8)"/>
+      <path d="M38 17h52l14 14v43H38z" fill="#FFFFFF" stroke="#24252A" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M90 17v14h14M47 34h33m-33 9h46m-46 9h24m-24 9h39" fill="none" stroke="#24252A" stroke-width="1.45" stroke-linecap="round"/>
+      <path d="M46 45h47v4H46zM47 63h32v4H47z" fill="#F4DDE8"/>
+    </symbol>
+    <symbol id="art-notes-minimum" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#F4DDE8)"/>
+      <path d="M38 17h52l14 14v43H38z" fill="#FFFFFF" stroke="#24252A" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M90 17v14h14M47 34h33m-33 17h27m-27 13h24" fill="none" stroke="#24252A" stroke-width="1.45" stroke-linecap="round"/>
+      <path d="M47 39h39v6H47zM48 56h46v6H48z" fill="#24252A"/>
+    </symbol>
+    <symbol id="art-defects" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <g fill="#FFFFFF" stroke="#24252A" stroke-width="1.45">
+        <path d="M18 62h107l-7 10H25z"/><path d="M27 66h88" stroke="#74848B"/>
+        <path d="M44 51v9c9 12 49 12 58 0v-9z" fill="#EDF1F3"/>
+        <ellipse cx="73" cy="51" rx="29" ry="13"/>
+        <path d="M61 39v11c2 7 21 7 24 0V39z"/>
+        <ellipse cx="73" cy="39" rx="12" ry="5" fill="#D9EDF7"/>
+        <path d="M89 53l5-3 5 2" fill="none"/>
+        <circle cx="53" cy="54" r="2"/><circle cx="79" cy="59" r="2"/>
+      </g>
+      <path d="M20 25h19m-19 6h32m-32 6h23" stroke="#77868D" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="art-defects-minimum" viewBox="0 0 144 88">
+      <rect x="6" y="5" width="132" height="78" rx="6" fill="var(--sample-tint,#D9EDF7)"/>
+      <path d="M40 65Q73 25 107 48M43 70Q80 39 107 54" fill="none" stroke="#24252A" stroke-width="1.5"/>
+      <path d="M67 53l12-9 8 5 9-6" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M43 34V23h13m45 0h12v11M43 58v13h13m45 0h12V58" fill="none" stroke="#24252A" stroke-width="2"/>
+    </symbol>
+    <symbol id="art-record" viewBox="0 0 144 88">
+      <g fill="#FFFFFF" stroke="#24252A" stroke-width="2" stroke-linejoin="round">
+        <path d="M38 20l53-7 8 62-53 7z" fill="#EDF1F3"/>
+        <path d="M54 8h42l13 13v56H54z"/>
+        <path d="M96 8v13h13M64 30h33m-33 8h33m-33 11h23m-23 9h29m-29 9h16" fill="none"/>
+        <path d="M54 25v-9h19v9z" fill="var(--sample-tint,#D9EDF7)"/>
+      </g>
+    </symbol>
+    <symbol id="art-stack" viewBox="0 0 144 88">
+      <g fill="#FFFFFF" stroke="#24252A" stroke-width="2" stroke-linejoin="round">
+        <path d="M32 56l41 19 40-19V44L73 62 32 44z"/>
+        <path d="M32 43l41 18 40-18V31L73 49 32 31z" fill="#EDF1F3"/>
+        <path d="M32 31l41 18 40-18-40-18-41 18z" fill="var(--sample-tint,#D9EDF7)"/>
+      </g>
+    </symbol>
+    <symbol id="art-edge" viewBox="0 0 144 88">
+      <g stroke="#24252A" stroke-width="2" stroke-linejoin="round">
+        <rect x="35" y="22" width="74" height="44" rx="5" fill="var(--sample-tint,#D9EDF7)"/>
+        <path d="M42 48h60v12H42z" fill="#FFFFFF"/>
+        <path d="M43 29v11m7-11v11m7-11v11m7-11v11m7-11v11m7-11v11m7-11v11m7-11v11m7-11v11" fill="none" stroke-width="1.25"/>
+        <path d="M49 52h12v4H49zm17 0h12v4H66z" fill="#24252A"/>
+        <circle cx="95" cy="54" r="2" fill="#24252A"/>
+      </g>
+    </symbol>
+    <symbol id="art-gate" viewBox="0 0 144 88">
+      <g stroke="#24252A" stroke-width="2" stroke-linejoin="round">
+        <path d="M22 43h30m40 0h30" stroke-dasharray="5 4"/>
+        <path d="M45 69h55M51 69V20h43v49" fill="none"/>
+        <path d="M58 43h29v24H58z" fill="var(--sample-tint,#D9EDF7)"/>
+        <path d="M64 43v-6a8.5 8.5 0 0117 0v6" fill="none"/>
+        <circle cx="72.5" cy="54" r="2" fill="#24252A"/>
+      </g>
+    </symbol>
+    <symbol id="art-review" viewBox="0 0 144 88">
+      <g stroke="#24252A" stroke-width="2" stroke-linejoin="round">
+        <path d="M23 73L41 31l52-1 29 43z" fill="var(--sample-tint,#F4DDE8)"/>
+        <path d="M47 52h49l-8 14H42z" fill="#FFFFFF"/>
+        <circle cx="54" cy="25" r="9" fill="#FFFFFF"/><circle cx="86" cy="25" r="9" fill="#FFFFFF"/>
+        <path d="M34 50l10-9h18l11 9m-1 0 7-9h16l12 9M51 56h26m-29 5h29" fill="none" stroke-width="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="art-clock" viewBox="0 0 144 88">
+      <circle cx="72" cy="44" r="29" fill="var(--sample-tint,#D9EDF7)" stroke="#24252A" stroke-width="2"/>
+      <path d="M72 23v5m21 16h-5m-16 21v-5m-21-16h5M72 33v12l11 6" stroke="#24252A" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-count" viewBox="0 0 144 88">
+      <g fill="#FFFFFF" stroke="#24252A" stroke-width="2">
+        <rect x="39" y="20" width="66" height="48" rx="4" fill="var(--sample-tint,#D9EDF7)"/>
+        <path d="M53 36v18m9-18v18m9-18v18m9-18v18m-32-2 36-15m10 2v15" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="art-stop" viewBox="0 0 144 88">
+      <path d="M50 22h44l11 11v22L94 66H50L39 55V33Z" fill="var(--sample-tint,#F9E8AA)" stroke="#24252A" stroke-width="2"/>
+      <path d="M53 44h38" stroke="#24252A" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>

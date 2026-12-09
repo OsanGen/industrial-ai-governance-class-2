@@ -15,6 +15,8 @@
     defects: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><path d="m14.8 9.2 2.2-2.1"/>'
   };
   const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${graphics[key]}</svg>`;
+  const specimen = (key, form) => `<svg class="record-specimen" viewBox="0 0 144 88" aria-hidden="true"
+    focusable="false"><use href="#art-${key}${form === "minimum" ? "-minimum" : ""}"></use></svg>`;
   const byId = id => document.getElementById(id);
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const keys = Object.keys(streams);
@@ -48,7 +50,16 @@
     const run = loadRun();
     let view = "cell";
     const choiceFor = key => run.choices[key] || streams[key].example;
-    const routeFor = key => routes[choiceFor(key).route] || pending;
+    function routeFor(key) {
+      const {form, route} = choiceFor(key);
+      const proposal = streams[key][form].blockedProposal;
+      if (proposal?.route === route) {
+        return {...routes.prohibited, code: "prohibited", destination: proposal.destination, rule: proposal.rule};
+      }
+      return {...(routes[route] || pending), code: route};
+    }
+    const caseRule = route => route.rule
+      ? '<p class="case-rule"><strong>Camera case rule.</strong> ' + route.rule + '</p>' : "";
     const provenance = key => run.choices[key] ? "Your edit" : "Worked example";
     const edits = () => {
       const count = Object.keys(run.choices).length;
@@ -64,10 +75,11 @@
         <span class="stream-glyph">${icon(s.icon)}</span><span><b>${s.name}</b><small>${s.type}</small></span></button>`;
     }).join("");
 
-    function formChoice(choice) {
-      return `<fieldset class="representation"><legend>Representation</legend><div class="segmented">${
+    function formChoice(choice, illustrated = false) {
+      return `<fieldset class="representation"><legend>Representation</legend><div class="segmented${illustrated ? " illustrated" : ""}">${
         [["raw", "Raw record"], ["minimum", "Minimum data"]].map(([value, label]) =>
-          `<label><input type="radio" name="factory-form" id="form-${value}" value="${value}" ${choice.form === value ? "checked" : ""}><span>${label}</span></label>`).join("")
+          `<label><input type="radio" name="factory-form" id="form-${value}" value="${value}" ${choice.form === value ? "checked" : ""}>
+          <span>${illustrated ? specimen(run.selected, value) : ""}${label}</span></label>`).join("")
       }</div>${choice.route ? '<small class="representation-note">Changing the record reopens its routing decision.</small>' : ""}</fieldset>`;
     }
 
@@ -88,7 +100,7 @@
 
     function exposureView(s, choice) {
       const data = s[choice.form];
-      return `<div class="factory-panel-inner">${title(s)}${formChoice(choice)}
+      return `<div class="factory-panel-inner">${title(s)}${formChoice(choice, true)}
         <div class="sample-record"><p>Illustrative record</p><h3>${data.name}</h3><samp>${data.sample}</samp></div>
         <div class="fact-pair"><section><h3>Directly visible</h3><p>${data.visible}</p></section>
         <section><h3>Possible inference</h3><p>${data.inference}</p></section></div>
@@ -100,18 +112,13 @@
       const options = Object.entries(routes).map(([key, r]) =>
         `<label class="route-choice"><input type="radio" id="route-${key}" name="factory-route" value="${key}" ${key === choice.route ? "checked" : ""}>
           <span><b>${r.name}</b><small>${r.help}</small></span></label>`).join("");
-      const cameraNote = cameraRule(choice);
       return `<div class="factory-panel-inner"><div class="panel-top">${title(s)}<p class="classification-count">${edits()}</p></div>
         ${formChoice(choice)}<fieldset class="route-options"><legend>Processing boundary</legend><div>${options}</div></fieldset>
-        <div class="route-path"><div><small>Selected record</small><strong>${s[choice.form].name}</strong></div>
-        <span aria-hidden="true">${choice.route === "prohibited" ? "⊣" : "→"}</span>
+        <div class="route-path" data-route="${route.code}">
+        <div><small>Selected record</small><strong>${s[choice.form].name}</strong></div>
+        <span class="route-line" aria-hidden="true"></span>
         <div><small>Proposed destination</small><strong>${route.destination}</strong></div></div>
-        <p class="route-result"><strong>${route.gate}.</strong> ${route.movement}</p>${cameraNote}</div>`;
-    }
-
-    function cameraRule(choice) {
-      return run.selected === "camera" && choice.route === "cloud" && choice.form === "raw"
-        ? '<p class="case-rule"><strong>Camera case rule.</strong> This purpose prohibits sending continuous raw worker-facing footage to a general external service. Consider local detection and a bounded event or count.</p>' : "";
+        <p class="route-result"><strong>${route.gate}.</strong> ${route.movement}</p>${caseRule(route)}</div>`;
     }
 
     function retentionView(s, choice) {
@@ -123,9 +130,11 @@
           <div class="range-ends"><span>1 day</span><span>30 days</span></div>
           <div class="retention-total"><strong id="sample-total"></strong><span>sample records per store</span></div>
           <div class="day-bars" aria-hidden="true">${"<i></i>".repeat(30)}</div>
-          <p>Each bar adds one day at one hypothetical sample per hour. A longer history can reveal shift patterns or production changes.</p></div>
+          <div class="day-detail"><div class="hour-marks" aria-hidden="true">${"<i></i>".repeat(24)}</div>
+          <p>Each bar adds one day at one hypothetical sample per hour. A longer history can reveal shift patterns or production changes.</p></div></div>
         <p class="retention-basis"><strong>${route.name}</strong> · ${s[choice.form].name} · <span class="row-origin">${provenance(run.selected)}</span></p>
-        ${choice.route === "prohibited" ? '<p class="route-result">The workflow is blocked. This window models what an existing store could still hold.</p>' : ""}
+        ${route.code === "prohibited" ? '<p class="route-result">The workflow is blocked. This window models what an existing store could still hold.</p>' : ""}
+        ${caseRule(route)}
         <div class="fact-pair"><section><h3>Copies to account for</h3><p>${route.copies}</p></section>
         <section><h3>Required controls</h3><p>${route.control}</p></section></div>
         <p class="factory-footnote"><strong>Prohibited reuse.</strong> ${s.reuse}.</p></div>`;
@@ -146,7 +155,7 @@
         const stream = streams[key], c = choiceFor(key), r = routeFor(key);
         return `<tr ${run.selected === key ? 'class="selected-row"' : ""}><th scope="row"><button id="matrix-${key}" data-stream="${key}" aria-controls="factory-group-review" aria-pressed="${key === run.selected}" tabindex="0">${stream.name}</button><small class="row-source">${provenance(key)}</small></th>
           <td data-label="Representation">${stream[c.form].name}</td><td data-label="Boundary">${r.name}</td>
-          <td data-label="Modeled window">${c.days} ${c.days === 1 ? "day" : "days"}</td><td data-label="Gate">${r.gate}</td></tr>`;
+          <td data-label="Modeled window">${c.days} ${c.days === 1 ? "day" : "days"}</td><td data-label="Gate" data-route="${r.code}">${r.gate}</td></tr>`;
       }).join("");
       return `<div class="factory-panel-inner matrix-panel"><div class="panel-top"><h2>Edge-vs-Cloud Telemetry Triage Matrix</h2>
         <p class="classification-count">${edits()}</p></div>
@@ -155,7 +164,7 @@
         <section class="shareback" id="factory-group-review" aria-labelledby="group-review-title" tabindex="-1"><h3 id="group-review-title">${s.name} for group review</h3>
         <dl><dt>Decision</dt><dd>${data.name}. ${route.name}. ${route.gate}.</dd>
         <dt>Risk</dt><dd>${data.inference}</dd><dt>Safeguard</dt><dd>${s.safeguard} The proposed reviewer is the ${s.owner.toLowerCase()}.</dd>
-        <dt>Evidence</dt><dd>${s.evidence}</dd></dl>${cameraRule(choice)}
+        <dt>Evidence</dt><dd>${s.evidence}</dd></dl>${caseRule(route)}
         <button type="button" class="matrix-return">Back to selected row</button></section>
         <p class="factory-footnote">The modeled window is a planning assumption. Access, retention and deletion still need verification.</p></div>`;
     }

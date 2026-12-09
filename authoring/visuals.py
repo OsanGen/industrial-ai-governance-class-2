@@ -4,6 +4,8 @@ import copy
 import xml.etree.ElementTree as ET
 from html import escape
 
+from .mechanisms import MECHANISMS, artwork, marked_labels
+
 
 ART = {
     "inspection": ("stk_002_l02_inspection.png", "An enclosed inspection machine with a component, camera, and sensors."),
@@ -23,10 +25,57 @@ def image_html(key, images, scene, pid, shared=""):
             f'alt="{escape(alt)}"{share}>')
 
 
-def flow(labels, active=-1):
-    nodes = [f'<li class="{"active" if i == active else ""}"><span>{escape(label)}</span></li>'
-             for i, label in enumerate(labels)]
-    return '<ol class="visual-flow">' + "".join(nodes) + "</ol>"
+def flow(labels, active=-1, symbols=(), boundary_at=-1):
+    nodes = []
+    for i, (label, icon) in enumerate(marked_labels(labels, symbols)):
+        modifier = " active" if i == active else ""
+        if i == boundary_at:
+            modifier += " live-boundary"
+        nodes.append(f'<li class="flow-step{modifier}">{icon}<span>{label}</span></li>')
+    modifier = " has-symbols" if symbols else ""
+    return f'<ol class="visual-flow{modifier}">' + "".join(nodes) + "</ol>"
+
+
+def stream_labels():
+    streams = [("camera", "Camera"), ("lidar", "LiDAR"), ("vibration", "Vibration"),
+               ("notes", "Maintenance notes"), ("defects", "Defect images")]
+    return '<ul class="stream-wires">' + "".join(
+        f'<li>{artwork(key, "stream-sample")}<strong>{label}</strong></li>' for key, label in streams) + "</ul>"
+
+
+def held_gate(spec, image):
+    status = spec["status"]
+    symbol = "stop" if status == "Prohibited" else "gate"
+    origin = escape(spec.get("origin", "Local"))
+    destination = escape(spec.get("to", "Remote processing"))
+    evidence = spec.get("evidence", [])
+    details = "".join(f'<li>{escape(field)}</li>' for field in evidence)
+    target = f'<ul>{details}</ul>' if evidence else f'<span>{destination}</span>'
+    return (f'<div class="held-gate"><div class="gate-origin">{image}<strong>{origin}</strong></div>'
+            '<div class="gate-divider" aria-hidden="true"></div>'
+            f'<div class="gate-review">{artwork(symbol)}<strong>{escape(status)}</strong>{target}</div></div>')
+
+
+def record(spec):
+    title = escape(spec.get("title", "Telemetry triage"))
+    groups = "".join(f'<li><strong>{escape(label)}</strong></li>'
+                     for label in spec.get("fields", ["Data + purpose", "Boundary + route", "Controls + owner", "Evidence + gaps"]))
+    fields = f'<ul class="record-fields">{groups}</ul>'
+    if spec.get("paired"):
+        marks = "<i></i>" * 5
+        fields = ('<div class="paired-record"><section><strong>Initial</strong>'
+                  f'<div class="initial-fields" aria-hidden="true">{marks}</div></section>'
+                  f'<section><strong>Revised</strong>{fields}</section></div>')
+    return f'<div class="decision-record"><div class="record-tab">{title}</div>{fields}</div>'
+
+
+def report(spec):
+    rows = []
+    for i, label in enumerate(("Decision", "Risk", "Safeguard", "Evidence")):
+        class_name = " class=\"report-active\"" if i in spec.get("active", []) else ""
+        rows.append(f'<li{class_name}><span>{label}</span></li>')
+    return ('<div class="clock-face"><strong>60</strong><span>seconds to defend it</span></div>'
+            '<ol class="report-parts">' + "".join(rows) + "</ol>")
 
 
 def visual_html(spec, images, scene, pid, diagram):
@@ -34,7 +83,9 @@ def visual_html(spec, images, scene, pid, diagram):
     key = spec.get("image")
     image = image_html(key, images, scene, pid, spec.get("share", "")) if key else ""
     caption = spec.get("caption", "")
-    if kind == "panel":
+    if kind in MECHANISMS:
+        body = MECHANISMS[kind](spec, image)
+    elif kind == "panel":
         source = ET.fromstring(diagram)
         panel = ET.Element(source.tag, {"viewBox": " ".join(map(str, spec["viewbox"])),
                                        "role": "img", "aria-label": spec["alt"]})
@@ -64,33 +115,34 @@ def visual_html(spec, images, scene, pid, diagram):
         body += '<div class="lane-reading">' + "".join(
             f'<span>{escape(s)}</span>' for s in spec["labels"]) + "</div>"
     elif kind == "streams":
-        labels = ["Camera", "LiDAR", "Vibration", "Maintenance notes", "Defect images"]
-        body = '<div class="stream-machine">' + image + '</div><div class="stream-wires">' + "".join(
-            f'<div><span class="stream-mark"></span><strong>{label}</strong></div>' for label in labels) + "</div>"
+        body = f'<div class="stream-machine">{image}</div>' + stream_labels()
     elif kind == "flow":
-        body = image + flow(spec["steps"], spec.get("active", -1))
+        body = image + flow(spec["steps"], spec.get("active", -1), spec.get("symbols", ()), spec.get("boundary_at", -1))
         if "branches" in spec:
             body += '<div class="flow-branches">' + "".join(f"<span>{escape(s)}</span>" for s in spec["branches"]) + "</div>"
     elif kind == "layers":
+        layers = [("Raw", "Video frames", "camera"), ("Derived", "Occupancy count", "count"),
+                  ("Context", "Time · line · location", "clock"), ("Output", "Proximity alert", "camera-minimum"),
+                  ("Log", "Access record", "record")]
         body = '<div class="record-stack">' + "".join(
             f'<div class="record-sheet {"active" if i in spec.get("active", []) else ""}">'
-            f'<strong>{name}</strong><span>{example}</span></div>'
-            for i, (name, example) in enumerate([("Raw", "Video frames"), ("Derived", "Occupancy count"),
-                ("Context", "Time · line · location"), ("Output", "Proximity alert"), ("Log", "Access record")])) + "</div>"
+            f'{artwork(symbol)}<strong>{name}</strong><span>{example}</span></div>'
+            for i, (name, example, symbol) in enumerate(layers)) + "</div>"
     elif kind == "gate":
-        body = image + '<div class="gate-path"><span>' + escape(spec.get("origin", "Local")) + '</span><div class="gate-bar"></div><strong>' + escape(spec["status"]) + '</strong><span>' + escape(spec.get("to", "Remote processing")) + "</span></div>"
+        body = held_gate(spec, image)
     elif kind == "crop":
         body = '<div class="crop-frame">' + image + '<span class="crop-corner"></span></div>'
         body += flow(spec.get("steps", ["Component image", "Necessary crop", "Minimum context"]), 1)
     elif kind == "timeline":
         rounds = [("Roles", 3), ("Risk scan", 5), ("Evidence", 8), ("Decision", 6), ("Prepare", 5), ("Shareback", 3)]
-        body = '<div class="clock-face"><strong>30</strong><span>minutes total</span></div><div class="round-track">' + "".join(
-            f'<span style="--minutes:{minutes}" aria-label="{name}, {minutes} minutes"></span>' for name, minutes in rounds) +  '</div><div class="round-key">' + ''.join(f'<span style="--minutes:{minutes}">{minutes}</span>' for _, minutes in rounds) + '</div>'
+        body = ('<div class="clock-face"><strong>30</strong><span>minutes total</span></div>'
+                '<ol class="round-track" aria-label="Activity rounds">' + "".join(
+                    f'<li style="--minutes:{minutes}" aria-label="{name}, {minutes} minutes">'
+                    f'<span>{minutes}</span></li>' for name, minutes in rounds) + "</ol>")
     elif kind == "report":
-        body = '<div class="clock-face"><strong>60</strong><span>seconds to defend it</span></div>' + flow(["Decision", "Risk", "Safeguard", "Evidence"])
+        body = report(spec)
     elif kind == "record":
-        body = '<div class="decision-record"><div class="record-tab">' + escape(spec.get("title", "Telemetry triage")) + '</div>' + "".join(
-            f'<div><strong>{escape(label)}</strong><span></span></div>' for label in spec.get("fields", ["Data + purpose", "Boundary + route", "Controls + owner", "Evidence + gaps"])) + "</div>"
+        body = record(spec)
     else:
         raise ValueError(f"Unknown storyboard visual: {kind}")
     if caption:

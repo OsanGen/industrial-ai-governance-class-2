@@ -133,11 +133,31 @@ async function verifyFactory({page, browser, entry, root, factory, player, ids, 
   await shot("factory-2-exposure"); await visit("routing");
   behavioral((await page.locator(".case-diagram svg:visible").textContent()).includes("Evidence pending"), "The evidence comparison is available inline on the routing screen");
   await page.locator("#route-cloud").check();
-  behavioral(await page.locator(".case-rule").isVisible(), "A proposed raw camera transfer shows the general-service prohibition");
+  behavioral(await page.locator(".case-rule").isVisible() &&
+    (await page.locator(".route-path").innerText()).includes("General external service") &&
+    (await page.locator(".route-result").innerText()).includes("Use blocked"),
+    "The continuous raw-camera proposal to the general external service is explicitly blocked");
+  await next(); await visible(views.retention);
+  behavioral(await page.locator(".case-rule").isVisible() &&
+    (await page.locator(".retention-basis").innerText()).includes("Prohibited") &&
+    (await page.locator(".route-result").innerText()).includes("existing store"),
+    "Retention carries the camera block and distinguishes preexisting copies");
+  await next(); await visible(views.matrix);
+  await page.reload();
+  behavioral((await matrix.first().locator("td").allTextContents()).at(-1) === routes.prohibited.gate &&
+    (await matrix.first().innerText()).includes(routes.prohibited.name) &&
+    (await page.locator(".shareback").innerText()).includes("Continuous video. Prohibited. Use blocked.") &&
+    await page.locator(".case-rule").isVisible(), "Matrix decision and persisted gate both retain the camera block");
+  await previous(); await previous(); await visible(views.routing);
   await page.locator("#route-cloud").press("ArrowRight");
   behavioral(await page.locator("#route-restricted").isChecked() && page.url().endsWith("#" + views.routing), "Native radio keys keep the current step");
   await chooseForm("minimum");
-  behavioral(await page.locator("input[name=factory-route]:checked").count() === 0, "A representation change reopens the learner’s route decision");
+  behavioral(await page.locator("input[name=factory-route]:checked").count() === 0 &&
+    (await page.locator(".route-result").innerText()).includes("Decision required") &&
+    await page.locator(".case-rule").count() === 0, "A minimum representation reopens routing without carrying over the raw-camera block");
+  await page.locator("#route-cloud").check();
+  behavioral((await page.locator(".route-result").innerText()).includes(routes.cloud.gate) &&
+    await page.locator(".case-rule").count() === 0, "A minimum camera event can propose controlled cloud and still requires evidence");
   await chooseForm("raw");
   for (const key of keys) {
     await pick(key); await page.locator("#route-" + (testRoutes[key] || "edge")).check();

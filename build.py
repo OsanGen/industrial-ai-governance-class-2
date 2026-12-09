@@ -132,6 +132,7 @@ def render(root, lesson, handouts):
     pages = [page for _, group in sections for page in group]
     values = {
         "FONT_RULES": embedded_fonts(root),
+        "ARTWORK": (root / "lesson" / "artwork.svg").read_text(encoding="utf-8").strip(),
         "SLIDES": reading_navigation(pages, config["closingPages"], handouts, config.get("aliases", {})),
         "FIRST_HANDOUT": handouts[0]["href"] if handouts else "#",
         "OPTIONS": menu_options(sections),

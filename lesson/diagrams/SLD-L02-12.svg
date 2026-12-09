@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-12-figure-title SLD-L02-12-figure-desc"><title id="SLD-L02-12-figure-title">Five control questions before a data path advances</title><desc id="SLD-L02-12-figure-desc">Five equally sized control cards ask about access, retention, deletion, permitted use and ownership. The labels are requirements, not proof that controls exist.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-12-figure-title SLD-L02-12-figure-desc"><title id="SLD-L02-12-figure-title">Five control questions before a data path advances</title><desc id="SLD-L02-12-figure-desc">Five equally sized control cards ask about access, retention, deletion, permitted use and ownership. The labels are requirements. Verify evidence for deletion and permitted reuse, with an accountable owner responsible for verification and changes.</desc>
 <rect id="SLD-L02-12-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
 <g id="SLD-L02-12-content-inset" transform="translate(58 36) scale(0.9)">
 <g id="SLD-L02-12-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
@@ -66,5 +66,12 @@
 </g>
 <g id="SLD-L02-12-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">Control requirements are not evidence that the controls are implemented.</text>
+</g>
+<g id="SLD-L02-12-evidence-role" font-family="Inter, sans-serif" fill="#24252A">
+  <rect x="62" y="558" width="344" height="55" rx="4" fill="#D9EDF7"/>
+  <text x="80" y="592" font-size="21" font-weight="700">Verify deletion and reuse controls</text>
+  <text x="498" y="594" font-size="19">verifies controls and handles changes</text>
+  <path d="M469 608H899" stroke="#24252A" stroke-dasharray="4 5"/>
+  <text x="938" y="592" font-size="22" font-weight="700">Accountable owner</text>
 </g>
 </g></svg>

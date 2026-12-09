@@ -53,7 +53,12 @@
         "name": "Continuous video",
         "sample": "Zone B · full frame · worker beside the cell",
         "visible": "Faces, equipment, paths and the surrounding floor plan.",
-        "inference": "Repeated footage can reveal shift patterns and individual routines."
+        "inference": "Repeated footage can reveal shift patterns and individual routines.",
+        "blockedProposal": {
+          "route": "cloud",
+          "destination": "General external service",
+          "rule": "This purpose prohibits sending continuous raw worker-facing footage to a general external service. Consider local detection and a bounded event or count."
+        }
       },
       "minimum": {
         "name": "Zone occupancy event",

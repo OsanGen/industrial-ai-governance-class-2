@@ -2023,7 +2023,15 @@
       "pass": true
     },
     {
-      "check": "A proposed raw camera transfer shows the general-service prohibition",
+      "check": "The continuous raw-camera proposal to the general external service is explicitly blocked",
+      "pass": true
+    },
+    {
+      "check": "Retention carries the camera block and distinguishes preexisting copies",
+      "pass": true
+    },
+    {
+      "check": "Matrix decision and persisted gate both retain the camera block",
       "pass": true
     },
     {
@@ -2031,7 +2039,11 @@
       "pass": true
     },
     {
-      "check": "A representation change reopens the learner’s route decision",
+      "check": "A minimum representation reopens routing without carrying over the raw-camera block",
+      "pass": true
+    },
+    {
+      "check": "A minimum camera event can propose controlled cloud and still requires evidence",
       "pass": true
     },
     {
@@ -2340,6 +2352,14 @@
     },
     {
       "check": "Previous retraces both closing assignment pages",
+      "pass": true
+    },
+    {
+      "check": "Restart clock on the activity opener begins a full run and leaves demo storage alone",
+      "pass": true
+    },
+    {
+      "check": "Revisiting the timeline preserves the capped deadline without a second deduction",
       "pass": true
     },
     {

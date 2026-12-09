@@ -237,7 +237,13 @@ async function main() {
     await page.setViewportSize({width:1280,height:800});
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.clock.install({time:new Date("2026-12-09T17:00:00Z")});
-    await page.evaluate(()=>sessionStorage.clear());
+    await page.goto(entry+"#"+factory.steps.find(step=>step.view==="routing").id);
+    await page.locator("#route-restricted").check();
+    await page.evaluate(()=>{
+      const {run}=JSON.parse(document.getElementById("deck-config").textContent);
+      sessionStorage.removeItem(run+".activityDeadline");
+    });
+    await page.reload();
     await page.goto(entry+"#SLD-L02-17");
     await page.reload();
     const remaining=()=>page.locator("#remaining").innerText();
@@ -260,6 +266,17 @@ async function main() {
     behavioral(await page.locator("#SLD-L02-06-p02").isVisible()&&await page.locator("#next").isDisabled(),"The closing sequence includes the company assignment and retains its position");
     await page.locator("#previous").click();await page.locator("#previous").click();
     behavioral(await page.locator("#SLD-L02-18-p03").isVisible(),"Previous retraces both closing assignment pages");
+
+    await page.locator("#jump").selectOption("SLD-L02-17");
+    const demoBeforeRestart=await page.evaluate(()=>sessionStorage.getItem("meridian.factory-demo.v2"));
+    await page.locator("#restart-clock").click();
+    behavioral(await remaining()==="30:00" && Boolean(demoBeforeRestart) &&
+      await page.evaluate(saved=>sessionStorage.getItem("meridian.factory-demo.v2")===saved,demoBeforeRestart),
+      "Restart clock on the activity opener begins a full run and leaves demo storage alone");
+    await page.locator("#jump").selectOption("SLD-L02-18");
+    await page.clock.fastForward(60000);
+    await page.locator("#previous").click();await page.locator("#next").click();
+    behavioral(await remaining()==="26:00","Revisiting the timeline preserves the capped deadline without a second deduction");
 
     await page.emulateMedia({media:"print"});
     behavioral(await page.locator(".story-slide:visible").count()===ids.length&&

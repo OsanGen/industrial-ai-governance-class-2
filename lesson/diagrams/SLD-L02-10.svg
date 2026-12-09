@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-10-figure-title SLD-L02-10-figure-desc"><title id="SLD-L02-10-figure-title">Main processing path and secondary automatic branches</title><desc id="SLD-L02-10-figure-desc">A main input-to-process-to-output path has separate dashed branches to logs, support and backups. These secondary paths require checks of access and limits.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-10-figure-title SLD-L02-10-figure-desc"><title id="SLD-L02-10-figure-title">Main processing path and secondary automatic branches</title><desc id="SLD-L02-10-figure-desc">A main input-to-process-to-output path has separate dashed branches to logs, support and backups. Each secondary exit passes through its own permission gate before any transfer.</desc>
 <rect id="SLD-L02-10-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
 <g id="SLD-L02-10-content-inset" transform="translate(58 36) scale(0.9)">
 <g id="SLD-L02-10-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
@@ -29,37 +29,45 @@
 <polygon id="SLD-L02-10-arrowhead-013" points="461,249 452.22417438109625,253.79425538604204 452.22417438109625,244.20574461395796" fill="#24252A" />
 <polyline id="SLD-L02-10-connector-014" points="816,249 875,249" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 <polygon id="SLD-L02-10-arrowhead-015" points="875,249 866.2241743810963,253.79425538604204 866.2241743810963,244.20574461395796" fill="#24252A" />
-<rect id="SLD-L02-10-shape-016" x="232" y="469" width="260" height="111" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
-<g id="SLD-L02-10-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
-<text x="252" y="508.39" text-anchor="start">Logs</text>
-</g>
-<g id="SLD-L02-10-text-018" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
-<text x="252" y="546.74" text-anchor="start">Verify access and limits</text>
-</g>
-<polyline id="SLD-L02-10-connector-019" points="639,398 362,398 362,455" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<polygon id="SLD-L02-10-arrowhead-020" points="362,455 357.20574461395796,446.22417438109625 366.79425538604204,446.22417438109625" fill="#24252A" />
-<rect id="SLD-L02-10-shape-021" x="562" y="469" width="260" height="111" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
-<g id="SLD-L02-10-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
-<text x="582" y="508.39" text-anchor="start">Support path</text>
-</g>
-<g id="SLD-L02-10-text-023" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
-<text x="582" y="546.74" text-anchor="start">Verify access and limits</text>
-</g>
-<polyline id="SLD-L02-10-connector-024" points="639,398 692,398 692,455" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<polygon id="SLD-L02-10-arrowhead-025" points="692,455 687.205744613958,446.22417438109625 696.794255386042,446.22417438109625" fill="#24252A" />
-<rect id="SLD-L02-10-shape-026" x="892" y="469" width="260" height="111" rx="16" fill="#FFFFFF" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
-<g id="SLD-L02-10-text-027" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700">
-<text x="912" y="508.39" text-anchor="start">Backups</text>
-</g>
-<g id="SLD-L02-10-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
-<text x="912" y="546.74" text-anchor="start">Verify access and limits</text>
-</g>
-<polyline id="SLD-L02-10-connector-029" points="639,398 1022,398 1022,455" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<polygon id="SLD-L02-10-arrowhead-030" points="1022,455 1017.205744613958,446.22417438109625 1026.794255386042,446.22417438109625" fill="#24252A" />
-<polyline id="SLD-L02-10-connector-031" points="639,330 639,345" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<polyline id="SLD-L02-10-connector-032" points="639,389 639,398" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<g id="SLD-L02-10-text-033" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
-<text x="640.5" y="377.53" text-anchor="middle">Secondary / automatic paths</text>
+<g id="SLD-L02-10-permission" font-family="Inter, sans-serif" fill="#24252A" text-anchor="middle">
+  <path d="M639 326V376M199 376H1072" fill="none" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+  <g id="SLD-L02-10-secondary-0">
+    <path d="M199 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="62" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <text x="199" y="441" font-size="20" font-weight="700">Permission required</text>
+    <path d="M199 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="62" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <text x="199" y="535" font-size="21" font-weight="650">Logs</text>
+    <text x="199" y="567" font-size="17">Verify access and limits</text>
+  </g>
+  <g id="SLD-L02-10-secondary-1">
+    <path d="M490 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="353" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <text x="490" y="441" font-size="20" font-weight="700">Permission required</text>
+    <path d="M490 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="353" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <text x="490" y="535" font-size="21" font-weight="650">Support path</text>
+    <text x="490" y="567" font-size="17">Verify access and limits</text>
+  </g>
+  <g id="SLD-L02-10-secondary-2">
+    <path d="M781 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="644" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <text x="781" y="441" font-size="20" font-weight="700">Permission required</text>
+    <path d="M781 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="644" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <text x="781" y="535" font-size="21" font-weight="650">Backups + exports</text>
+    <text x="781" y="567" font-size="17">Verify access and limits</text>
+  </g>
+  <g id="SLD-L02-10-secondary-3">
+    <path d="M1072 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="935" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <text x="1072" y="441" font-size="20" font-weight="700">Permission required</text>
+    <path d="M1072 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="935" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <text x="1072" y="535" font-size="21" font-weight="650">Updates + diagnostics</text>
+    <text x="1072" y="567" font-size="17">Verify access and limits</text>
+  </g>
+  <text x="62" y="636" font-size="18" text-anchor="start">Secondary / automatic paths stop before transfer while permission is unresolved.</text>
 </g>
 <g id="SLD-L02-10-text-034" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">The main output can be bounded while a secondary path remains unresolved.</text>

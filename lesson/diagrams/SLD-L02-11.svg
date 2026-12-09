@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-11-figure-title SLD-L02-11-figure-desc"><title id="SLD-L02-11-figure-title">Human review requires an explicit decision boundary</title><desc id="SLD-L02-11-figure-desc">An illustration of two staff reviewing a blank document sits beside five distinct review fields: reviewer, permitted input, destination, owner and exception.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-11-figure-title SLD-L02-11-figure-desc"><title id="SLD-L02-11-figure-title">Human review requires an explicit decision boundary</title><desc id="SLD-L02-11-figure-desc">An illustration of two staff reviewing a blank document sits beside five distinct review fields: reviewer, permitted input, destination, owner and exception. The usable fallback remains local, with an exception owner responsible for escalation.</desc>
 <rect id="SLD-L02-11-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
 <g id="SLD-L02-11-content-inset" transform="translate(58 36) scale(0.9)">
 <g id="SLD-L02-11-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
 <text x="56" y="69.9" text-anchor="start">Make the review boundary inspectable</text>
 </g>
-<image id="SLD-L02-11-raster-003" href="../../assets/spc_l02_20261208_r001__stk_003_shared_review.png" x="45" y="173" width="560" height="373" preserveAspectRatio="xMidYMid meet" />
+<image id="SLD-L02-11-raster-003" href="../../assets/spc_l02_20261208_r001__stk_003_shared_review.png" x="62" y="154" width="529" height="353" preserveAspectRatio="xMidYMid meet" />
 <rect id="SLD-L02-11-shape-004" x="662" y="146" width="552" height="79" rx="12" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
 <g id="SLD-L02-11-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700">
 <text x="681" y="178.53" text-anchor="start">Reviewer</text>
@@ -43,5 +43,13 @@
 </g>
 <g id="SLD-L02-11-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">A reviewer list does not establish an accountable owner or a permitted data path.</text>
+</g>
+<g id="SLD-L02-11-fallback-responsibility" font-family="Inter, sans-serif" fill="#24252A">
+  <path d="M80 520H607" stroke="#B9C3CC" stroke-width="1.5"/>
+  <text x="80" y="552" font-size="18">Local</text>
+  <text x="80" y="580" font-size="24" font-weight="700">Usable fallback</text>
+  <path d="M264 580H425" stroke="#24252A" stroke-dasharray="3 4"/>
+  <text x="276" y="567" font-size="16">handles exceptions</text>
+  <text x="446" y="580" font-size="22" font-weight="700">Exception owner</text>
 </g>
 </g></svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-16-figure-title SLD-L02-16-figure-desc"><title id="SLD-L02-16-figure-title">Interpret the blocked raw path and bounded candidate</title><desc id="SLD-L02-16-figure-desc">In this fictional scenario, continuous raw worker-facing video uploaded to a general external service is explicitly blocked. A distinct minimum-data candidate remains dashed, with destination controls to verify and evidence pending. Neither the candidate route nor its controls are approved or verified.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-16-figure-title SLD-L02-16-figure-desc"><title id="SLD-L02-16-figure-title">Interpret the blocked raw path and bounded candidate</title><desc id="SLD-L02-16-figure-desc">In this fictional scenario, continuous raw worker-facing video uploaded to a general external service is explicitly blocked. A distinct minimum-data candidate remains dashed, with destination controls to verify and evidence pending. Raw video stays local. Justified events or counts are separate candidates. Evidence is required before the proposed outbound path.</desc>
 <rect id="SLD-L02-16-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
 <g id="SLD-L02-16-content-inset" transform="translate(58 36) scale(0.9)">
 <g id="SLD-L02-16-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
@@ -12,7 +12,7 @@
 <text x="85" y="283.07" text-anchor="start">Continuous upload to a general</text>
 <text x="85" y="313.57" text-anchor="start">external service in this scenario</text>
 </g>
-<polyline id="SLD-L02-16-connector-006" points="121,357 542,357" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<polyline id="SLD-L02-16-connector-006" points="121,357 334,357" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <polyline id="SLD-L02-16-connector-007" points="334,337 334,378" fill="none" stroke="#24252A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 <g id="SLD-L02-16-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
 <text x="325.0" y="406.46" text-anchor="middle">BLOCKED</text>
@@ -32,5 +32,14 @@
 <g id="SLD-L02-16-text-014" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="400">
 <text x="65" y="525.32" text-anchor="start">A blocked route and an unapproved</text>
 <text x="65" y="554.6" text-anchor="start">candidate are distinct decisions.</text>
+</g>
+<g id="SLD-L02-16-evidence-path" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="650">
+  <rect x="697" y="335" width="495" height="42" rx="4" fill="#FFFFFF" stroke="#24252A"/>
+  <text x="711" y="362">Local raw video</text>
+  <path d="M865 355H930m-6-5 6 5-6 5" fill="none" stroke="#24252A" stroke-width="1.5"/>
+  <text x="948" y="362">Justified event</text>
+  <text x="711" y="413">Evidence required</text>
+  <path d="M883 407H938" stroke="#24252A" stroke-dasharray="5 4"/>
+  <text x="948" y="413">Proposed outbound path</text>
 </g>
 </g></svg>

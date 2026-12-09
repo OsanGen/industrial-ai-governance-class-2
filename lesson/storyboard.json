@@ -8,7 +8,7 @@
       ],
       "visual": {
         "kind": "panel",
-        "alt": "Workers and autonomous mobile robots at Shared Intersection X.",
+        "alt": "A worker in workwear beside a low-profile autonomous mobile robot at the fictional Shared Intersection X. No traffic route is shown.",
         "viewbox": [
           100,
           190,
@@ -33,7 +33,8 @@
           "SPC-L01-CARRY-A1-text-019"
         ]
       },
-      "minutes": 3
+      "minutes": 3,
+      "layout": "opening-scene"
     },
     {
       "blocks": [
@@ -42,7 +43,7 @@
       ],
       "visual": {
         "kind": "panel",
-        "alt": "Synthetic inputs feed offline recommendations and an initial triage record.",
+        "alt": "Source documents feed a read-only laptop, then a triage record. The laptop has no live-system connection.",
         "viewbox": [
           650,
           190,
@@ -101,14 +102,18 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "GTL identifies the required information or review.",
-        "steps": [
+        "kind": "choices",
+        "alt": "Three independent governance routes: information, business review and non-production review.",
+        "labels": [
           "00 · Information",
           "10 · Business review",
           "20 · Non-production review"
         ],
-        "vertical": true
+        "symbols": [
+          "record",
+          "review",
+          "edge"
+        ]
       },
       "minutes": 7,
       "title": "Choose the required review route."
@@ -125,13 +130,16 @@
         8
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Specialist review and the machine-impacting boundary.",
-        "steps": [
+        "kind": "choices",
+        "alt": "Two independent governance routes: specialist review and no machine-impacting change.",
+        "labels": [
           "30 · Specialist review",
           "40 · No machine-impacting change"
         ],
-        "vertical": true
+        "symbols": [
+          "review",
+          "stop"
+        ]
       },
       "minutes": 7,
       "title": "Name the stop and reviewers."
@@ -154,7 +162,14 @@
           "Approval click",
           "LIVE fleet manager"
         ],
-        "vertical": true
+        "vertical": true,
+        "symbols": [
+          "record",
+          "review",
+          "gate",
+          "edge"
+        ],
+        "boundary_at": 3
       },
       "minutes": 5,
       "layout": "workflow-page"
@@ -176,7 +191,8 @@
           "Prohibited next action",
           "Review + evidence",
           "Bounded executive sentence"
-        ]
+        ],
+        "paired": true
       },
       "minutes": 7,
       "layout": "record-page",
@@ -265,7 +281,13 @@
           "Keep + reuse",
           "Remove"
         ],
-        "vertical": true
+        "vertical": true,
+        "symbols": [
+          "record",
+          "gate",
+          "stack",
+          "stop"
+        ]
       },
       "title": "Draw the data boundary."
     }
@@ -314,14 +336,18 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Camera, LiDAR",
-        "steps": [
+        "kind": "choices",
+        "alt": "Camera and LiDAR supply separate streams of information.",
+        "labels": [
           "Camera",
           "LiDAR"
         ],
         "image": "inspection",
-        "share": "inspection"
+        "share": "inspection",
+        "symbols": [
+          "camera",
+          "lidar"
+        ]
       }
     },
     {
@@ -336,15 +362,20 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Vibration, Maintenance text, Defect image",
-        "steps": [
+        "kind": "choices",
+        "alt": "Vibration, maintenance text and defect images are independent sources.",
+        "labels": [
           "Vibration",
           "Maintenance text",
           "Defect image"
         ],
         "image": "component",
-        "share": "component"
+        "share": "component",
+        "symbols": [
+          "vibration",
+          "notes",
+          "defects"
+        ]
       },
       "title": "A waveform. A note. A defect image."
     },
@@ -360,6 +391,11 @@
           "Equipment",
           "Measurements + status",
           "Boundary decision"
+        ],
+        "symbols": [
+          "edge",
+          "vibration",
+          "gate"
         ]
       },
       "title": "What counts as telemetry?"
@@ -414,12 +450,17 @@
         4
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Count, Time + location, Sensitive inference",
-        "steps": [
+        "kind": "merge",
+        "alt": "A count combined with its time and location may reveal sensitive operating information.",
+        "inputs": [
           "Count",
-          "Time + location",
-          "Sensitive inference"
+          "Time + location"
+        ],
+        "relationship": "may reveal",
+        "result": "Sensitive inference",
+        "symbols": [
+          "count",
+          "clock"
         ]
       },
       "title": "A count can still reveal the line."
@@ -437,12 +478,21 @@
         }
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Justified route at the proposed transfer boundary",
-        "status": "Justified route",
+        "kind": "treatments",
+        "alt": "Edge-only data stays within the local boundary. Controlled cloud is a separate option with controls still required.",
+        "options": [
+          {
+            "label": "Edge-only",
+            "state": "local",
+            "condition": "Classified record stays local"
+          },
+          {
+            "label": "Controlled cloud",
+            "state": "conditional",
+            "condition": "Controls required before transfer"
+          }
+        ],
         "image": "inspection",
-        "origin": "Edge-only",
-        "to": "Controlled cloud",
         "share": "inspection"
       }
     },
@@ -457,9 +507,20 @@
         }
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Restricted / prohibited at the proposed transfer boundary",
-        "status": "Restricted / prohibited",
+        "kind": "treatments",
+        "alt": "Restricted requires review before use. Prohibited blocks the specified use or movement for the stated purpose.",
+        "options": [
+          {
+            "label": "Restricted",
+            "state": "review",
+            "condition": "Additional review before use"
+          },
+          {
+            "label": "Prohibited",
+            "state": "prohibited",
+            "condition": "Specified use or movement blocked"
+          }
+        ],
         "image": "inspection",
         "share": "inspection"
       },
@@ -471,12 +532,17 @@
         3
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Boundary category, Processing location, Permitted recipient",
-        "steps": [
+        "kind": "fields",
+        "alt": "Record the boundary category, processing location and permitted recipient as separate decisions.",
+        "labels": [
           "Boundary category",
           "Processing location",
           "Permitted recipient"
+        ],
+        "symbols": [
+          "gate",
+          "edge",
+          "review"
         ]
       },
       "title": "Category and location each need a decision."
@@ -497,7 +563,12 @@
           "Company Risk Lane Map",
           "Telemetry Triage Matrix"
         ],
-        "vertical": true
+        "vertical": true,
+        "symbols": [
+          "record",
+          "stack",
+          "record"
+        ]
       }
     },
     {
@@ -543,13 +614,8 @@
         5
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Text, Tokens + context, Permission + retention",
-        "steps": [
-          "Text",
-          "Tokens + context",
-          "Permission + retention"
-        ]
+        "kind": "capacity",
+        "alt": "Text and tokens illustrate model capacity. Permission and retention are separately reviewed."
       },
       "title": "Capacity does not establish permission."
     }
@@ -567,15 +633,21 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Raw capture, Local processing, Approved event",
-        "steps": [
-          "Raw capture",
-          "Local processing",
-          "Approved event"
-        ],
+        "kind": "comparison",
+        "alt": "Camera and LiDAR samples are reduced locally to a bounded presence event or zone event.",
         "image": "inspection",
-        "share": "inspection"
+        "share": "inspection",
+        "from": "Raw capture",
+        "middle": "Local processing",
+        "to": "Approved event",
+        "raw": [
+          "camera",
+          "lidar"
+        ],
+        "minimum": [
+          "camera-minimum",
+          "lidar-minimum"
+        ]
       }
     },
     {
@@ -589,12 +661,18 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Waveform / note, Feature / redaction, Approved destination",
-        "steps": [
-          "Waveform / note",
-          "Feature / redaction",
-          "Approved destination"
+        "kind": "comparison",
+        "alt": "Compare a vibration trace and original note with a compact health feature and redacted note. Any transfer still needs an approved destination.",
+        "from": "Waveform / note",
+        "to": "Feature / redaction",
+        "gate": "Approved destination",
+        "raw": [
+          "vibration",
+          "notes"
+        ],
+        "minimum": [
+          "vibration-minimum",
+          "notes-minimum"
         ]
       },
       "title": "Minimize the signal and the note."
@@ -632,6 +710,12 @@
           "Local preprocessing",
           "Model input",
           "Output"
+        ],
+        "symbols": [
+          "camera",
+          "edge",
+          "stack",
+          "record"
         ]
       }
     },
@@ -678,6 +762,11 @@
           "Integrations",
           "Debug + analytics",
           "Support + remote access"
+        ],
+        "symbols": [
+          "edge",
+          "stack",
+          "record"
         ]
       }
     },
@@ -694,13 +783,8 @@
         4
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Source, Destination, Permission",
-        "steps": [
-          "Source",
-          "Destination",
-          "Permission"
-        ],
+        "kind": "permission",
+        "alt": "Assess permission before each transfer. Backups, exports, updates and diagnostics each require their own check.",
         "branches": [
           "Backups + exports",
           "Updates + diagnostics"
@@ -724,7 +808,12 @@
           "Approved destination"
         ],
         "image": "review",
-        "share": "review"
+        "share": "review",
+        "symbols": [
+          "record",
+          "notes-minimum",
+          "gate"
+        ]
       }
     },
     {
@@ -732,12 +821,14 @@
         3
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Usable fallback at the proposed transfer boundary",
-        "status": "Usable fallback",
+        "kind": "responsibility",
+        "alt": "The fallback is local. The exception owner handles exceptions to that workflow.",
+        "group": "Local",
+        "label": "Usable fallback",
+        "owner": "Exception owner",
+        "relationship": "handles exceptions",
         "image": "review",
-        "share": "review",
-        "to": "Exception owner"
+        "share": "review"
       },
       "title": "Make the reviewed route practical."
     }
@@ -775,11 +866,12 @@
         }
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Verify the controls at the proposed transfer boundary",
-        "status": "Verify the controls",
-        "origin": "Deletion + reuse",
-        "to": "Accountable owner"
+        "kind": "responsibility",
+        "alt": "Verify evidence for deletion and permitted reuse. The accountable owner verifies the controls and handles changes.",
+        "group": "Deletion + reuse",
+        "label": "Verify the controls",
+        "owner": "Accountable owner",
+        "relationship": "verifies controls and handles changes"
       },
       "title": "Ask for proof that the rule operates."
     },
@@ -789,12 +881,17 @@
         3
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Storage + logs, Support + residency, Retention + deletion",
-        "steps": [
+        "kind": "fields",
+        "alt": "Assess storage and logs, support and residency, and retention and deletion as separate controls.",
+        "labels": [
           "Storage + logs",
           "Support + residency",
           "Retention + deletion"
+        ],
+        "symbols": [
+          "stack",
+          "review",
+          "clock"
         ]
       },
       "title": "Storage and support still need controls."
@@ -838,7 +935,7 @@
       ],
       "visual": {
         "kind": "gate",
-        "alt": "Transfer held at the proposed transfer boundary",
+        "alt": "The component stays local. The gate holds transfer while the destination is unresolved.",
         "status": "Transfer held",
         "image": "component",
         "share": "component",
@@ -858,11 +955,15 @@
       ],
       "visual": {
         "kind": "gate",
-        "alt": "Hold pending verification at the proposed transfer boundary",
+        "alt": "The same component remains local. Access, retention, deletion, evidence and accountable ownership need verification.",
         "status": "Hold pending verification",
         "image": "component",
         "share": "component",
-        "to": "Access · retention · deletion"
+        "evidence": [
+          "Access · retention · deletion",
+          "Evidence",
+          "Accountable owner"
+        ]
       },
       "title": "Evidence and an owner unlock the decision."
     }
@@ -881,13 +982,19 @@
         }
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Purpose, Exposure, Movement, Consequence",
-        "steps": [
+        "kind": "fields",
+        "alt": "The proposal accounts for purpose, exposure, movement and consequence.",
+        "labels": [
           "Purpose",
           "Exposure",
           "Movement",
           "Consequence"
+        ],
+        "symbols": [
+          "record",
+          "camera",
+          "gate",
+          "review"
         ]
       }
     },
@@ -904,12 +1011,17 @@
         4
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Controls + evidence, Accountable owner, Lesson 3",
-        "steps": [
+        "kind": "merge",
+        "alt": "Carry the controls, evidence and accountable owner into Lesson 3.",
+        "inputs": [
           "Controls + evidence",
-          "Accountable owner",
-          "Lesson 3"
+          "Accountable owner"
+        ],
+        "relationship": "carry forward",
+        "result": "Lesson 3",
+        "symbols": [
+          "record",
+          "review"
         ]
       },
       "title": "Record the proposed boundary."
@@ -974,13 +1086,8 @@
         3
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Local raw video, Justified event, Approved outbound path",
-        "steps": [
-          "Local raw video",
-          "Justified event",
-          "Approved outbound path"
-        ],
+        "kind": "outbound",
+        "alt": "Raw video remains local. Only the justified event is a candidate. Evidence is required before the proposed outbound path.",
         "image": "inspection",
         "share": "inspection"
       },
@@ -1055,7 +1162,11 @@
       ],
       "visual": {
         "kind": "report",
-        "alt": "A 60-second report covers decision, risk, safeguard and evidence"
+        "alt": "A 60-second report covers decision, risk, safeguard and evidence",
+        "active": [
+          0,
+          1
+        ]
       },
       "title": "Open with the decision and the risk."
     },
@@ -1073,7 +1184,11 @@
       ],
       "visual": {
         "kind": "report",
-        "alt": "A 60-second report covers decision, risk, safeguard and evidence"
+        "alt": "A 60-second report covers decision, risk, safeguard and evidence",
+        "active": [
+          2,
+          3
+        ]
       }
     }
   ]
