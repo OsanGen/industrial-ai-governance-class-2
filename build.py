@@ -14,6 +14,7 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 from authoring.factory import factory_articles
+from authoring.handouts import learner_handouts
 from authoring.lesson import inline_diagram, load_lesson
 from authoring.storyboard import teaching_pages
 
@@ -25,6 +26,7 @@ class Page:
     id: str
     label: str
     html: str
+    phase: int = 4
 
 
 def ordered_sections(lesson, case, machine, chapters):
@@ -42,13 +44,14 @@ def ordered_sections(lesson, case, machine, chapters):
         pages = []
         for sid in section["slides"]:
             slide = lesson.slides[sid]
+            phase = list(config["carryoverMinutes"]).index(sid) + 1 if sid in config["carryoverMinutes"] else 4
             for page in chapters[sid]:
                 html = page.html
                 if sid == config["demoFrom"] and page is chapters[sid][-1]:
                     html = html.replace("<article ", "<article data-machine-source ", 1)
                 label = page.label.removeprefix("Slide ").removeprefix("Carryover ")
                 title = unescape(re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1])
-                pages.append(Page(page.id, f"{label} · {title}", html))
+                pages.append(Page(page.id, f"{label} · {title}", html, phase))
             if sid == config["demoFrom"]:
                 for step in case["steps"]:
                     pages.append(Page(step["id"], "Factory · " + step["tab"], demo[step["id"]]))
@@ -66,9 +69,12 @@ def menu_options(sections):
     return "\n".join(options)
 
 
-def reading_navigation(pages, closing_pages):
-    def bar(previous, following, closing=False):
+def reading_navigation(pages, closing_pages, handouts, aliases):
+    def bar(previous, following, phase, closing=False):
         controls = []
+        handout = next((item for item in handouts if item["phase"] == phase), None)
+        if handout:
+            controls.append(f'<a class="reading-handout" href="{handout["href"]}" target="_blank" rel="noopener">Learner handout</a>')
         for label, target in (("Previous", previous), ("Next", following)):
             controls.append(f'<a href="#{target}">{label}</a>' if target else f'<span aria-disabled="true">{label}</span>')
         variant = " closing-nav" if closing else ""
@@ -78,15 +84,19 @@ def reading_navigation(pages, closing_pages):
     for i, page in enumerate(pages):
         previous = pages[i - 1].id if i else None
         following = pages[i + 1].id if i + 1 < len(pages) else "closing-assignment"
-        nav = bar(previous, following)
+        nav = bar(previous, following, page.phase)
+        for old_id, target in aliases.items():
+            if target == page.id:
+                nav += f'<span id="{escape(old_id)}" class="page-alias" aria-hidden="true"></span>'
         if page.id in closing_pages:
             closing_index = closing_pages.index(page.id)
             alias = "closing-assignment" + (f"-{closing_index + 1}" if closing_index else "")
             previous = pages[-1].id if not closing_index else "closing-assignment" + (f"-{closing_index}" if closing_index > 1 else "")
             following = f"closing-assignment-{closing_index + 2}" if closing_index + 1 < len(closing_pages) else None
             nav += f'<span id="{alias}" class="closing-anchor" aria-hidden="true"></span>'
-            nav += bar(previous, following, closing=True)
-        result.append(page.html.removesuffix("</article>") + nav + "</article>")
+            nav += bar(previous, following, page.phase, closing=True)
+        html = page.html.replace('<article ', f'<article data-learner-phase="{page.phase}" ', 1)
+        result.append(html.removesuffix("</article>") + nav + "</article>")
     return "\n".join(result)
 
 
@@ -104,7 +114,7 @@ def script_json(data):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def render(root, lesson):
+def render(root, lesson, handouts):
     case = json.loads((root / "factory-case.json").read_text(encoding="utf-8"))
     intro = lesson.slides[lesson.player["demoFrom"]]
     scene = intro.meta.scene
@@ -115,13 +125,15 @@ def render(root, lesson):
     chapters = teaching_pages(root, lesson)
     sections = ordered_sections(lesson, case, machine, chapters)
     config = dict(lesson.player)
+    config["handouts"] = handouts
     config["demoFrom"] = chapters[config["demoFrom"]][-1].id
     config["closingPages"] = [page.id for page in chapters[config["closingTarget"]]]
     config["closingTarget"] = config["closingPages"][0]
     pages = [page for _, group in sections for page in group]
     values = {
         "FONT_RULES": embedded_fonts(root),
-        "SLIDES": reading_navigation(pages, config["closingPages"]),
+        "SLIDES": reading_navigation(pages, config["closingPages"], handouts, config.get("aliases", {})),
+        "FIRST_HANDOUT": handouts[0]["href"] if handouts else "#",
         "OPTIONS": menu_options(sections),
         "FIRST_LABEL": escape(lesson.slides[pages[0].id].meta.short),
         "STOP_COUNT": str(len(pages) + len(config["closingPages"])),
@@ -162,8 +174,10 @@ def build(root, source=None, check=False):
         lesson = load_handoff(source.expanduser())
     else:
         lesson = load_lesson(root)
-    outputs = {root / "assets" / name: data for name, data in lesson.images.items()} if source else {}
-    outputs[root / "index.html"] = render(root, lesson).encode("utf-8")
+    outputs, handouts = learner_handouts(root)
+    if source:
+        outputs.update({root / "assets" / name: data for name, data in lesson.images.items()})
+    outputs[root / "index.html"] = render(root, lesson, handouts).encode("utf-8")
     stale = [path for path, data in outputs.items() if not path.exists() or path.read_bytes() != data]
     if check and stale:
         print("Rebuild required for " + ", ".join(str(path.relative_to(root)) for path in stale))
@@ -179,7 +193,7 @@ def build(root, source=None, check=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("handoff", nargs="?", type=Path, help="Use the original r002 ZIP or extracted directory")
+    parser.add_argument("handoff", nargs="?", type=Path, help="Use a handoff ZIP or extracted directory")
     parser.add_argument("--check", action="store_true", help="Check that generated files are current without writing")
     args = parser.parse_args()
     try:

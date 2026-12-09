@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 · Workflow change · Class 2</title><style>
+@font-face {font-family:Inter;src:url(../fonts/Inter-Latin.woff2)}
+@font-face {font-family:Sora;src:url(../fonts/Sora-Latin.woff2)}
+* {box-sizing:border-box}
+body {margin:0;background:#fff;color:#24252a;font:17px/1.6 Inter,Arial,sans-serif}
+main {max-width:1020px;padding:36px 32px 80px;margin:auto}
+nav {display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:36px;font-size:14px}
+a {color:inherit;text-underline-offset:4px}
+button {background:#24252a;color:#fff;border:0;border-radius:5px;padding:8px 16px;font:inherit;cursor:pointer}
+h1,h2,h3 {font-family:Sora,Arial,sans-serif;line-height:1.25;break-after:avoid}
+h1 {font-size:32px;margin-top:42px} h2 {font-size:27px} h3 {font-size:23px;margin:34px 0 14px}
+p {margin:14px 0} li {margin:8px 0} code {font-size:.9em;overflow-wrap:anywhere}
+table {border-collapse:collapse;width:100%;margin:24px 0;font-size:15px;line-height:1.5}
+th,td {padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #b9c3cc}
+th {background:#eef1f4} tr {break-inside:avoid}
+blockquote {margin:26px 0;padding:20px 24px;border-left:4px solid #24252a;background:#d9edf7;font-size:22px}
+@media(max-width:680px) {
+ main {padding:20px 20px 50px} h1 {font-size:27px} h3 {font-size:21px}
+ table,tbody,tr,td {display:block} thead {display:none}
+ tr {margin:18px 0;border:1px solid #b9c3cc}
+ td::before {content:attr(data-label);display:block;font-weight:650;margin-bottom:4px}
+ td:last-child {border-bottom:0}
+}
+@media print {
+ @page {size:A4;margin:16mm} main {max-width:none;padding:0} nav {display:none}
+ body {font-size:11pt} h1 {font-size:20pt} h3 {font-size:15pt} table {font-size:9pt}
+ th {print-color-adjust:exact} a {text-decoration:none} blockquote {font-size:14pt}
+}
+</style>
+<main><nav aria-label="Handout controls"><a href="../index.html#SPC-L01-CARRY-A2">Presentation</a>
+<a href="../lesson/handouts/A2.md" download>Download Markdown</a>
+<button type="button" onclick="window.print()">Print handout</button></nav>
+<h3>Same model. Changed path to action.</h3>
+<p>The vendor states that the AI tool can export an <strong>importable route package</strong>. Management proposes this workflow:</p>
+<ol>
+<li>The AI prepares the package.</li>
+<li>A supervisor reviews the screen.</li>
+<li>The supervisor clicks approve.</li>
+<li>The package is sent to the <strong>live fleet manager</strong>, the system that manages the AMRs.</li>
+</ol>
+<p>No qualified engineering change-control process, machinery-safety review, AMR integration review, controls review or <strong>operational technology (OT) cybersecurity</strong> review has been defined in the case.</p>
+<p>The vendor claims the workflow is safe because a human approves it. Treat that as a claim to examine. The fictional model has not changed; the proposed output and execution path have. [S1, pp. 32–34, 41; S2, §16]</p>
+<h3>Examine the change: five minutes</h3>
+<ul>
+<li>At which step is a machine-consumable change prepared?</li>
+<li>At which step could a human approval transmit or apply a change?</li>
+<li>What could connect that output to AMR movement, workers or operations?</li>
+<li>What would meaningful oversight require beyond a click?</li>
+</ul>
+<p>Meaningful oversight needs competence, relevant evidence, time to intervene, authority to reject, a real stopping mechanism and clear ownership. Which of these has actually been established by the case? [S1, p. 16]</p>
+<h3>Revise the same record: seven minutes</h3>
+<p>Complete the A2 fields without erasing the initial judgement:</p>
+<ol>
+<li>Identify both package-preparation authority and approval-triggered execution authority. Record what remains unknown about autonomy and access.</li>
+<li>Revise the causal path and GTL route. State why the routing changes or why an earlier stop still holds.</li>
+<li>State the earliest prohibited boundary with <strong>“Stop before...”</strong>. Identify the prohibited next action.</li>
+<li>Match specialist review families to the questions and evidence they own. A missing review owner remains unknown or proposed.</li>
+<li>Rewrite this unsupported claim into one bounded sentence: <strong>“AI found a safe, standards-compliant AMR route ready for pilot.”</strong></li>
+</ol>
+<p>The team marks <strong>REVISION RECORDED</strong> and checks that its summary does not grant operational permission.</p></main></html>

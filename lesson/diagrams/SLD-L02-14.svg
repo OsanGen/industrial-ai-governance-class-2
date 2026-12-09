@@ -1,48 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-14-figure-title SLD-L02-14-figure-desc"><title id="SLD-L02-14-figure-title">A data decision connects purpose, movement and consequence</title><desc id="SLD-L02-14-figure-desc">Four fact groups, data type, purpose, movement and consequence, feed a single gate decision. The supported boundary determines what may proceed.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-14-figure-title SLD-L02-14-figure-desc">
+<title id="SLD-L02-14-figure-title">Evidence supports a proposed data-boundary decision</title>
+<desc id="SLD-L02-14-figure-desc">Data type, purpose, movement and consequence inform a proposed data-boundary decision that records scope, owner, evidence and open questions. The course exercise does not provide organizational approval for real use.</desc>
 <rect id="SLD-L02-14-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<g id="SLD-L02-14-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SLD-L02-14-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
-<text x="56" y="69.9" text-anchor="start">Make the reason for the gate visible</text>
-</g>
-<rect id="SLD-L02-14-shape-003" x="60" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-14-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
-<text x="80" y="238.18" text-anchor="start">Data type</text>
-</g>
-<g id="SLD-L02-14-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
-<text x="80" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
-</g>
-<polyline id="SLD-L02-14-connector-006" points="201,356 201,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<rect id="SLD-L02-14-shape-007" x="367" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-14-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
-<text x="387" y="238.18" text-anchor="start">Purpose</text>
-</g>
-<g id="SLD-L02-14-text-009" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
-<text x="387" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
-</g>
-<polyline id="SLD-L02-14-connector-010" points="508,356 508,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<rect id="SLD-L02-14-shape-011" x="674" y="196" width="282" height="145" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-14-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
-<text x="694" y="238.18" text-anchor="start">Movement</text>
-</g>
-<g id="SLD-L02-14-text-013" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
-<text x="694" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
-</g>
-<polyline id="SLD-L02-14-connector-014" points="815,356 815,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<rect id="SLD-L02-14-shape-015" x="981" y="196" width="282" height="145" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-14-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="26" font-weight="700">
-<text x="1001" y="238.18" text-anchor="start">Consequence</text>
-</g>
-<g id="SLD-L02-14-text-017" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
-<text x="1001" y="275.39000000000004" text-anchor="start">Name the relevant facts</text>
-</g>
-<polyline id="SLD-L02-14-connector-018" points="1122,356 1122,425 641,425" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polyline id="SLD-L02-14-connector-019" points="641,425 641,468" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-14-arrowhead-020" points="641,468 636.205744613958,459.22417438109625 645.794255386042,459.22417438109625" fill="#24252A" />
-<rect id="SLD-L02-14-shape-021" x="343" y="484" width="596" height="128" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-14-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
-<text x="363" y="528.04" text-anchor="start">Gate decision</text>
-</g>
-<g id="SLD-L02-14-text-023" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
-<text x="363" y="568.62" text-anchor="start">Proceed only within the supported boundary</text>
-</g>
-</g></svg>
+<text id="SLD-L02-14-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Record a proposed data-boundary decision</tspan></text>
+<text id="SLD-L02-14-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">Bring the purpose, information path and evidence together.</tspan></text>
+<rect id="SLD-L02-14-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<rect id="SLD-L02-14-shape-005" x="108" y="214" width="245" height="124" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SLD-L02-14-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="256.0">Data type</tspan></text>
+<text id="SLD-L02-14-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="128" y="285.28">What can it reveal?</tspan></text>
+<rect id="SLD-L02-14-shape-008" x="381" y="214" width="245" height="124" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SLD-L02-14-text-009" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="401" y="256.0">Purpose</tspan></text>
+<text id="SLD-L02-14-text-010" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="401" y="285.28">Why is it needed?</tspan></text>
+<rect id="SLD-L02-14-shape-011" x="654" y="214" width="245" height="124" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SLD-L02-14-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="674" y="256.0">Movement</tspan></text>
+<text id="SLD-L02-14-text-013" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="674" y="285.28">Where may it go?</tspan></text>
+<rect id="SLD-L02-14-shape-014" x="927" y="214" width="245" height="124" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SLD-L02-14-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="947" y="256.0">Consequence</tspan></text>
+<text id="SLD-L02-14-text-016" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="947" y="285.28">What could follow?</tspan></text>
+<polyline id="SLD-L02-14-connector-017" points="230,338 230,371 430,416" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SLD-L02-14-arrowhead-018" points="430,416 419.1463414634146,418.6829268292683 421.3414634146342,408.9268292682927" fill="#24252A" />
+<polyline id="SLD-L02-14-connector-019" points="503,338 503,371 570,416" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SLD-L02-14-arrowhead-020" points="570,416 558.910827017063,414.5751341977232 564.4863888520592,406.27374213228427" fill="#24252A" />
+<polyline id="SLD-L02-14-connector-021" points="776,338 776,371 710,416" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SLD-L02-14-arrowhead-022" points="710,416 715.4455893048679,406.2354950395472 721.078957551283,414.4977684676226" fill="#24252A" />
+<polyline id="SLD-L02-14-connector-023" points="1049,338 1049,371 850,416" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SLD-L02-14-arrowhead-024" points="850,416 858.6509214722886,408.917517548183 860.8565388448268,418.6712477067407" fill="#24252A" />
+<rect id="SLD-L02-14-shape-025" x="350" y="416" width="580" height="143" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<rect id="SLD-L02-14-shape-026" x="351" y="417" width="578" height="9" rx="5" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<text id="SLD-L02-14-text-027" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="370" y="461.0">Proposed data-boundary decision</tspan></text>
+<text id="SLD-L02-14-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="370" y="495.0">Scope · owner · evidence · open questions</tspan></text>
+<text id="SLD-L02-14-text-029" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Course reasoning only. Real operational use requires qualified organizational review.</tspan></text>
+</svg>

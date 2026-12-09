@@ -1,6 +1,6 @@
 # Class 2 · Industrial AI Governance
 
-Open the [live presentation](https://osangen.github.io/industrial-ai-governance-class-2/) in a browser. For offline use, download and extract this repository, then open `index.html` with the folder contents together.
+This checkout contains the r003 content revision. Open [index.html](index.html) in a browser with the folder contents together. The public course address is [the GitHub Pages presentation](https://osangen.github.io/industrial-ai-governance-class-2/).
 
 ## Present the lesson
 
@@ -18,9 +18,19 @@ Use **Next** and **Previous** to present the entire class. The 21 source slides 
 | Close the diagram or clear emphasis | Escape |
 | Enter or exit presentation view | F |
 
-The 42 original cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. **Diagram** opens the original editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
+The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
 
-Ordinary page changes use a short directional glide. Shared illustrations move between the warehouse and its offline boundary, the component crop and its proposed route, and the inspection machine and the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The illustrations, fonts, and diagrams travel with the repository.
+The eight revised chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves into its proposed route, and the inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The three illustrations, native diagrams and fonts travel with the repository.
+
+## Finish the Lesson 1 activity
+
+The ten opening pages follow the reviewed **Stop the Line** activity. A1 uses five pages for setup and the initial decision, with 3 + 7 minutes shared across those pages. A2 uses two pages for examining the changed workflow and revising the same record, with 5 + 7 minutes. A3 uses three pages for selected shareback, one provisional A2 consequence judgement, and an independent exit, with 3 + 3 + 2 minutes. The pacing label identifies the current round. Moving between pages within a round does not allocate extra time.
+
+The instructor advances to A2 with **Next** after the initial record is saved, then advances to A3 after the revision is saved. Learners keep their initial reasoning beside the revisions. GTL routing identifies required information, review or stopping action. The separate consequence judgement records potential effects, a rationale and a reassessment trigger.
+
+**Tools → Learner handout** opens the current release in a printable page. Each page also offers the exact supplied Markdown. A1 includes the starting facts, references and blank six-block record. A2 provides the workflow change after initial recording. A3 provides the bridge and independent exit after revised recording. The assignment handoff becomes available on entering Lesson 2 after the exit. Use these phased handouts for learner copies. The complete presentation is instructor material.
+
+During the carryover, printing the presentation includes only the current and preceding phases. On entering Lesson 2, the complete teaching series is printable. The instructor master, reasoning key, source PDFs and rollback archive stay outside this checkout. Original chapter links still work. The former `#SPC-L01-CARRY-A2-p03` continuation opens the revised-record page.
 
 ## What Leaves the Factory?
 
@@ -48,6 +58,7 @@ A checkout contains the full editable lesson. Start with the stable slide ID fro
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |
 | Slide order, sections, pacing, or the closing destination | [Lesson manifest](lesson/manifest.json) |
+| Learner handout content and release identity | The four Markdown sources in [lesson/handouts](lesson/handouts) and their reviewed hashes in the lesson manifest. Rebuild to generate [handouts](handouts). |
 | The factory walkthrough order, narratives, streams, or worked examples | [Factory case](factory-case.json). Each step’s `view` selects its controls and printable table. |
 | Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), [deck styles](deck.css), and [teaching-page styles](story.css) |
 | Factory controls and layout | [Demo script](factory-demo.js) and [demo styles](factory-demo.css) |
@@ -59,11 +70,11 @@ python3 build.py
 python3 build.py --check
 ```
 
-The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
+The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It verifies the exact learner-release hashes before generating their HTML. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
 
-Commit the edited source files with the rebuilt [index.html](index.html) to publish through the existing GitHub Pages site. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken cue references. [Browser checks](QA.md#repeat-the-browser-checks)
+GitHub Pages serves the files committed and pushed to `main`. Include the source edits, rebuilt [index.html](index.html) and generated handouts in an authorized release. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken source references. [Browser checks](QA.md#repeat-the-browser-checks)
 
-To compare against the original r002 handoff, run `python3 build.py --check /path/to/handoff.zip`. The builder also accepts an extracted handoff directory. Omitting `--check` in this mode builds the original teaching copy with the current storyboard, player, and factory case. The editable lesson files stay available for the next standard build.
+To compare against the r003 adjustment package, run `python3 build.py --check /path/to/spc_l02_20261209_r003__CODEX_ADJUSTMENTS.zip`. The builder also accepts its extracted root or `builder/prezi` directory. The source version must match the current storyboard. The old r002 package remains historical rollback evidence. Omitting `--check` builds the supplied teaching copy through the current storyboard and player.
 
 Headings use Sora and body copy uses Inter. The bundled Latin font files are embedded when the HTML is built. The font binaries and their licenses travel with this folder. [Sora font](https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-xo6eeIw.woff2) · [Sora license](fonts/Sora-OFL.txt) · [Inter font](https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) · [Inter license](fonts/Inter-OFL.txt)
 

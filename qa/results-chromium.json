@@ -52,13 +52,6 @@
       "view": "1280x720"
     },
     {
-      "id": "SPC-L01-CARRY-A2-p03",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
       "id": "SPC-L01-CARRY-A3",
       "width": 1280,
       "scale": 1,
@@ -67,6 +60,13 @@
     },
     {
       "id": "SPC-L01-CARRY-A3-p02",
+      "width": 1280,
+      "scale": 1,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3-p03",
       "width": 1280,
       "scale": 1,
       "problems": [],
@@ -430,13 +430,6 @@
       "view": "1280x800"
     },
     {
-      "id": "SPC-L01-CARRY-A2-p03",
-      "width": 1163,
-      "scale": 0.9083333969116211,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
       "id": "SPC-L01-CARRY-A3",
       "width": 1163,
       "scale": 0.9083333969116211,
@@ -445,6 +438,13 @@
     },
     {
       "id": "SPC-L01-CARRY-A3-p02",
+      "width": 1163,
+      "scale": 0.9083333969116211,
+      "problems": [],
+      "view": "1280x800"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3-p03",
       "width": 1163,
       "scale": 0.9083333969116211,
       "problems": [],
@@ -808,13 +808,6 @@
       "view": "960x600"
     },
     {
-      "id": "SPC-L01-CARRY-A2-p03",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
       "id": "SPC-L01-CARRY-A3",
       "width": 821,
       "scale": 0.6416666507720947,
@@ -823,6 +816,13 @@
     },
     {
       "id": "SPC-L01-CARRY-A3-p02",
+      "width": 821,
+      "scale": 0.6416666507720947,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3-p03",
       "width": 821,
       "scale": 0.6416666507720947,
       "problems": [],
@@ -1186,13 +1186,6 @@
       "view": "390x844"
     },
     {
-      "id": "SPC-L01-CARRY-A2-p03",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
       "id": "SPC-L01-CARRY-A3",
       "width": 390,
       "scale": 1,
@@ -1201,6 +1194,13 @@
     },
     {
       "id": "SPC-L01-CARRY-A3-p02",
+      "width": 390,
+      "scale": 1,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3-p03",
       "width": 390,
       "scale": 1,
       "problems": [],
@@ -1564,13 +1564,6 @@
       "view": "320x640"
     },
     {
-      "id": "SPC-L01-CARRY-A2-p03",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
       "id": "SPC-L01-CARRY-A3",
       "width": 320,
       "scale": 1,
@@ -1579,6 +1572,13 @@
     },
     {
       "id": "SPC-L01-CARRY-A3-p02",
+      "width": 320,
+      "scale": 1,
+      "problems": [],
+      "view": "320x640"
+    },
+    {
+      "id": "SPC-L01-CARRY-A3-p03",
       "width": 320,
       "scale": 1,
       "problems": [],
@@ -1907,7 +1907,7 @@
       "pass": true
     },
     {
-      "check": "All 42 original presenter cue definitions remain in the lesson source",
+      "check": "All 43 revised presenter cue definitions are present in the lesson source",
       "pass": true
     },
     {
@@ -2187,7 +2187,19 @@
       "pass": true
     },
     {
-      "check": "The warehouse illustration moves into and out of its offline boundary",
+      "check": "The changed workflow opens fully visible with no simulated actuation",
+      "pass": true
+    },
+    {
+      "check": "Optional emphasis uses the specified 180ms ease-out charcoal border",
+      "pass": true
+    },
+    {
+      "check": "Returning to a revised page restores its complete static state",
+      "pass": true
+    },
+    {
+      "check": "Explicit replay starts the first revised emphasis group",
       "pass": true
     },
     {
@@ -2196,6 +2208,102 @@
     },
     {
       "check": "Reduced motion makes the new shared-illustration transitions instantaneous",
+      "pass": true
+    },
+    {
+      "check": "Reduced motion makes the revised emphasis instantaneous",
+      "pass": true
+    },
+    {
+      "check": "The released learner handout matches phase 1",
+      "pass": true
+    },
+    {
+      "check": "Print excludes later unreleased material in phase 1",
+      "pass": true
+    },
+    {
+      "check": "The released learner handout matches phase 2",
+      "pass": true
+    },
+    {
+      "check": "Print excludes later unreleased material in phase 2",
+      "pass": true
+    },
+    {
+      "check": "The released learner handout matches phase 3",
+      "pass": true
+    },
+    {
+      "check": "Print excludes later unreleased material in phase 3",
+      "pass": true
+    },
+    {
+      "check": "The released learner handout matches phase 4",
+      "pass": true
+    },
+    {
+      "check": "Print excludes later unreleased material in phase 4",
+      "pass": true
+    },
+    {
+      "check": "Exact reviewed learner release A1",
+      "pass": true
+    },
+    {
+      "check": "Learner export excludes the instructor key A1",
+      "pass": true
+    },
+    {
+      "check": "Learner handout fits a phone A1",
+      "pass": true
+    },
+    {
+      "check": "The initial learner release contains all six record blocks and preserves the A2 reveal",
+      "pass": true
+    },
+    {
+      "check": "Exact reviewed learner release A2",
+      "pass": true
+    },
+    {
+      "check": "Learner export excludes the instructor key A2",
+      "pass": true
+    },
+    {
+      "check": "Learner handout fits a phone A2",
+      "pass": true
+    },
+    {
+      "check": "Exact reviewed learner release A3",
+      "pass": true
+    },
+    {
+      "check": "Learner export excludes the instructor key A3",
+      "pass": true
+    },
+    {
+      "check": "Learner handout fits a phone A3",
+      "pass": true
+    },
+    {
+      "check": "Exact reviewed learner release assignment",
+      "pass": true
+    },
+    {
+      "check": "Learner export excludes the instructor key assignment",
+      "pass": true
+    },
+    {
+      "check": "Learner handout fits a phone assignment",
+      "pass": true
+    },
+    {
+      "check": "The retired A2 continuation URL opens the revised-record page",
+      "pass": true
+    },
+    {
+      "check": "A3 proceeds through selected shareback, one consequence judgement and independent exit",
       "pass": true
     },
     {

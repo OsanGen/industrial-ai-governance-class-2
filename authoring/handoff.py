@@ -1,4 +1,4 @@
-"""Compatibility reader for the original SPC r002 ZIP and flat handoff directory."""
+"""Read the original r002 handoff or the nested r003 adjustment package."""
 
 import json
 import xml.etree.ElementTree as ET
@@ -10,7 +10,6 @@ from zipfile import ZipFile
 from .lesson import SVG, XLINK, checked_images, make_lesson
 
 
-RUN = "spc_l02_20261208_r002"
 CANVAS = (1280, 720)
 
 
@@ -76,7 +75,15 @@ def body_html(block, group, items, shapes):
     tag = "ul" if kind == "bullets" else "div"
     lines = [f'<{tag} id="{gid}" data-group class="group placed {kind}" style="{place(box)}">']
     if kind == "table":
-        lines.append(table_html(block, items, shapes[gid + "__table_frame"]))
+        frame = shapes.get(gid + "__table_frame")
+        if frame is None:
+            # r003 describes each table row directly instead of one enclosing frame.
+            widths = [bounds(items[f"{gid}__r00_c{c:02}"])[2] for c in range(len(block["columns"]))]
+            frame = {"element_id": gid + "__table_frame", "title_height_px": 0,
+                     "column_ratios": [width / sum(widths) for width in widths],
+                     "row_heights_px": [bounds(shapes[f"{gid}__row_{r:02}"])[3]
+                                        for r in range(len(block["rows"]) + 1)]}
+        lines.append(table_html(block, items, frame))
     elif kind == "bullets":
         for i, expected in enumerate(block["items"], start=1):
             item = items[f"{gid}__item_{i:02}"]
@@ -160,18 +167,26 @@ def diagram_svg(screen, read, assets):
 def load_handoff(source):
     context = nullcontext(None) if source.is_dir() else ZipFile(source)
     with context as archive:
+        directory = source / "builder" / "prezi" if (source / "builder" / "prezi").is_dir() else source
+        names = archive.namelist() if archive else [p.name for p in directory.iterdir()]
+        contract_path = next((name for name in names if name.endswith("__SLIDE_CONTRACTS.json")), None)
+        if not contract_path:
+            raise ValueError("The handoff has no slide contracts")
+        base = str(Path(contract_path).parent)
+        prefix = Path(contract_path).name.removesuffix("SLIDE_CONTRACTS.json")
+
         def read(name):
             if Path(name).name != name or "\\" in name:
                 raise ValueError("Expected a flat handoff filename")
-            return archive.read(name) if archive else (source / name).read_bytes()
+            return archive.read(str(Path(base) / name)) if archive else (directory / name).read_bytes()
 
-        contract = json.loads(read(RUN + "__SLIDE_CONTRACTS.json"))
+        contract = json.loads(read(prefix + "SLIDE_CONTRACTS.json"))
         screens = contract["screens"]
         ids = [s["slide_id"] for s in screens]
         expected = [f"SPC-L01-CARRY-A{i}" for i in range(1, 4)] + [f"SLD-L02-{i:02}" for i in range(1, 19)]
         if ids != expected:
             raise ValueError("The source must contain the ordered 21 Class 2 screens")
-        assets = json.loads(read(RUN + "__ASSET_MANIFEST.json"))
+        assets = json.loads(read(prefix + "ASSET_MANIFEST.json"))
         images = checked_images(assets, read)
         by_name = {asset["path"]: asset for asset in assets["assets"]}
         fragments = {s["slide_id"]: (slide_html(s, by_name), diagram_svg(s, read, by_name)) for s in screens}
@@ -182,8 +197,11 @@ def load_handoff(source):
             "player": {
                 "demoFrom": demo["from_slide"], "demoReturn": demo["return_slide"],
                 "activityScreens": activity["from_slides"], "rounds": activity["round_minutes"],
-                "closingTarget": activity["closing_target"], "run": RUN,
+                "closingTarget": activity["closing_target"], "run": contract["run_id"],
                 "carryoverMinutes": dict(zip(ids, contract["timing"]["l01_screen_minutes"])),
             },
         }
+        if contract.get("revision_scope"):
+            manifest["player"]["aliases"] = {"SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"}
+            manifest["player"]["emphasisOnlySources"] = contract["revision_scope"]["changed_screen_ids"]
         return make_lesson(manifest, fragments, images)

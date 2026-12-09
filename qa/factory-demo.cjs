@@ -33,11 +33,11 @@ async function verifyTransitions(browser, entry, behavioral, {beforeIntro, intro
     const cellIsNext = stepIds[0] === cell;
     const enterCell = () => cellIsNext ? tab.locator("#next").click() : tab.locator("#jump").selectOption(cell);
     const leaveCell = () => cellIsNext ? tab.locator("#previous").click() : tab.locator("#jump").selectOption(intro);
-    await tab.goto(entry + "#SLD-L02-14");
+    await tab.goto(entry + "#SLD-L02-07");
     await tab.locator("#next").click();
-    const arrival = await tab.locator("#SLD-L02-14-p02").evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
+    const arrival = await tab.locator("#SLD-L02-07-p02").evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
     await tab.locator("#previous").click();
-    const reverse = await tab.locator("#SLD-L02-14").evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
+    const reverse = await tab.locator("#SLD-L02-07").evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
     behavioral(arrival.join(" ") === "0.2s 24px" && reverse === "-24px", "Ordinary navigation uses opposite 200 ms directional glides");
     await tab.locator("#jump").selectOption(intro);
     await enterCell();

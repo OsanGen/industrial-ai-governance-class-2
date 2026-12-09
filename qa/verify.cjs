@@ -24,7 +24,7 @@ function layoutCheck(id) {
   const slide = document.getElementById(id), bounds = slide.getBoundingClientRect();
   const scale = bounds.width / (matchMedia("(max-width:760px)").matches ? bounds.width : 1280);
   const problems = [];
-  const labels = [...slide.querySelectorAll("h1, .copy, .story-source, .story-eyebrow, .story-art strong, .story-art li span, .story-art figcaption, .story-art .scope-stop, .record-sheet span, .clock-face > span")];
+  const labels = [...slide.querySelectorAll("h1, .copy, .story-source, .story-eyebrow, .story-art strong, .story-art li span, .story-art figcaption, .story-art .scope-stop, .story-art svg text, .record-sheet span, .clock-face > span")];
   const glyphs = [];
   for (const el of labels) {
     const range = document.createRange(); range.selectNodeContents(el);
@@ -85,7 +85,7 @@ async function main() {
     behavioral(JSON.stringify(await page.locator(".story-slide").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(ids),
       "Teaching pages follow the checked-in storyboard order");
     behavioral(expected.screens.every(s=>ids.includes(s.slide_id)), "Every original slide URL opens its first teaching page");
-    behavioral(expected.screens.reduce((n,s)=>n+s.animation.cues.length,0)===42, "All 42 original presenter cue definitions remain in the lesson source");
+    behavioral(expected.screens.reduce((n,s)=>n+s.animation.cues.length,0)===43, "All 43 revised presenter cue definitions are present in the lesson source");
     const fonts=await page.evaluate(()=>[...document.fonts].map(f=>[f.family,f.status]));
     check(fonts.length===2&&fonts.every(f=>f[1]==="loaded"),"Embedded fonts load offline");
     for(const asset of expected.assets)check(hash(fs.readFileSync(path.join(root,"assets",asset.path)))===asset.sha256,"Artwork hash "+asset.path);
@@ -169,12 +169,20 @@ async function main() {
         };
       });
       await animationPage.goto(entry+"#SPC-L01-CARRY-A1");
-      for(const direction of ["next","previous"]) {
-        await animationPage.locator("#"+direction).click();
-        await animationPage.waitForFunction(()=>window.storyMoves.at(-1)?.finished);
-      }
-      behavioral(await animationPage.evaluate(()=>window.storyMoves.length===2&&window.storyMoves.every(m=>m.name==="story-object"&&m.matches&&m.changed)),
-        "The warehouse illustration moves into and out of its offline boundary");
+      await animationPage.locator("#jump").selectOption("SPC-L01-CARRY-A2");
+      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .copy").evaluateAll(els=>els.every(el=>el.getClientRects().length))&&
+        await animationPage.evaluate(()=>window.storyMoves.length===0),"The changed workflow opens fully visible with no simulated actuation");
+      await animationPage.keyboard.press("c");
+      const emphasisStyle=await animationPage.locator("#SPC-L01-CARRY-A2__block_01").evaluate(el=>{
+        const css=getComputedStyle(el,"::after");return [css.transitionDuration,css.transitionTimingFunction,css.borderTopWidth,css.borderTopColor];
+      });
+      behavioral(JSON.stringify(emphasisStyle)===JSON.stringify(["0.18s","ease-out","2px","rgb(36, 37, 42)"]),
+        "Optional emphasis uses the specified 180ms ease-out charcoal border");
+      await animationPage.locator("#previous").click();await animationPage.locator("#next").click();
+      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .emphasis").count()===0,
+        "Returning to a revised page restores its complete static state");
+      await animationPage.keyboard.press("r");
+      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .emphasis").count()===4,"Explicit replay starts the first revised emphasis group");
       await animationPage.locator("#jump").selectOption("SLD-L02-13");
       await animationPage.locator("#next").click();
       await animationPage.waitForFunction(()=>window.storyMoves.at(-1)?.finished);
@@ -185,7 +193,46 @@ async function main() {
       await animationPage.locator("#next").click();
       behavioral(await animationPage.evaluate(before=>window.storyMoves.length===before,before),
         "Reduced motion makes the new shared-illustration transitions instantaneous");
+      await animationPage.locator("#jump").selectOption("SPC-L01-CARRY-A2");
+      await animationPage.keyboard.press("c");
+      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2__block_01").evaluate(el=>getComputedStyle(el,"::after").transitionDuration)==="0s",
+        "Reduced motion makes the revised emphasis instantaneous");
     } finally {await animationPage.close();}
+
+    const handoutManifest=JSON.parse(fs.readFileSync(path.join(root,"lesson","manifest.json"),"utf8")).handouts;
+    const releasePage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+    try {
+      await releasePage.goto(entry);
+      for(const [id,phase] of [["SPC-L01-CARRY-A1",1],["SPC-L01-CARRY-A2",2],["SPC-L01-CARRY-A3",3],["SLD-L02-01",4]]) {
+        await releasePage.locator("#jump").selectOption(id);
+        behavioral((await releasePage.locator("#learner-handout").getAttribute("href")).endsWith(config.handouts[phase-1].href),
+          "The released learner handout matches phase "+phase);
+        await releasePage.emulateMedia({media:"print"});
+        const visible=await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>Number(el.dataset.learnerPhase)));
+        behavioral(visible.length>0&&visible.every(value=>value<=phase),"Print excludes later unreleased material in phase "+phase);
+        await releasePage.emulateMedia({media:"screen"});
+      }
+      for(const item of handoutManifest) {
+        behavioral(hash(fs.readFileSync(path.join(root,"lesson","handouts",item.source)))===item.sha256,"Exact reviewed learner release "+item.id);
+        await releasePage.goto(new URL("handouts/"+item.id+".html",entry).href);
+        await releasePage.evaluate(()=>document.fonts.ready);
+        const text=await releasePage.locator("main").innerText();
+        behavioral(!/instructor reasoning key|10-point triage rubric|an acceptable executive summary is/i.test(text),"Learner export excludes the instructor key "+item.id);
+        behavioral(await releasePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Learner handout fits a phone "+item.id);
+        if(item.id==="A1")behavioral(!/supervisor|live fleet manager|one.click/i.test(text)&&[1,2,3,4,5,6].every(n=>text.includes("Block "+n+".")),
+          "The initial learner release contains all six record blocks and preserves the A2 reveal");
+      }
+      await releasePage.goto(entry+"#SPC-L01-CARRY-A2-p03");
+      behavioral(await releasePage.locator("#SPC-L01-CARRY-A2-p02").isVisible(),"The retired A2 continuation URL opens the revised-record page");
+      await releasePage.locator("#next").click();
+      const phases=[];
+      for(let n=0;n<3;n++) {
+        phases.push(await releasePage.locator("#deck > article:visible").getAttribute("id"));
+        await releasePage.locator("#next").click();
+      }
+      behavioral(JSON.stringify(phases)===JSON.stringify(["SPC-L01-CARRY-A3","SPC-L01-CARRY-A3-p02","SPC-L01-CARRY-A3-p03"]),
+        "A3 proceeds through selected shareback, one consequence judgement and independent exit");
+    } finally {await releasePage.close();}
 
     await page.setViewportSize({width:1280,height:800});
     await page.emulateMedia({reducedMotion:"reduce"});

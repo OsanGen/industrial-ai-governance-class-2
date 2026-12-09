@@ -3,195 +3,141 @@
     {
       "blocks": [
         1,
-        2
+        2,
+        4
       ],
       "visual": {
-        "kind": "scene",
-        "alt": "Industrial illustration of aisle",
-        "image": "aisle",
-        "share": "warehouse"
-      },
-      "title": "Stop the Line"
-    },
-    {
-      "blocks": [
-        3
-      ],
-      "visual": {
-        "kind": "scope",
-        "alt": "Offline synthetic study separated from a disconnected live fleet",
-        "image": "aisle",
-        "share": "warehouse"
-      },
-      "title": "Where does the recommendation stop?"
-    },
-    {
-      "blocks": [
-        {
-          "block": 4,
-          "rows": [
-            1,
-            2
-          ]
-        }
-      ],
-      "visual": {
-        "kind": "lanes",
-        "alt": "Low and Medium consequences in focus",
-        "active": [
-          0,
-          1
+        "kind": "panel",
+        "alt": "Workers and autonomous mobile robots at Shared Intersection X.",
+        "viewbox": [
+          100,
+          190,
+          480,
+          390
         ],
-        "labels": [
-          "Administrative support",
-          "Bounded recommendations"
+        "elements": [
+          "SPC-L01-CARRY-A1-shape-005",
+          "SPC-L01-CARRY-A1-text-006",
+          "SPC-L01-CARRY-A1-text-007",
+          "SPC-L01-CARRY-A1-circle-008",
+          "SPC-L01-CARRY-A1-connector-009",
+          "SPC-L01-CARRY-A1-connector-010",
+          "SPC-L01-CARRY-A1-connector-011",
+          "SPC-L01-CARRY-A1-connector-012",
+          "SPC-L01-CARRY-A1-text-013",
+          "SPC-L01-CARRY-A1-shape-014",
+          "SPC-L01-CARRY-A1-shape-015",
+          "SPC-L01-CARRY-A1-circle-016",
+          "SPC-L01-CARRY-A1-circle-017",
+          "SPC-L01-CARRY-A1-text-018",
+          "SPC-L01-CARRY-A1-text-019"
         ]
       },
-      "title": "What counts as Low or Medium?"
-    },
-    {
-      "blocks": [
-        {
-          "block": 4,
-          "rows": [
-            3,
-            4
-          ]
-        },
-        5
-      ],
-      "visual": {
-        "kind": "lanes",
-        "alt": "High and Critical consequences in focus",
-        "active": [
-          2,
-          3
-        ],
-        "labels": [
-          "Consequential decisions",
-          "Equipment, safety, actuation"
-        ]
-      },
-      "title": "What makes it High or Critical?"
-    },
-    {
-      "blocks": [
-        6
-      ],
-      "visual": {
-        "kind": "scene",
-        "alt": "Industrial illustration of review",
-        "image": "review",
-        "share": "review"
-      },
-      "title": "Make the call."
-    }
-  ],
-  "SPC-L01-CARRY-A2": [
-    {
-      "blocks": [
-        1,
-        2
-      ],
-      "visual": {
-        "kind": "flow",
-        "alt": "Information path through Capability, Autonomy, Authority, Consequence",
-        "steps": [
-          "Capability",
-          "Autonomy",
-          "Authority",
-          "Consequence"
-        ]
-      },
-      "minutes": 7
+      "minutes": 3
     },
     {
       "blocks": [
         3,
-        4,
-        7
+        5
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Route package, Supervisor approval, Fleet manager",
-        "steps": [
-          "Route package",
-          "Supervisor approval",
-          "Fleet manager"
+        "kind": "panel",
+        "alt": "Synthetic inputs feed offline recommendations and an initial triage record.",
+        "viewbox": [
+          650,
+          190,
+          530,
+          385
         ],
-        "active": 2,
-        "image": "aisle",
-        "share": "warehouse"
+        "elements": [
+          "SPC-L01-CARRY-A1-shape-020",
+          "SPC-L01-CARRY-A1-shape-021",
+          "SPC-L01-CARRY-A1-text-022",
+          "SPC-L01-CARRY-A1-text-023",
+          "SPC-L01-CARRY-A1-connector-024",
+          "SPC-L01-CARRY-A1-arrowhead-025",
+          "SPC-L01-CARRY-A1-shape-026",
+          "SPC-L01-CARRY-A1-text-027",
+          "SPC-L01-CARRY-A1-text-028",
+          "SPC-L01-CARRY-A1-connector-029",
+          "SPC-L01-CARRY-A1-arrowhead-030",
+          "SPC-L01-CARRY-A1-shape-031",
+          "SPC-L01-CARRY-A1-text-032",
+          "SPC-L01-CARRY-A1-text-033"
+        ]
       },
-      "minutes": 5,
-      "title": "The handoff changes the authority."
+      "minutes": 3,
+      "title": "Keep the study offline."
     },
     {
       "blocks": [
-        5,
         6
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Record the gate at the proposed transfer boundary",
-        "status": "Record the gate",
-        "image": "aisle",
-        "share": "warehouse",
-        "to": "Operational effect"
+        "kind": "record",
+        "alt": "The six blocks of the initial governance record.",
+        "title": "Governance Triage Record",
+        "fields": [
+          "Purpose + actor",
+          "Capability",
+          "Authority + boundary",
+          "Facts + unknowns",
+          "GTL + exact stop",
+          "Review + prohibited action"
+        ]
       },
       "minutes": 7,
-      "title": "Revise the boundary."
-    }
-  ],
-  "SPC-L01-CARRY-A3": [
+      "title": "Record the initial decision."
+    },
     {
       "blocks": [
-        1,
         {
-          "block": 2,
+          "block": 7,
           "rows": [
             1,
-            2
+            2,
+            3
           ]
         }
       ],
       "visual": {
         "kind": "flow",
-        "alt": "Information path through Decision, Risk",
+        "alt": "GTL identifies the required information or review.",
         "steps": [
-          "Decision",
-          "Risk"
+          "00 · Information",
+          "10 · Business review",
+          "20 · Non-production review"
         ],
-        "image": "review",
-        "share": "review"
-      }
+        "vertical": true
+      },
+      "minutes": 7,
+      "title": "Choose the required review route."
     },
     {
       "blocks": [
         {
-          "block": 2,
+          "block": 7,
           "rows": [
-            3,
-            4
+            4,
+            5
           ]
         },
-        3
+        8
       ],
       "visual": {
         "kind": "flow",
-        "alt": "Information path through Safeguard, Owner, Evidence",
+        "alt": "Specialist review and the machine-impacting boundary.",
         "steps": [
-          "Safeguard",
-          "Owner",
-          "Evidence"
+          "30 · Specialist review",
+          "40 · No machine-impacting change"
         ],
-        "image": "review",
-        "share": "review"
+        "vertical": true
       },
-      "title": "Show the control. Name the gap."
+      "minutes": 7,
+      "title": "Name the stop and reviewers."
     }
   ],
-  "SLD-L02-01": [
+  "SPC-L01-CARRY-A2": [
     {
       "blocks": [
         1,
@@ -201,26 +147,125 @@
       ],
       "visual": {
         "kind": "flow",
-        "alt": "Information path through What may it do?, What data may it use?",
+        "alt": "Proposed handoff from package preparation to the live fleet manager.",
         "steps": [
-          "What may it do?",
-          "What data may it use?"
+          "Importable route package",
+          "Supervisor review",
+          "Approval click",
+          "LIVE fleet manager"
         ],
-        "image": "aisle"
-      }
+        "vertical": true
+      },
+      "minutes": 5,
+      "layout": "workflow-page"
     },
     {
       "blocks": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "visual": {
+        "kind": "record",
+        "alt": "Preserve the initial decision alongside the revised reasoning.",
+        "title": "Initial + revised record",
+        "fields": [
+          "Authority + causal path",
+          "GTL + exact stop",
+          "Prohibited next action",
+          "Review + evidence",
+          "Bounded executive sentence"
+        ]
+      },
+      "minutes": 7,
+      "layout": "record-page",
+      "title": "Revise the same record."
+    }
+  ],
+  "SPC-L01-CARRY-A3": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "report",
+        "alt": "Selected teams report decision, risk, safeguard and evidence in up to sixty seconds."
+      },
+      "minutes": 3
+    },
+    {
+      "blocks": [
+        3,
+        4,
+        5
+      ],
+      "visual": {
+        "kind": "source",
+        "alt": "The four course consequence definitions. Choose one provisional lane for A2.",
+        "blocks": [
+          4
+        ]
+      },
+      "minutes": 3,
+      "layout": "reference-page",
+      "title": "Assess the consequences of A2."
+    },
+    {
+      "blocks": [
+        6,
+        7,
+        8
+      ],
+      "visual": {
+        "kind": "source",
+        "alt": "Each learner independently completes the exit sentence.",
+        "blocks": [
+          7
+        ]
+      },
+      "minutes": 2,
+      "layout": "exit-page",
+      "title": "Complete your independent exit."
+    }
+  ],
+  "SLD-L02-01": [
+    {
+      "blocks": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "visual": {
+        "kind": "source",
+        "alt": "First-use definitions for multimodal data, telemetry and edge processing.",
+        "blocks": [
+          6,
+          7,
+          8
+        ]
+      },
+      "layout": "glossary-page"
+    },
+    {
+      "blocks": [
+        3,
+        4,
         5
       ],
       "visual": {
         "kind": "flow",
-        "alt": "Information path through Capture + process, Move + access, Retain + delete",
+        "alt": "The action boundary informs decisions about information.",
         "steps": [
-          "Capture + process",
+          "Use",
           "Move + access",
-          "Retain + delete"
-        ]
+          "Keep + reuse",
+          "Remove"
+        ],
+        "vertical": true
       },
       "title": "Draw the data boundary."
     }
@@ -234,25 +279,26 @@
       ],
       "visual": {
         "kind": "streams",
-        "alt": "Five industrial data streams connect to an inspection cell",
+        "alt": "Five information streams in the new fictional inspection example.",
         "image": "inspection",
         "share": "inspection"
       }
     },
     {
       "blocks": [
-        4,
-        5
+        4
       ],
       "visual": {
-        "kind": "gate",
-        "alt": "Approved purpose at the proposed transfer boundary",
-        "status": "Approved purpose",
-        "image": "inspection",
-        "share": "inspection",
-        "to": "Quality + worker awareness"
+        "kind": "record",
+        "alt": "The company use case continues from Lesson 1.",
+        "title": "Your company case",
+        "fields": [
+          "Use-case identity",
+          "Assessed configuration",
+          "Retained reasoning"
+        ]
       },
-      "title": "Define the smallest useful path."
+      "title": "Continue your company use case."
     }
   ],
   "SLD-L02-03": [
@@ -440,35 +486,40 @@
     {
       "blocks": [
         1,
-        2
+        2,
+        3
       ],
       "visual": {
-        "kind": "record",
-        "alt": "Fields in the decision record",
-        "fields": [
-          "Data + purpose",
-          "Boundary + route",
-          "Controls + owner",
-          "Evidence + gaps"
-        ]
+        "kind": "flow",
+        "alt": "The original record supplies evidence to the company Risk Lane Map and the telemetry matrix.",
+        "steps": [
+          "Governance Triage Record",
+          "Company Risk Lane Map",
+          "Telemetry Triage Matrix"
+        ],
+        "vertical": true
       }
     },
     {
       "blocks": [
-        3,
         4,
-        5
+        5,
+        6
       ],
       "visual": {
-        "kind": "flow",
-        "alt": "Information path through Lesson 1 risk map, Telemetry matrix, Company record",
-        "steps": [
-          "Lesson 1 risk map",
-          "Telemetry matrix",
-          "Company record"
+        "kind": "record",
+        "alt": "Evidence carried from the same use case into the telemetry matrix.",
+        "fields": [
+          "Scope + authority",
+          "Consequence + rationale",
+          "Safeguard + owner",
+          "Gate + reassessment trigger",
+          "GTL + exact stop",
+          "Evidence + unknowns"
         ]
       },
-      "title": "Carry your company case forward."
+      "title": "Carry the evidence forward.",
+      "layout": "record-page"
     }
   ],
   "SLD-L02-07": [
@@ -861,7 +912,7 @@
           "Lesson 3"
         ]
       },
-      "title": "State the gate and carry the gaps."
+      "title": "Record the proposed boundary."
     }
   ],
   "SLD-L02-15": [

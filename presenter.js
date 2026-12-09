@@ -126,6 +126,13 @@
     clearCues();
     current.classList.remove("enter-next", "enter-previous", "machine-arrival");
     current = sequence[index];
+    root.dataset.learnerPhase = current.dataset.learnerPhase;
+    const handout = config.handouts?.find(item => item.phase === Number(current.dataset.learnerPhase));
+    const handoutLink = byId("learner-handout");
+    if (handoutLink && handout) {
+      handoutLink.href = handout.href;
+      handoutLink.title = handout.title;
+    }
     const demo = current.classList.contains("factory-step");
     const closing = index >= pages.length;
     root.classList.toggle("in-factory", demo);
@@ -160,7 +167,9 @@
       flight.skipTransition();
       flight = null;
     }
-    const direction = previous < 0 || reducedMotion.matches ? 0 : Math.sign(index - previous);
+    const source = sequence[index].dataset.source || sequence[index].id;
+    const emphasisOnly = config.emphasisOnlySources?.includes(source);
+    const direction = previous < 0 || reducedMotion.matches || emphasisOnly ? 0 : Math.sign(index - previous);
     const from = sequence[previous]?.id, to = sequence[index].id;
     const sharedFrom = sequence[previous]?.querySelector("[data-shared]");
     const sharedTo = sequence[index].querySelector("[data-shared]");
@@ -190,7 +199,8 @@
   }
 
   function syncLocation(focus = true) {
-    const id = location.hash.slice(1);
+    const requested = location.hash.slice(1);
+    const id = config.aliases?.[requested] || requested;
     const alias = /^closing-assignment(?:-(\d+))?$/.exec(id);
     const closingIndex = alias ? Number(alias[1] || 1) - 1 : closingPages.findIndex(page => page.id === id);
     const closing = alias || (history.state?.closing && closingIndex >= 0);

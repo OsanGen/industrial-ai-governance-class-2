@@ -1,8 +1,8 @@
 /* Teaching pages share native source content and a small set of visual layouts. */
 .story-slide {
-  --paper: #fcfbf7;
-  --story-ink: #252824;
-  --story-muted: #596057;
+  --paper: #fff;
+  --story-ink: #24252a;
+  --story-muted: #5a626d;
   display: flex; flex-direction: column; padding: 48px 76px 42px;
   background: var(--paper); color: var(--story-ink); overflow: clip;
 }
@@ -99,6 +99,25 @@
 .timeline-page .table-story .term-pair { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #d8ddcf; padding: 0 0 10px; gap: 20px; }
 .timeline-page .table-story .term-pair dd { flex: none; }
 .timeline-page .table-story dt .copy, .timeline-page .table-story dd .copy { font-size: 22px; }
+.visual-panel svg { display: block; width: 100%; max-height: 390px; overflow: visible; }
+.vertical-flow .visual-flow { flex-direction: column; gap: 22px; min-height: 0; }
+.vertical-flow .visual-flow li { min-height: 56px; flex: none; padding: 15px 18px; }
+.vertical-flow .visual-flow li:not(:last-child)::after { content: "↓"; left: 50%; top: 100%; width: auto; height: 22px; display: grid; place-items: center; }
+.visual-source { gap: 20px; }
+.glossary-page .visual-source .definition { padding: 14px 18px; border-left: 3px solid var(--story-ink); background: #f7f9fa; }
+.glossary-page .visual-source .copy { font-size: 21px; line-height: 1.4; }
+.glossary-page .visual-source strong { display: block; margin-bottom: 4px; }
+.reference-page .story-main { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 40px; }
+.reference-page .visual-source .table-labels .copy { font-size: 12px; }
+.reference-page .visual-source .table-story dd .copy { font-size: 19px; line-height: 1.32; }
+.reference-page .visual-source .term-pair { border-left: 3px solid var(--story-ink); padding-left: 14px; }
+.exit-page .visual-source { border: 2px solid var(--story-ink); border-top: 9px solid var(--accent); padding: 28px; min-height: 280px; }
+.exit-page .visual-source .copy { font: 550 32px/1.55 Sora,sans-serif; }
+.record-page .story-main { grid-template-columns: minmax(0,1.3fr) minmax(0,.86fr); gap: 40px; }
+.record-page .story-body { gap: 14px; }
+.record-page .story-body .copy { font-size: 22px; line-height: 1.38; }
+.record-page .story-body .bullets { gap: 10px; }
+.record-page .decision-record > div:not(.record-tab) { padding-block: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .story-slide [data-shared] { view-transition-name: story-object; }
   [data-machine-source] [data-shared] { view-transition-name: inspection-machine; }
@@ -168,8 +187,20 @@
   .timeline-page .table-story dt .copy, .timeline-page .table-story dd .copy { font-size: 16px; }
   .timeline-page .table-story .term-pair { gap: 10px; }
   .story-slide .group::after { inset: -5px; }
+  .reference-page .story-main, .record-page .story-main { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .record-page .story-body .copy { font-size: 18px; line-height: 1.4; }
+  .visual-panel svg { max-height: 320px; }
+  .vertical-flow .visual-flow, .vertical-flow .visual-flow:has(li:nth-child(4)) { display: flex; gap: 22px; }
+  .vertical-flow .visual-flow li { font-size: 17px; }
+  .vertical-flow .visual-flow li:not(:last-child)::after, .vertical-flow .visual-flow:has(li:nth-child(4)) li:nth-child(2)::after { height: 22px; left: 50%; top: 100%; }
+  .glossary-page .visual-source .copy, .reference-page .visual-source .table-story dd .copy { font-size: 18px; }
+  .exit-page .visual-source { min-height: 220px; padding: 22px; }
+  .exit-page .visual-source .copy { font-size: 25px; }
 }
 @media print {
   .story-slide, .enhanced .story-slide, .story-slide[hidden] { display: flex !important; width: 1280px; height: 720px; min-height: 720px; overflow: clip; padding: 48px 76px 42px; background: var(--paper); }
   .story-main { grid-template-columns: minmax(0, 1.16fr) minmax(0,1fr); }
+  :root[data-learner-phase="1"] #deck > article[data-learner-phase]:not([data-learner-phase="1"]),
+  :root[data-learner-phase="2"] #deck > article:is([data-learner-phase="3"], [data-learner-phase="4"]),
+  :root[data-learner-phase="3"] #deck > article[data-learner-phase="4"] { display: none !important; }
 }

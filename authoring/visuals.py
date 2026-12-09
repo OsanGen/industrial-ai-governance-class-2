@@ -1,10 +1,11 @@
 """Small native illustrations shared by the teaching pages."""
 
+import copy
+import xml.etree.ElementTree as ET
 from html import escape
 
 
 ART = {
-    "aisle": ("stk_001_l01_aisle.png", "A worker, forklift, and mobile robot share a warehouse aisle."),
     "inspection": ("stk_002_l02_inspection.png", "An enclosed inspection machine with a component, camera, and sensors."),
     "review": ("stk_003_shared_review.png", "Two people examine an industrial case together."),
     "component": ("stk_004_l02_component.png", "An illustrative manufactured component for a defect-image assessment."),
@@ -28,12 +29,26 @@ def flow(labels, active=-1):
     return '<ol class="visual-flow">' + "".join(nodes) + "</ol>"
 
 
-def visual_html(spec, images, scene, pid):
+def visual_html(spec, images, scene, pid, diagram):
     kind = spec["kind"]
     key = spec.get("image")
     image = image_html(key, images, scene, pid, spec.get("share", "")) if key else ""
     caption = spec.get("caption", "")
-    if kind == "scene":
+    if kind == "panel":
+        source = ET.fromstring(diagram)
+        panel = ET.Element(source.tag, {"viewBox": " ".join(map(str, spec["viewbox"])),
+                                       "role": "img", "aria-label": spec["alt"]})
+        selected = set(spec["elements"])
+        for node in source:
+            if node.get("id") in selected:
+                panel.append(copy.deepcopy(node))
+        if len(panel) != len(selected):
+            raise ValueError(f"{pid} refers to a missing native panel element")
+        for node in panel.iter():
+            if node.get("id"):
+                node.set("id", pid + "-visual-" + node.get("id"))
+        body = ET.tostring(panel, encoding="unicode")
+    elif kind == "scene":
         body = '<div class="art-wash"></div>' + image
         if "labels" in spec:
             body += '<div class="scene-labels">' + "".join(f"<span>{escape(s)}</span>" for s in spec["labels"]) + "</div>"
@@ -74,10 +89,11 @@ def visual_html(spec, images, scene, pid):
     elif kind == "report":
         body = '<div class="clock-face"><strong>60</strong><span>seconds to defend it</span></div>' + flow(["Decision", "Risk", "Safeguard", "Evidence"])
     elif kind == "record":
-        body = '<div class="decision-record"><div class="record-tab">Telemetry triage</div>' + "".join(
+        body = '<div class="decision-record"><div class="record-tab">' + escape(spec.get("title", "Telemetry triage")) + '</div>' + "".join(
             f'<div><strong>{escape(label)}</strong><span></span></div>' for label in spec.get("fields", ["Data + purpose", "Boundary + route", "Controls + owner", "Evidence + gaps"])) + "</div>"
     else:
         raise ValueError(f"Unknown storyboard visual: {kind}")
     if caption:
         body += '<figcaption>' + escape(caption) + "</figcaption>"
-    return f'<figure class="story-art visual-{kind}" aria-label="{escape(spec["alt"])}">{body}</figure>'
+    variant = " vertical-flow" if spec.get("vertical") else ""
+    return f'<figure class="story-art visual-{kind}{variant}" aria-label="{escape(spec["alt"])}">{body}</figure>'

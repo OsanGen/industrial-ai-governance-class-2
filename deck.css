@@ -36,13 +36,14 @@ button.primary:hover { background: #40434a; }
 .icon-button { min-width: 36px; width: 36px; padding: 0; }
 .player-ui { display: none; }
 .reading-nav { display: none; }
-.closing-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+.closing-anchor, .page-alias { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
 @media screen {
   html:not(.enhanced) #deck > article { position: relative; }
   html:not(.enhanced) #deck:not(:has(:target)) > article:first-child,
-  html:not(.enhanced) #deck > article:is(:target, :has(.closing-anchor:target)) { z-index: 1; }
+  html:not(.enhanced) #deck > article:is(:target, :has(.closing-anchor:target), :has(.page-alias:target)) { z-index: 1; }
   html:not(.enhanced) #deck:not(:has(:target)) > article:first-child > .reading-nav,
   html:not(.enhanced) #deck > article:target > .reading-nav:not(.closing-nav),
+  html:not(.enhanced) #deck > article:has(.page-alias:target) > .reading-nav:not(.closing-nav),
   html:not(.enhanced) #deck > article:has(.closing-anchor:target) > .closing-nav {
     display: flex; position: fixed; z-index: 3; bottom: 0; right: 0; gap: 7px; padding: 6px 12px;
     border: 1px solid var(--edge); border-radius: 8px 0 0 0; background: white;
@@ -50,6 +51,7 @@ button.primary:hover { background: #40434a; }
   .reading-nav > * { padding: 8px 13px; border-radius: 5px; font: 600 13px Inter, Arial, sans-serif; }
   .reading-nav a { background: var(--text); color: white; text-decoration: none; }
   .reading-nav span { color: var(--muted); }
+  .reading-nav .reading-handout { background: #eef1f4; color: var(--text); }
 }
 .enhanced body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 .enhanced .player-ui { display: flex; flex: none; }
@@ -229,6 +231,8 @@ dialog::backdrop { background: #20242a84; }
 .presenter-tools { position: relative; z-index: 7; font-size: 13px; }
 .presenter-tools summary { cursor: pointer; padding: 8px 10px; border-radius: 6px; font-weight: 600; }
 .presenter-tools summary:hover { background: var(--faint); }
+.teaching-tools > a { padding: 10px 11px; color: inherit; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 6px; }
+.teaching-tools > a:hover { background: var(--faint); }
 .presenter-tools .teaching-tools { position: absolute; right: 0; top: 100%; z-index: 7;
   display: grid; min-width: 174px; padding: 5px; border: 1px solid var(--edge); background: #fff;
   box-shadow: 0 5px 18px #1827301a; border-radius: 8px; }

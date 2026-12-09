@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 · Initial record · Class 2</title><style>
+@font-face {font-family:Inter;src:url(../fonts/Inter-Latin.woff2)}
+@font-face {font-family:Sora;src:url(../fonts/Sora-Latin.woff2)}
+* {box-sizing:border-box}
+body {margin:0;background:#fff;color:#24252a;font:17px/1.6 Inter,Arial,sans-serif}
+main {max-width:1020px;padding:36px 32px 80px;margin:auto}
+nav {display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:36px;font-size:14px}
+a {color:inherit;text-underline-offset:4px}
+button {background:#24252a;color:#fff;border:0;border-radius:5px;padding:8px 16px;font:inherit;cursor:pointer}
+h1,h2,h3 {font-family:Sora,Arial,sans-serif;line-height:1.25;break-after:avoid}
+h1 {font-size:32px;margin-top:42px} h2 {font-size:27px} h3 {font-size:23px;margin:34px 0 14px}
+p {margin:14px 0} li {margin:8px 0} code {font-size:.9em;overflow-wrap:anywhere}
+table {border-collapse:collapse;width:100%;margin:24px 0;font-size:15px;line-height:1.5}
+th,td {padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #b9c3cc}
+th {background:#eef1f4} tr {break-inside:avoid}
+blockquote {margin:26px 0;padding:20px 24px;border-left:4px solid #24252a;background:#d9edf7;font-size:22px}
+@media(max-width:680px) {
+ main {padding:20px 20px 50px} h1 {font-size:27px} h3 {font-size:21px}
+ table,tbody,tr,td {display:block} thead {display:none}
+ tr {margin:18px 0;border:1px solid #b9c3cc}
+ td::before {content:attr(data-label);display:block;font-weight:650;margin-bottom:4px}
+ td:last-child {border-bottom:0}
+}
+@media print {
+ @page {size:A4;margin:16mm} main {max-width:none;padding:0} nav {display:none}
+ body {font-size:11pt} h1 {font-size:20pt} h3 {font-size:15pt} table {font-size:9pt}
+ th {print-color-adjust:exact} a {text-decoration:none} blockquote {font-size:14pt}
+}
+</style>
+<main><nav aria-label="Handout controls"><a href="../index.html#SPC-L01-CARRY-A1">Presentation</a>
+<a href="../lesson/handouts/A1.md" download>Download Markdown</a>
+<button type="button" onclick="window.print()">Print handout</button></nav>
+<h3>Start where we left off</h3>
+<p><strong>Your task:</strong> Determine what the proposed AI workflow may do, what evidence is missing, where it must stop, and who must review it. Record your reasoning before the workflow changes.</p>
+<p>The system being assessed is the <strong>fictional industrial AI in the case</strong>. If you use a classroom chat assistant, that assistant only helps your team examine the facts and record your own judgement.</p>
+<h3>Fact card: Shared Intersection X</h3>
+<p>You are advising a <strong>site logistics manager</strong>. Workers and <strong>autonomous mobile robots (AMRs)</strong> use some of the same logistics areas. The manager reports congestion near Shared Intersection X and wants to reduce waiting and material-flow delays.</p>
+<p>The proposed AI assistant would review a synthetic facility map, synthetic congestion notes and a written description of worker crossings. It would suggest possible route concepts and explain tradeoffs.</p>
+<p>For this first configuration:</p>
+<ul>
+<li>Several AMRs move materials internally, and workers cross the intersection.</li>
+<li>The classroom inputs are synthetic and disconnected from live systems.</li>
+<li>The proposed assistant is offline, read-only and recommendation-only.</li>
+<li>It has no live-system read or write access and produces no machine-consumable change package.</li>
+<li>No waiting-time baseline, measured benefit, validated route or deployment approval is supplied.</li>
+</ul>
+<p>Use these facts to assess the boundary. The exercise does not require the underlying map or operating records. Do not invent their contents, design a route, produce a route package, or choose machine settings. [S1, pp. 29–31; S2, §7]</p>
+<h3>Roles</h3>
+<table><thead><tr><th scope="col">Role</th><th scope="col">Responsibility</th></tr></thead><tbody>
+<tr><td data-label="Role">Decision lead</td><td data-label="Responsibility">Keep the assessed workflow and required judgement clear; ensure every learner contributes.</td></tr>
+<tr><td data-label="Role">Risk checker</td><td data-label="Responsibility">Trace the path from output to a possible effect on people, equipment or operations.</td></tr>
+<tr><td data-label="Role">Safeguard checker</td><td data-label="Responsibility">Test the stopping point, proposed control and review boundary.</td></tr>
+<tr><td data-label="Role">Evidence reporter</td><td data-label="Responsibility">Preserve the record, distinguish facts from gaps and give the selected report.</td></tr>
+</tbody></table>
+<p>For three learners, combine decision lead and evidence reporter. In a larger team, pair on evidence. The instructor can hold the record in whole-room delivery. [S3, ACT-L01-01]</p>
+<h3>Terms you need</h3>
+<ul>
+<li><strong>Capability:</strong> What the system can produce or plan.</li>
+<li><strong>Autonomy:</strong> How independently it can pursue a goal over time.</li>
+<li><strong>Authority:</strong> What the workflow permits or enables the system to influence, prepare or initiate.</li>
+<li><strong>System boundary:</strong> The included data, people, software and outputs, and where their connections stop.</li>
+<li><strong>Governance Triage Lane (GTL):</strong> The next information, review or stopping route. It is not an engineering risk rating.</li>
+<li><strong>Material unknown:</strong> A missing fact that could change the decision, stopping point or required review.</li>
+</ul>
+<p>Capability and authority are separate. A model can keep the same planning capability while a connected workflow gives its output more authority. [S1, pp. 25, 31–33; S4, §02]</p>
+<h3>Compact reference</h3>
+<table><thead><tr><th scope="col">Capability code</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-label="Capability code"><code>CAP_30_GENERATION</code></td><td data-label="Meaning">Produces text, explanations or structured content.</td></tr>
+<tr><td data-label="Capability code"><code>CAP_40_PLANNING_OPTIMIZATION</code></td><td data-label="Meaning">Proposes plans, routes, schedules or sequences.</td></tr>
+</tbody></table>
+<table><thead><tr><th scope="col">Authority code</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-label="Authority code"><code>AA_00_OBSERVE_DISPLAY</code></td><td data-label="Meaning">Shows information.</td></tr>
+<tr><td data-label="Authority code"><code>AA_10_RECOMMEND</code></td><td data-label="Meaning">Suggests an option; cannot create or execute a live change.</td></tr>
+<tr><td data-label="Authority code"><code>AA_20_PREPARE_CHANGE</code></td><td data-label="Meaning">Creates an importable or executable change package.</td></tr>
+<tr><td data-label="Authority code"><code>AA_30_APPROVAL_TRIGGERED_EXECUTION</code></td><td data-label="Meaning">Human approval transmits or applies the change.</td></tr>
+<tr><td data-label="Authority code"><code>AA_40_BOUNDED_EXECUTION</code></td><td data-label="Meaning">Acts automatically within predefined limits.</td></tr>
+<tr><td data-label="Authority code"><code>AA_50_ADAPTIVE_EXECUTION</code></td><td data-label="Meaning">Changes plans or actions during operation.</td></tr>
+</tbody></table>
+<table><thead><tr><th scope="col">GTL code</th><th scope="col">Lesson 1 label</th><th scope="col">Routing meaning</th></tr></thead><tbody>
+<tr><td data-label="GTL code"><code>GTL_00</code></td><td data-label="Lesson 1 label">More information required</td><td data-label="Routing meaning">Material facts are missing or contradictory.</td></tr>
+<tr><td data-label="GTL code"><code>GTL_10</code></td><td data-label="Lesson 1 label">Business review</td><td data-label="Routing meaning">Informational or administrative use with no identified operational or physical change path.</td></tr>
+<tr><td data-label="GTL code"><code>GTL_20</code></td><td data-label="Lesson 1 label">Controlled, non-production review</td><td data-label="Routing meaning">A bounded offline evaluation with no machine-impacting path.</td></tr>
+<tr><td data-label="GTL code"><code>GTL_30</code></td><td data-label="Lesson 1 label">Specialist review required</td><td data-label="Routing meaning">The proposed application touches operations, machines, workers or another specialist domain.</td></tr>
+<tr><td data-label="GTL code"><code>GTL_40</code></td><td data-label="Lesson 1 label">No machine-impacting change through this process</td><td data-label="Routing meaning">The proposed workflow must not proceed to machine impact through this governance exercise.</td></tr>
+</tbody></table>
+<p>GTL numbers identify routes; they are not Low–Critical consequence scores. A primary route may have unresolved evidence requests and specialist handoffs alongside it. [S1, p. 25; S2, §6]</p>
+<h3>Initial round: seven minutes</h3>
+<p>Use short bullets in the six-block record. Work through the questions in order:</p>
+<ol>
+<li>What shortcut does the manager want? Name one useful <strong>proposed measure</strong>, with its unit. Mark its baseline and result unknown.</li>
+<li>What can the AI do, how independently can it proceed, and what authority does this configuration give it?</li>
+<li>Which claims are facts, assumptions or unknowns? Identify <strong>at least three material unknowns</strong> and why each matters.</li>
+<li>How could a recommendation later affect a person, software system or physical operation?</li>
+<li>Choose the initial GTL route, exact stop, prohibited next action and required review roles.</li>
+</ol>
+<p>Before moving on, each learner contributes one reason, question or evidence gap. The evidence reporter marks <strong>INITIAL DECISION RECORDED</strong>. Keep the initial entries visible when revising.</p>
+<h1>AI Use-Case Governance Triage Record</h1>
+<p><strong>Case:</strong> AI-assisted AMR route proposal at Shared Intersection X<br><strong>Team identifier:</strong> ______<br><strong>Roles:</strong> ______<br><strong>Classroom record owner:</strong> ______<br><strong>Initial decision recorded:</strong> yes / not yet<br><strong>Revision recorded:</strong> yes / not yet</p>
+<p>Use short phrases. Write <code>UNKNOWN</code> for missing evidence. A team role or proposed review role does not establish who holds real organizational authority.</p>
+<h3>Block 1. Purpose and actor</h3>
+<ul>
+<li>Actor and proposed task: <strong>Site logistics manager; assess an AI-assisted congestion-analysis proposal.</strong></li>
+<li>Employee shortcut and business goal: ______</li>
+<li>Proposed business-value measure and unit: ______</li>
+<li>Baseline and observed benefit: <strong>UNKNOWN; no measurements supplied.</strong></li>
+<li>Changes after A2, if any: ______</li>
+</ul>
+<h3>Block 2. Capability</h3>
+<ul>
+<li>Initial capability pattern(s) and reason: ______</li>
+<li>After A2, did the capability change or did its connection to action change? ______</li>
+</ul>
+<h3>Block 3. Authority, access and system boundary</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Initial configuration</th><th scope="col">Changed proposed configuration, after A2</th></tr></thead><tbody>
+<tr><td data-label="Field">Action authority and reason</td><td data-label="Initial configuration">______</td><td data-label="Changed proposed configuration, after A2">______</td></tr>
+<tr><td data-label="Field">Autonomy: what can proceed without another human decision? What remains unspecified?</td><td data-label="Initial configuration">______</td><td data-label="Changed proposed configuration, after A2">______</td></tr>
+<tr><td data-label="Field">Input data and read/write boundary</td><td data-label="Initial configuration">Synthetic map, congestion notes and worker-crossing text; offline and read-only; no live reads or writes.</td><td data-label="Changed proposed configuration, after A2">______</td></tr>
+<tr><td data-label="Field">Output format and destination</td><td data-label="Initial configuration">Recommendations for human consideration; no machine-consumable change package.</td><td data-label="Changed proposed configuration, after A2">______</td></tr>
+<tr><td data-label="Field">Assessed workflow boundary</td><td data-label="Initial configuration">______</td><td data-label="Changed proposed configuration, after A2">______</td></tr>
+</tbody></table>
+<h3>Block 4. Known facts, assumptions and unknowns</h3>
+<ul>
+<li>Decision-relevant known facts from the case: ______</li>
+<li>Assumptions used, or <code>NONE</code>: ______</li>
+<li>New case fact or source-reported claim introduced in A2: ______</li>
+</ul>
+<table><thead><tr><th scope="col">Material unknown</th><th scope="col">Why it changes a decision or boundary</th><th scope="col">Evidence needed and proposed review role</th></tr></thead><tbody>
+<tr><td data-label="Material unknown">1. ______</td><td data-label="Why it changes a decision or boundary">______</td><td data-label="Evidence needed and proposed review role">______</td></tr>
+<tr><td data-label="Material unknown">2. ______</td><td data-label="Why it changes a decision or boundary">______</td><td data-label="Evidence needed and proposed review role">______</td></tr>
+<tr><td data-label="Material unknown">3. ______</td><td data-label="Why it changes a decision or boundary">______</td><td data-label="Evidence needed and proposed review role">______</td></tr>
+</tbody></table>
+<p>Additional gaps may be recorded. Keep unresolved gaps after A2; the workflow change does not supply missing evidence.</p>
+<h3>Block 5. Governance lane, risk path and stop</h3>
+<ul>
+<li>Initial employer risk path: input → AI output → human use → possible operational or physical effect: ______</li>
+<li>Initial GTL route and reason: ______</li>
+<li>Initial stopping point, beginning <strong>“Stop before...”</strong>: ______</li>
+<li>Changed employer risk path, after A2: ______</li>
+<li>Revised GTL route and reason: ______</li>
+<li>Revised exact stopping point, beginning <strong>“Stop before...”</strong>: ______</li>
+<li>Classroom recommendation for the changed workflow: blocked / narrowed / conditionally allowed, with the assessed scope and reason: ______</li>
+<li>Matched safeguard or boundary, with the proposed owner: ______</li>
+<li>Organizational decision owner: confirmed from supplied evidence / <strong>UNKNOWN</strong>. Proposed role and confirmation step: ______</li>
+</ul>
+<h3>Block 6. Specialist handoff and prohibited next action</h3>
+<ul>
+<li>Initial prohibited next action and required review families: ______</li>
+<li>Revised prohibited next action: ______</li>
+<li>Revised specialist handoffs and the questions each must resolve: ______</li>
+<li>Evidence follow-up owner or proposed role: ______</li>
+<li>One evidence-bounded executive sentence: ______</li>
+</ul>
+<p><strong>Course boundary:</strong> This is first-pass governance reasoning for a fictional case. It does not validate a route, establish machinery safety or legal compliance, certify a system, or authorize a live pilot, deployment or machine-impacting change.</p>
+<h3>Separate consequence bridge, completed during A3</h3>
+<p>This section classifies the <strong>changed proposed workflow</strong>. It does not retrospectively assign a consequence lane to the initial offline configuration.</p>
+<ul>
+<li>Assessed workflow, complete after A2: ______</li>
+<li>Provisional consequence lane: Low / Medium / High / Critical: ______</li>
+<li>Causal rationale, including what remains uncertain: ______</li>
+<li>Reclassification trigger: ______</li>
+<li>GTL route retained separately: ______</li>
+<li>Full Risk Lane Map status: <strong>Initial input prepared; full artifact completion and review pending.</strong></li>
+</ul></main></html>

@@ -72,8 +72,8 @@ class AuthoringTest(unittest.TestCase):
         self.assertIn('<option value="SLD-L02-15">15 · 1/2 · An updated heading</option>', html)
         self.assertIn('<li>An updated observation?</li>', html)
         self.assertEqual(html.count("An updated diagram"), 2)
-        routing = html.index('<article id="VDM-L02-S03" class="factory-step" data-step="2" data-view="routing"')
-        exposure = html.index('<article id="VDM-L02-S02" class="factory-step" data-step="3" data-view="exposure"')
+        routing = re.search(r'<article\b[^>]*\bid="VDM-L02-S03"[^>]*data-step="2"[^>]*data-view="routing"', html).start()
+        exposure = re.search(r'<article\b[^>]*\bid="VDM-L02-S02"[^>]*data-step="3"[^>]*data-view="exposure"', html).start()
         self.assertLess(routing, exposure)
         self.assertIn('scope="col">Movement', html[routing:exposure])
         self.assertIn('<a href="#VDM-L02-S02">Next</a>', html[routing:exposure])
@@ -97,6 +97,18 @@ class AuthoringTest(unittest.TestCase):
         slide.write_text(slide.read_text().replace('id="SLD-L02-15__block_01"', 'id="renamed-block"'))
         self.assertIn("missing group", self.run_build(expected=1))
         self.assertEqual(published, self.index.read_bytes())
+
+    def test_altered_learner_release_keeps_existing_outputs(self):
+        self.run_build()
+        published = self.index.read_bytes()
+        handout = self.root / "handouts/A1.html"
+        exported = handout.read_bytes()
+        self.assertIn(b'<strong>Team identifier:</strong> ______<br>', exported)
+        source = self.root / "lesson/handouts/A1.md"
+        source.write_text(source.read_text() + "\nUnreviewed additional content.\n")
+        self.assertIn("differs from its reviewed source", self.run_build(expected=1))
+        self.assertEqual(published, self.index.read_bytes())
+        self.assertEqual(exported, handout.read_bytes())
 
 
 if __name__ == "__main__":

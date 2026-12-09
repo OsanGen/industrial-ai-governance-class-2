@@ -1,35 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A1-figure-title SPC-L01-CARRY-A1-figure-desc"><title id="SPC-L01-CARRY-A1-figure-title">L01 carryover: the starting study</title><desc id="SPC-L01-CARRY-A1-figure-desc">A stationary warehouse illustration sits inside an offline synthetic study boundary. A live fleet remains disconnected.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A1-figure-title SPC-L01-CARRY-A1-figure-desc">
+<title id="SPC-L01-CARRY-A1-figure-title">L01 starting case and initial record</title>
+<desc id="SPC-L01-CARRY-A1-figure-desc">Workers and AMRs share Intersection X in the fictional case. Synthetic inputs support an offline recommendation-only study. Record the initial governance judgement before moving to A2; no route is drawn.</desc>
 <rect id="SPC-L01-CARRY-A1-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<g id="SPC-L01-CARRY-A1-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SPC-L01-CARRY-A1-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
-<text x="56" y="69.9" text-anchor="start">L01 carryover: the starting study</text>
-</g>
-<g id="SPC-L01-CARRY-A1-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
-<text x="56" y="105.67" text-anchor="start">The illustrated setting is context. The classroom assistant has no live connection.</text>
-</g>
-<rect id="SPC-L01-CARRY-A1-shape-004" x="58" y="154" width="726" height="438" rx="24" fill="none" stroke="#5A626D" stroke-width="2" stroke-dasharray="9 7" />
-<rect id="SPC-L01-CARRY-A1-shape-005" x="84" y="178" width="214" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
-<g id="SPC-L01-CARRY-A1-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="700">
-<text x="191.0" y="202.74" text-anchor="middle">Synthetic inputs</text>
-</g>
-<rect id="SPC-L01-CARRY-A1-shape-007" x="314" y="178" width="204" height="38" rx="19" fill="#F9E8AA" stroke="none" stroke-width="2" />
-<g id="SPC-L01-CARRY-A1-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="18" font-weight="700">
-<text x="416.0" y="202.74" text-anchor="middle">Offline review</text>
-</g>
-<image id="SPC-L01-CARRY-A1-raster-009" href="../../assets/spc_l02_20261208_r001__stk_001_l01_aisle.png" x="66" y="220" width="700" height="350" preserveAspectRatio="xMidYMid meet" />
-<rect id="SPC-L01-CARRY-A1-shape-010" x="880" y="270" width="334" height="150" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SPC-L01-CARRY-A1-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
-<text x="900" y="314.04" text-anchor="start">Live fleet</text>
-</g>
-<g id="SPC-L01-CARRY-A1-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="20" font-weight="400">
-<text x="900" y="352.76" text-anchor="start">No read or write path</text>
-</g>
-<polyline id="SPC-L01-CARRY-A1-connector-013" points="798,346 850,346" fill="none" stroke="#5A626D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
-<polyline id="SPC-L01-CARRY-A1-connector-014" points="818,332 832,360" fill="none" stroke="#24252A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<g id="SPC-L01-CARRY-A1-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
-<text x="1005.0" y="463.32" text-anchor="middle">Disconnected</text>
-</g>
-<g id="SPC-L01-CARRY-A1-text-016" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
-<text x="64" y="661.81" text-anchor="start">The system boundary must stay explicit before any operational proposal is considered.</text>
-</g>
-</g></svg>
+<text id="SPC-L01-CARRY-A1-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Begin with the original case</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">10 minutes: 3 for setup, then 7 for the initial decision.</tspan></text>
+<rect id="SPC-L01-CARRY-A1-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A1-shape-005" x="108" y="198" width="465" height="365" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" stroke-dasharray="7 5" />
+<text id="SPC-L01-CARRY-A1-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="130" y="241.0">Shared Intersection X</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400" text-anchor="start"><tspan x="130" y="270.0">Fictional operating context</tspan></text>
+<circle id="SPC-L01-CARRY-A1-circle-008" cx="233" cy="329" r="18" fill="#F9E8AA" stroke="#24252A" stroke-width="2" />
+<polyline id="SPC-L01-CARRY-A1-connector-009" points="233,349 233,400" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polyline id="SPC-L01-CARRY-A1-connector-010" points="206,370 260,370" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polyline id="SPC-L01-CARRY-A1-connector-011" points="233,400 214,429" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polyline id="SPC-L01-CARRY-A1-connector-012" points="233,400 252,429" fill="none" stroke="#24252A" stroke-width="2.4" />
+<text id="SPC-L01-CARRY-A1-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="middle"><tspan x="233.0" y="475.0">Workers</tspan></text>
+<rect id="SPC-L01-CARRY-A1-shape-014" x="361" y="345" width="112" height="62" rx="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A1-shape-015" x="382" y="323" width="70" height="37" rx="4" fill="#F9E8AA" stroke="#24252A" stroke-width="2" />
+<circle id="SPC-L01-CARRY-A1-circle-016" cx="381" cy="414" r="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<circle id="SPC-L01-CARRY-A1-circle-017" cx="453" cy="414" r="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SPC-L01-CARRY-A1-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="middle"><tspan x="418.0" y="475.0">AMRs</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="130" y="525.0">Context only. No route or traffic layout is shown.</tspan></text>
+<rect id="SPC-L01-CARRY-A1-shape-020" x="661" y="198" width="511" height="100" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A1-shape-021" x="662" y="199" width="509" height="9" rx="5" fill="#F9E8AA" stroke="none" stroke-width="2" />
+<text id="SPC-L01-CARRY-A1-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="681" y="242.0">Synthetic inputs</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-023" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="681" y="272.76">Map, notes and crossing description</tspan></text>
+<polyline id="SPC-L01-CARRY-A1-connector-024" points="916,298 916,329" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A1-arrowhead-025" points="916,329 911.0,319.0 921.0,319.0" fill="#24252A" />
+<rect id="SPC-L01-CARRY-A1-shape-026" x="661" y="329" width="511" height="104" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SPC-L01-CARRY-A1-text-027" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="681" y="373.0">Offline recommendations</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="681" y="403.76">Read-only; no live-system connection</tspan></text>
+<polyline id="SPC-L01-CARRY-A1-connector-029" points="916,433 916,464" fill="none" stroke="#24252A" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A1-arrowhead-030" points="916,464 911.0,454.0 921.0,454.0" fill="#24252A" />
+<rect id="SPC-L01-CARRY-A1-shape-031" x="661" y="464" width="511" height="100" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
+<text id="SPC-L01-CARRY-A1-text-032" fill="#24252A" font-family="Inter, sans-serif" font-size="23" font-weight="700" text-anchor="start"><tspan x="681" y="507.0">Initial triage record</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-033" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="681" y="536.52">Authority · unknowns · GTL · stop · reviewers</tspan></text>
+<text id="SPC-L01-CARRY-A1-text-034" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Record the initial decision before A2. Preserve it when the workflow changes.</tspan></text>
+</svg>

@@ -5,7 +5,10 @@ const path = require("node:path");
 module.exports = async function lessonExpectations(page, root, source) {
   const read = file => fs.readFileSync(file, "utf8");
   if (source !== "--local") {
-    const handoff = name => JSON.parse(read(path.join(source, "spc_l02_20261208_r002__" + name)));
+    const folder = fs.existsSync(path.join(source,"builder","prezi")) ? path.join(source,"builder","prezi") : source;
+    const filename = fs.readdirSync(folder).find(name=>name.endsWith("__SLIDE_CONTRACTS.json"));
+    const prefix = filename.slice(0,-"SLIDE_CONTRACTS.json".length);
+    const handoff = name => JSON.parse(read(path.join(folder, prefix + name)));
     const contract = handoff("SLIDE_CONTRACTS.json");
     const {visual_demo, activity} = contract.handoffs;
     return {

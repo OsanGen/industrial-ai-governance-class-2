@@ -195,6 +195,13 @@ def chapter_pages(slide, specs, images):
         if "layout" in spec:
             root.attrs["class"] += " " + spec["layout"]
         main = Node("div", {"class": "story-main"}, [body])
+        if visual["kind"] == "source":
+            names = {f'{sid}__block_{number:02}' for number in visual["blocks"]}
+            source_visual = [node for node in blocks if node.attrs.get("data-origin-group") in names]
+            if len(source_visual) != len(names):
+                raise ValueError(f"{pid} refers to missing source blocks for its visual")
+            body.children = [node for node in blocks if node not in source_visual]
+            main.children.append(Node("figure", {"class": "story-art visual-source", "aria-label": visual["alt"]}, source_visual))
         root.children.append(main)
         footer = reflow(copy.deepcopy(article.find(id=sid + "__source")))
         if index:
@@ -202,7 +209,7 @@ def chapter_pages(slide, specs, images):
         else:
             footer.attrs["class"] = "copy source story-source"
         root.children.append(footer)
-        groups = [node for node in body.all() if "data-group" in node.attrs]
+        groups = [node for node in main.all() if "data-group" in node.attrs]
         cues = []
         for cue in slide.meta.cues:
             targets = [g.attrs["id"] for g in groups if g.attrs.get("data-origin-group", g.attrs["id"]) in cue]
@@ -210,8 +217,9 @@ def chapter_pages(slide, specs, images):
                 cues.append(targets)
         root.attrs["data-cues"] = json.dumps(cues)
         html = root.html()
-        marker = body.html()
-        html = html.replace(marker, marker + visual_html(visual, images, slide.meta.scene, pid), 1)
+        if visual["kind"] != "source":
+            marker = body.html()
+            html = html.replace(marker, marker + visual_html(visual, images, slide.meta.scene, pid, slide.diagram), 1)
         output.append(TeachingPage(pid, sid, short, html))
     actual = {}
     for page in output:

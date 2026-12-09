@@ -48,20 +48,27 @@
       3
     ],
     "closingTarget": "SLD-L02-06",
-    "run": "spc_l02_20261208_r002",
+    "run": "spc_l02_20261209_r003",
     "carryoverMinutes": {
-      "SPC-L01-CARRY-A1": 3,
-      "SPC-L01-CARRY-A2": 19,
+      "SPC-L01-CARRY-A1": 10,
+      "SPC-L01-CARRY-A2": 12,
       "SPC-L01-CARRY-A3": 8
-    }
+    },
+    "aliases": {
+      "SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"
+    },
+    "emphasisOnlySources": [
+      "SPC-L01-CARRY-A1",
+      "SPC-L01-CARRY-A2",
+      "SPC-L01-CARRY-A3",
+      "SLD-L02-01",
+      "SLD-L02-02",
+      "SLD-L02-06",
+      "SLD-L02-14",
+      "SLD-L02-17"
+    ]
   },
   "assets": [
-    {
-      "path": "spc_l02_20261208_r001__stk_001_l01_aisle.png",
-      "width_px": 1536,
-      "height_px": 1024,
-      "sha256": "b5da0faa63985cdde99230cccf3e1f357374e1da02329774e643b6a1e74c8e17"
-    },
     {
       "path": "spc_l02_20261208_r001__stk_002_l02_inspection.png",
       "width_px": 1536,
@@ -79,6 +86,40 @@
       "width_px": 1536,
       "height_px": 1024,
       "sha256": "5df847bce62e1177a326841c715b0fd7376d6f15687160c8fe826a7af80da45b"
+    }
+  ],
+  "handouts": [
+    {
+      "id": "A1",
+      "title": "A1 · Initial record",
+      "source": "A1.md",
+      "sha256": "98621125eab20f73d60211cd26b919c6ea9a552d0b09dda444e30b5d32b762e1",
+      "release": "start",
+      "phase": 1
+    },
+    {
+      "id": "A2",
+      "title": "A2 · Workflow change",
+      "source": "A2.md",
+      "sha256": "de2a6b071e268a7996fd70b89a013a34fb1460b5a35a7598aa7ae1655a2dbf3f",
+      "release": "after_initial_record",
+      "phase": 2
+    },
+    {
+      "id": "A3",
+      "title": "A3 · Bridge and exit",
+      "source": "A3.md",
+      "sha256": "6d13943b2923c95792e38a76b24157353e0bf5e51e7c8ed38a9296891b36e8c8",
+      "release": "after_revised_record",
+      "phase": 3
+    },
+    {
+      "id": "assignment",
+      "title": "Assignment handoff",
+      "source": "assignment.md",
+      "sha256": "e4187cf2eca190d347de49c96cc02cd875acb00da249d7d7ad1fe52cfc4eb3a1",
+      "release": "after_exit",
+      "phase": 4
     }
   ]
 }
