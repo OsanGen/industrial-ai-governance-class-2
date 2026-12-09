@@ -391,23 +391,259 @@
       "pass": true
     },
     {
-      "check": "Slide 15 opens the labeled static scenario",
+      "check": "Slide 15 launch control fits between the machine and decision prompt",
       "pass": true
     },
     {
-      "check": "Static review displays the two evidence states",
+      "check": "Slide 15 launches the production cell with five steps and five interactive streams",
       "pass": true
     },
     {
-      "check": "Review continues to slide 16",
+      "check": "Production camera opens its own collection purpose and input",
       "pass": true
     },
     {
-      "check": "Browser Back returns to slide 15",
+      "check": "LiDAR zones opens its own collection purpose and input",
+      "pass": true
+    },
+    {
+      "check": "Vibration telemetry opens its own collection purpose and input",
+      "pass": true
+    },
+    {
+      "check": "Maintenance notes opens its own collection purpose and input",
+      "pass": true
+    },
+    {
+      "check": "Defect images opens its own collection purpose and input",
+      "pass": true
+    },
+    {
+      "check": "Production camera shows the original record",
+      "pass": true
+    },
+    {
+      "check": "Production camera changes both direct exposure and inference when minimized",
+      "pass": true
+    },
+    {
+      "check": "LiDAR zones shows the original record",
+      "pass": true
+    },
+    {
+      "check": "LiDAR zones changes both direct exposure and inference when minimized",
+      "pass": true
+    },
+    {
+      "check": "Vibration telemetry shows the original record",
+      "pass": true
+    },
+    {
+      "check": "Vibration telemetry changes both direct exposure and inference when minimized",
+      "pass": true
+    },
+    {
+      "check": "Maintenance notes shows the original record",
+      "pass": true
+    },
+    {
+      "check": "Maintenance notes changes both direct exposure and inference when minimized",
+      "pass": true
+    },
+    {
+      "check": "Defect images shows the original record",
+      "pass": true
+    },
+    {
+      "check": "Defect images changes both direct exposure and inference when minimized",
+      "pass": true
+    },
+    {
+      "check": "Raw external camera case shows the prohibited general-service rule",
+      "pass": true
+    },
+    {
+      "check": "Arrow keys change a focused routing radio within its demo step",
+      "pass": true
+    },
+    {
+      "check": "Changing the representation reopens its routing decision",
+      "pass": true
+    },
+    {
+      "check": "Production camera records its proposed route independently",
+      "pass": true
+    },
+    {
+      "check": "LiDAR zones records its proposed route independently",
+      "pass": true
+    },
+    {
+      "check": "Vibration telemetry records its proposed route independently",
+      "pass": true
+    },
+    {
+      "check": "Maintenance notes records its proposed route independently",
+      "pass": true
+    },
+    {
+      "check": "Defect images records its proposed route independently",
+      "pass": true
+    },
+    {
+      "check": "The minimized cloud proposal stays held for evidence",
+      "pass": true
+    },
+    {
+      "check": "One day models 24 samples per store",
+      "pass": true
+    },
+    {
+      "check": "Arrow keys adjust the focused slider without leaving retention",
+      "pass": true
+    },
+    {
+      "check": "Thirty days model 720 samples and identify secondary copies and controls",
+      "pass": true
+    },
+    {
+      "check": "A blocked route distinguishes existing stores from new capture",
+      "pass": true
+    },
+    {
+      "check": "Retention windows stay independent across streams",
+      "pass": true
+    },
+    {
+      "check": "Reload preserves the representation, route, selected stream and retention window",
+      "pass": true
+    },
+    {
+      "check": "The final matrix freezes all five proposals for discussion",
+      "pass": true
+    },
+    {
+      "check": "Production camera matrix row carries its data, route and window into the four-part share-back",
+      "pass": true
+    },
+    {
+      "check": "LiDAR zones matrix row carries its data, route and window into the four-part share-back",
+      "pass": true
+    },
+    {
+      "check": "Vibration telemetry matrix row carries its data, route and window into the four-part share-back",
+      "pass": true
+    },
+    {
+      "check": "Maintenance notes matrix row carries its data, route and window into the four-part share-back",
+      "pass": true
+    },
+    {
+      "check": "Defect images matrix row carries its data, route and window into the four-part share-back",
+      "pass": true
+    },
+    {
+      "check": "Reviewers can return keyboard focus to the selected matrix row",
+      "pass": true
+    },
+    {
+      "check": "The matrix continues to slide 16 and can be reopened",
+      "pass": true
+    },
+    {
+      "check": "Browser Back restores the matrix from the slide 16 handoff",
+      "pass": true
+    },
+    {
+      "check": "A matrix reopened during the activity remembers its return slide after reload",
+      "pass": true
+    },
+    {
+      "check": "The running activity clock is visible again on return",
+      "pass": true
+    },
+    {
+      "check": "Presenter Next, arrow keys and Escape operate the demo from slide 15",
+      "pass": true
+    },
+    {
+      "check": "Demo step 1 fits 390px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 2 fits 390px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 3 fits 390px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 4 fits 390px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 5 fits 390px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Selecting a matrix row brings group evidence into view at 390px",
+      "pass": true
+    },
+    {
+      "check": "Demo step 1 fits 320px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 2 fits 320px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 3 fits 320px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 4 fits 320px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Demo step 5 fits 320px and keeps the next action in view",
+      "pass": true
+    },
+    {
+      "check": "Selecting a matrix row brings group evidence into view at 320px",
+      "pass": true
+    },
+    {
+      "check": "A direct matrix link in a new session shows five open decisions",
+      "pass": true
+    },
+    {
+      "check": "A group can return directly to the activity from its reviewed matrix",
+      "pass": true
+    },
+    {
+      "check": "The demo carries a proposal into the matrix when browser storage is unavailable",
+      "pass": true
+    },
+    {
+      "check": "A direct demo link displays the labeled static scenario if the interactive asset is missing",
+      "pass": true
+    },
+    {
+      "check": "The fallback preserves the two evidence states",
+      "pass": true
+    },
+    {
+      "check": "Slide 15 keeps its static review entry when the interactive asset is missing",
       "pass": true
     },
     {
       "check": "Role assignment begins the 30-minute activity",
+      "pass": true
+    },
+    {
+      "check": "A minute spent in the demo counts toward the existing activity deadline",
       "pass": true
     },
     {

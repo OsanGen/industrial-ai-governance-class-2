@@ -21,6 +21,12 @@
   let deadline = 0;
   let clockInterval;
   let toolsTimeout;
+  const factoryView = byId("factory-demo");
+  const launchFactory = byId("launch-factory");
+  const matrixButton = byId("revisit-matrix");
+  const factory = factoryView && window.createFactoryDemo?.(go, config);
+  const matrixSlides = [config.demoReturn, ...config.activityScreens];
+  if (launchFactory) launchFactory.hidden = !factory;
 
   // The deadline survives slide revisits and reloads in this tab.
   try { deadline = Number(sessionStorage.getItem(clockKey)) || 0; } catch { /* Private file views can disable storage. */ }
@@ -58,7 +64,7 @@
   }
 
   function fitDeck() {
-    if (small.matches) return;
+    if (small.matches || !workspace.clientWidth) return;
     const css = getComputedStyle(workspace);
     const width = workspace.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
     const height = workspace.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
@@ -110,25 +116,44 @@
     byId("position-label").textContent = current.dataset.short;
     byId("position-count").textContent = (index + 1) + " / " + slides.length;
     byId("previous").disabled = index === 0;
-    byId("next-label").textContent = current.id === config.demoFrom ? "Review scenario" :
+    byId("next-label").textContent = current.id === config.demoFrom ? (factory ? "Launch demo" : "Review scenario") :
       current.id === activity ? "Return to slide 6" : "Next slide";
+    if (matrixButton) {
+      matrixButton.hidden = !factory || !matrixSlides.includes(current.id);
+      matrixButton.textContent = factory?.reviewed ? "Review matrix" : "Open demo";
+    }
     showPacing(index);
     workspace.scrollTop = 0;
     if (focus) title.focus({preventScroll: true});
   }
 
-  function go(id) {
-    const target = slides.find(slide => slide.id === id);
-    if (!target) return;
-    if (dialog.open) dialog.close();
-    if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
-    show(target, true);
+  function go(id, state = null) {
+    const demoStep = factory?.ids.includes(id);
+    if (!demoStep && !slides.some(slide => slide.id === id)) return;
+    if (location.hash !== "#" + id) history.pushState(demoStep ? state : null, "", "#" + id);
+    syncLocation();
   }
 
   function syncLocation(focus = true) {
     if (dialog.open) dialog.close();
-    const match = slides.find(slide => "#" + slide.id === location.hash);
+    const id = location.hash.slice(1);
+    const demoStep = Boolean(factory?.ids.includes(id));
+    root.classList.toggle("in-factory", demoStep);
+    if (factoryView) factoryView.hidden = !demoStep;
+    if (demoStep) {
+      clearInterval(clockInterval);
+      factory.setStep(id, history.state?.factoryOrigin, focus);
+      return;
+    }
+    if (!factory && /^VDM-L02-S0[1-5]$/.test(id)) {
+      history.replaceState(null, "", "#" + config.demoFrom);
+      show(byId(config.demoFrom), focus);
+      openFigure(0);
+      return;
+    }
+    const match = slides.find(slide => slide.id === id);
     show(match || slides[0], focus);
+    fitDeck();
   }
 
   function openFigure(step = null) {
@@ -153,8 +178,13 @@
     if (review) byId("announcement").textContent = byId("figure-context").textContent;
   }
 
+  function startFactory() {
+    if (factory) go(factory.ids[0], {factoryOrigin: config.demoFrom});
+    else openFigure(0);
+  }
+
   function forward() {
-    if (current.id === config.demoFrom) return openFigure(0);
+    if (current.id === config.demoFrom) return startFactory();
     if (current.id === activity) return go(config.closingTarget);
     go(slides[slides.indexOf(current) + 1]?.id);
   }
@@ -200,6 +230,9 @@
 
   byId("jump").addEventListener("change", event => go(event.target.value));
   byId("next").addEventListener("click", forward);
+  launchFactory?.addEventListener("click", startFactory);
+  matrixButton?.addEventListener("click", () =>
+    go(factory.reviewed ? factory.ids.at(-1) : factory.ids[0], {factoryOrigin: current.id}));
   byId("previous").addEventListener("click", backward);
   byId("cue").addEventListener("click", advanceCue);
   byId("replay").addEventListener("click", replay);
@@ -223,9 +256,16 @@
   window.addEventListener("hashchange", () => syncLocation());
   document.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.defaultPrevented) return;
-    if (event.target.matches("select, input, textarea, [contenteditable=true]")) return;
     const key = event.key.toLowerCase();
-    if (dialog.open) {
+    if (root.classList.contains("in-factory") && key === "escape") {
+      factory.exit();
+    } else if (event.target.matches("select, input, textarea, [contenteditable=true]")) return;
+    else if (root.classList.contains("in-factory")) {
+      if (["arrowright", "pagedown"].includes(key)) factory.move(1);
+      else if (["arrowleft", "pageup"].includes(key)) factory.move(-1);
+      else if (key === "f") toggleFull();
+      else return;
+    } else if (dialog.open) {
       if (key === "d") dialog.close();
       else if (reviewStep !== null && ["arrowright", "pagedown"].includes(key)) reviewForward();
       else if (reviewStep !== null && ["arrowleft", "pageup"].includes(key)) reviewBackward();

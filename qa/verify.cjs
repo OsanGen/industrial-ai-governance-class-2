@@ -5,6 +5,7 @@ const path = require("node:path");
 const {createHash} = require("node:crypto");
 const {pathToFileURL} = require("node:url");
 const playwright = require("playwright");
+const verifyFactory = require("./factory-demo.cjs");
 
 const [source, evidence, engine = "chromium"] = process.argv.slice(2);
 if (!source || !evidence) throw Error("Pass the handoff directory and a separate output directory.");
@@ -240,17 +241,7 @@ async function main() {
     await page.keyboard.press("Home"); await page.keyboard.press("ArrowRight");
     await page.keyboard.press("c"); await page.keyboard.press("ArrowLeft"); await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === ids[1] && !(await emphasized()).length, "Backward and forward navigation restore static copy");
-    await page.locator("#jump").selectOption("SLD-L02-15");
-    await page.locator("#next").click();
-    behavioral(await page.locator("#figure-title").innerText() === contract.handoffs.visual_demo.static_fallback.visible_label,
-      "Slide 15 opens the labeled static scenario");
-    await shot("static-review");
-    await page.keyboard.press("ArrowRight");
-    behavioral((await page.locator("#figure svg").textContent()).includes("Evidence pending"), "Static review displays the two evidence states");
-    await page.keyboard.press("ArrowLeft"); await page.locator("#review-next").click(); await page.locator("#review-next").click();
-    behavioral(await activeId() === "SLD-L02-16" && !(await page.locator("dialog[open]").count()), "Review continues to slide 16");
-    await page.goBack();
-    behavioral(await activeId() === "SLD-L02-15", "Browser Back returns to slide 15");
+    await verifyFactory({page, browser, entry, root, fallbackLabel: contract.handoffs.visual_demo.static_fallback.visible_label, behavioral, shot});
 
     // A new tab/session, with controlled browser time, tests the actual activity clock.
     await page.evaluate(() => sessionStorage.clear());
@@ -258,7 +249,13 @@ async function main() {
     await page.clock.install({time: new Date("2026-12-08T17:00:00Z")});
     await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "30:00", "Role assignment begins the 30-minute activity");
-    await page.clock.fastForward(180000); await page.keyboard.press("ArrowRight");
+    await page.locator("#revisit-matrix").click();
+    await page.locator('#factory-demo[data-step="VDM-L02-S01"]').waitFor();
+    await page.locator("#factory-steps a").last().click();
+    await page.clock.fastForward(60000);
+    await page.locator("#factory-next").click();
+    behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "29:00", "A minute spent in the demo counts toward the existing activity deadline");
+    await page.clock.fastForward(120000); await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === "SLD-L02-18" && await page.locator("#remaining").innerText() === "27:00", "Slide 18 continues the remaining 27 minutes");
     await page.clock.fastForward(60000); await page.keyboard.press("ArrowLeft"); await page.keyboard.press("ArrowRight");
     behavioral(await page.locator("#remaining").innerText() === "26:00", "Returning to roles does not reset the clock");

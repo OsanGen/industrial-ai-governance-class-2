@@ -133,6 +133,8 @@ def slide_html(screen, assets, demo):
                      f'width="{asset["width_px"]}" height="{asset["height_px"]}" alt="{escape(asset["alt"])}">')
     if sid == demo["from_slide"]:
         label = escape(demo["static_fallback"]["visible_label"])
+        parts.append('<button type="button" id="launch-factory" class="factory-launch" hidden>'
+                     '<span aria-hidden="true">▷</span> Launch demo</button>')
         parts.append(f'<noscript><p class="static-demo">{label}</p></noscript>')
     for name in ["decision", "source"]:
         item = items[f"{sid}__{name}"]

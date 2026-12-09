@@ -7,7 +7,9 @@
   <title>Class 2 · Industrial AI Governance</title>
   <style>@@FONT_RULES@@</style>
   <link rel="stylesheet" href="deck.css">
-  <script defer src="presenter.js"></script>
+  <link rel="stylesheet" href="factory-demo.css">
+  <script defer src="factory-demo.js"></script>
+  <script defer src="presenter.js?v=factory-1"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,10 +45,36 @@
     </div>
   </main>
 
+  <main id="factory-demo" aria-labelledby="factory-heading" hidden>
+    <header class="factory-bar">
+      <div class="factory-identity"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Industrial AI Governance <span>Class 2</span></div>
+      <a class="factory-exit" id="factory-exit" href="#SLD-L02-15"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span>Back to slide 15</span></a>
+    </header>
+    <div class="factory-page">
+      <header class="factory-intro"><p>Meridian Precision Works <span>Fictional case</span></p>
+        <h1 id="factory-heading" tabindex="-1"></h1><p id="factory-brief"></p></header>
+      <nav id="factory-steps" aria-label="Demo steps"></nav>
+      <div class="factory-workbench">
+        <aside id="factory-picker" aria-labelledby="factory-stream-title">
+          <h2 id="factory-stream-title">Data streams</h2>
+          <div id="factory-streams" role="group" aria-label="Select a data stream"></div>
+        </aside>
+        <section id="factory-panel" aria-label="Selected stream and decision"></section>
+      </div>
+      <footer class="factory-actions">
+        <a id="factory-prev" href="#SLD-L02-15"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span>Back</span></a>
+        <span id="factory-position"></span>
+        <a id="factory-next" class="factory-primary" href="#VDM-L02-S02"><span>Inspect exposure</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </footer>
+      <p id="factory-announcement" class="sr-only" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
   <nav class="controls player-ui" aria-label="Presentation controls">
     <div class="position"><span id="position-label">Carryover A1</span><span id="position-count">1 / 21</span></div>
     <div class="teaching-tools">
       <button id="diagram" title="Show the teaching diagram (D)" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-diagram"/></svg><span>Diagram</span></button>
+      <button id="revisit-matrix" hidden>Review matrix</button>
       <button id="cue" title="Advance emphasis (Space or C)"><svg class="icon" aria-hidden="true"><use href="#i-cue"/></svg><span id="cue-label">Cue 1 of 2</span></button>
       <button id="replay" class="icon-button" title="Replay cues (R)" aria-label="Replay cues"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button>
     </div>
