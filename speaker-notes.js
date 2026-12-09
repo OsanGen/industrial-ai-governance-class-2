@@ -5,6 +5,7 @@
   const byId = id => document.getElementById(id);
   const connection = new URLSearchParams(location.hash.slice(1));
   const accessStorage = "spc.class2.notes.access";
+  const browserAccessStorage = "spc.class2.notes.browserAccess";
   const incoming = connection.get("access");
   let access = incoming || "";
   const session = connection.get("session") || "";
@@ -15,7 +16,14 @@
     history.replaceState(history.state, "", url);
   }
   try { if (!access) access = sessionStorage.getItem(accessStorage) || ""; }
-  catch { /* An instructor link can still unlock this view. */ }
+  catch { /* The presentation link still opens this view. */ }
+  if (!access) {
+    try {
+      const remembered = JSON.parse(localStorage.getItem(browserAccessStorage));
+      if (remembered?.until > Date.now()) access = remembered.key;
+      else if (remembered) localStorage.removeItem(browserAccessStorage);
+    } catch { /* The presentation link still works with storage disabled. */ }
+  }
   const opening = new Map([["welcome", "Data Boundaries in Industrial AI"], ["agenda", "Agenda"]]);
   let notesByKey = null;
   let expectedKeys = [];
@@ -130,8 +138,8 @@
   }
 
   if (!/^[\da-f]{64}$/i.test(access)) {
-    setText("sync-state", "Instructor access required");
-    showMessage("Open the instructor link", "Open the live deck from your private instructor link, then click Speaker Notes.");
+    setText("sync-state", "Speaker notes unavailable");
+    showMessage("Reopen the presentation", "Open the presentation link from your chat and click Speaker Notes.");
     return;
   }
 
@@ -186,10 +194,7 @@
       iv: encrypted.subarray(0, 12),
       additionalData: new TextEncoder().encode("SPC Class 2 speaker notes v1")
     }, key, encrypted.subarray(12));
-    const data = JSON.parse(new TextDecoder().decode(plaintext));
-    try { sessionStorage.setItem(accessStorage, access); }
-    catch { /* This tab can still display the notes. */ }
-    return data;
+    return JSON.parse(new TextDecoder().decode(plaintext));
   }
 
   unlock()
@@ -198,6 +203,14 @@
           data.pages.some((p, i) => p.page !== i + 1 || !p.navigation_key || typeof p.say !== "string" || !p.say.trim()) ||
           new Set(data.pages.map(page => page.navigation_key)).size !== 61) {
         throw Error("Invalid or incomplete 61-page notes data");
+      }
+      try { sessionStorage.setItem(accessStorage, access); }
+      catch { /* This tab can still display the notes. */ }
+      if (incoming) {
+        // A presentation link keeps other notes tabs usable during this session.
+        try {
+          localStorage.setItem(browserAccessStorage, JSON.stringify({key: access, until: Date.now() + 8 * 60 * 60_000}));
+        } catch { /* The session can still use the presentation link. */ }
       }
       notesByKey = new Map(data.pages.map(page => [page.navigation_key, page]));
       expectedKeys = [...opening.keys(), ...notesByKey.keys()];
@@ -211,7 +224,7 @@
     })
     .catch(() => {
       setText("sync-state", "Could not open speaker notes");
-      showMessage("Open the instructor link again", "Use the current private instructor link and click Speaker Notes again.");
+      showMessage("Reopen the presentation", "Open the presentation link from your chat and click Speaker Notes again.");
     });
 
   // Recover when the presenter tab refreshes but this notes tab remains open.

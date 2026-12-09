@@ -3,6 +3,7 @@
 // Consume the instructor link before the deck interprets its slide fragment.
 (() => {
   const accessStorage = "spc.class2.notes.access";
+  const version = new URL(document.currentScript.src).searchParams.get("v");
   const launch = new URLSearchParams(location.hash.slice(1));
   const incoming = launch.get("access");
   let access = /^[\da-f]{64}$/i.test(incoming || "") ? incoming : "";
@@ -16,10 +17,10 @@
     else access = sessionStorage.getItem(accessStorage) || "";
   } catch { /* The opened instructor link still works for this tab. */ }
 
-  document.addEventListener("DOMContentLoaded", () => attachNotes(access), { once: true });
+  document.addEventListener("DOMContentLoaded", () => attachNotes(access, version), { once: true });
 })();
 
-function attachNotes(access) {
+function attachNotes(access, version) {
   const tokenKey = "spc.class2.notes.session";
   const deck = document.getElementById("deck");
   const counter = document.getElementById("position-count");
@@ -47,18 +48,16 @@ function attachNotes(access) {
     catch { /* The token stays available in this tab for its current session. */ }
   }
   const notesUrl = new URL("speaker-notes.html", location.href);
-  const channel = access && typeof BroadcastChannel === "function" ? new BroadcastChannel("spc.class2.notes." + token) : null;
+  if (version) notesUrl.searchParams.set("v", version);
+  const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("spc.class2.notes." + token) : null;
 
   function syncCurrent() {
     const position = /^(\d+)\s*\/\s*(\d+)$/.exec(counter.textContent.trim());
     if (!position) return;
     const page = Number(position[1]);
     const navigationKey = navigationKeys[page - 1] || "";
-    const params = new URLSearchParams({page: String(page), key: navigationKey});
-    if (access) {
-      params.set("access", access);
-      params.set("session", token);
-    }
+    const params = new URLSearchParams({page: String(page), key: navigationKey, session: token});
+    if (access) params.set("access", access);
     notesUrl.hash = params.toString();
     link.href = notesUrl.href;
     channel?.postMessage({
