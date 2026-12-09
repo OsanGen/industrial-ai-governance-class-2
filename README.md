@@ -26,9 +26,9 @@ The cover’s inspection cell moves into the agenda’s third station in 340 ms.
 
 ## Speaker Notes
 
-On the instructor’s computer, start the private companion with its `launch_notes.command`, then click **Speaker Notes** on the presentation. On a phone, open **Tools → Speaker Notes**. The separate tab opens at the current slide and follows Next, Previous, slide jumps and the closing reminders. If the notes tab loses its connection, use its slide menu and Previous or Next. The supplied scripts begin with the first A1 page, after the cover and agenda. Share the presentation tab with the class.
+Open the private instructor link, then click **Speaker Notes**. On a phone, open **Tools → Speaker Notes**. The hosted viewer opens at the current slide in a second tab and follows Next, Previous, slide jumps and the closing reminders. Its slide menu is available in manual mode. The supplied scripts begin with the first A1 page, after the cover and agenda. Use the ordinary presentation URL for the class.
 
-The public site sends the current slide key and position to the local viewer. The instructor’s notes live in the local companion.
+The instructor link carries the key in its URL fragment. The browser removes the key from the address bar and keeps it for that tab. The hosted notes are encrypted and the tabs share only the current slide key and position. To publish revised scripts, run `node authoring/pack_speaker_notes.cjs <private-notes.json> <private-key-file>` with both inputs stored outside the checkout. Reuse the same key file to keep existing instructor links working.
 
 ## Finish the Lesson 1 activity
 

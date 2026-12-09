@@ -1,8 +1,25 @@
 "use strict";
 
-// Share the current navigation stop with the instructor's loopback viewer.
+// Consume the instructor link before the deck interprets its slide fragment.
 (() => {
-  const notesOrigin = "http://127.0.0.1:8765";
+  const accessStorage = "spc.class2.notes.access";
+  const launch = new URLSearchParams(location.hash.slice(1));
+  const incoming = launch.get("access");
+  let access = /^[\da-f]{64}$/i.test(incoming || "") ? incoming : "";
+  if (incoming !== null) {
+    const url = new URL(location.href);
+    url.hash = launch.get("slide") || "";
+    history.replaceState(history.state, "", url);
+  }
+  try {
+    if (access) sessionStorage.setItem(accessStorage, access);
+    else access = sessionStorage.getItem(accessStorage) || "";
+  } catch { /* The opened instructor link still works for this tab. */ }
+
+  document.addEventListener("DOMContentLoaded", () => attachNotes(access), { once: true });
+})();
+
+function attachNotes(access) {
   const tokenKey = "spc.class2.notes.session";
   const deck = document.getElementById("deck");
   const counter = document.getElementById("position-count");
@@ -15,13 +32,11 @@
   const link = document.createElement("a");
   link.id = "spc-speaker-notes-button";
   link.className = "quiet";
-  link.rel = "opener";
+  link.textContent = "Speaker Notes";
+  link.title = "Open private speaker notes in a separate tab";
+  link.target = "_blank";
+  link.rel = "noopener";
   link.referrerPolicy = "no-referrer";
-
-  function showLink(label = "Speaker Notes", title = "Open private speaker notes in a separate tab") {
-    link.textContent = label;
-    link.title = title;
-  }
 
   let token = "";
   try { token = sessionStorage.getItem(tokenKey) || ""; }
@@ -31,55 +46,40 @@
     try { sessionStorage.setItem(tokenKey, token); }
     catch { /* The token stays available in this tab for its current session. */ }
   }
-  link.target = "spc-class-2-notes-" + token;
-  const notesUrl = new URL("/speaker-notes.html", notesOrigin);
-  let notesTab = null;
-  let timeout;
+  const notesUrl = new URL("speaker-notes.html", location.href);
+  const channel = access && typeof BroadcastChannel === "function" ? new BroadcastChannel("spc.class2.notes." + token) : null;
 
   function syncCurrent() {
     const position = /^(\d+)\s*\/\s*(\d+)$/.exec(counter.textContent.trim());
     if (!position) return;
     const page = Number(position[1]);
     const navigationKey = navigationKeys[page - 1] || "";
-    notesUrl.hash = new URLSearchParams({session: token, origin: location.origin, page: String(page), key: navigationKey}).toString();
+    const params = new URLSearchParams({page: String(page), key: navigationKey});
+    if (access) {
+      params.set("access", access);
+      params.set("session", token);
+    }
+    notesUrl.hash = params.toString();
     link.href = notesUrl.href;
-    if (!notesTab || notesTab.closed) return;
-    notesTab.postMessage({
-      type: "SPC_NOTES_STATE",
-      session: token,
+    channel?.postMessage({
+      type: "state",
       page,
       total: Number(position[2]),
       navigation_key: navigationKey
-    }, notesOrigin);
+    });
   }
 
-  link.addEventListener("click", () => {
-    clearTimeout(timeout);
-    showLink();
-    timeout = setTimeout(() => {
-      showLink("Speaker Notes · Retry", "Keep the private Class 2 Speaker Notes server running on this computer and try again");
-    }, 4500);
+  channel?.addEventListener("message", event => {
+    if (event.data?.type === "ready") syncCurrent();
   });
-
-  window.addEventListener("message", event => {
-    if (event.origin !== notesOrigin || !token || !event.source) return;
-    if (event.data?.type !== "SPC_NOTES_READY" || event.data.session !== token) return;
-    if (notesTab && !notesTab.closed && event.source !== notesTab) return;
-    notesTab = event.source;
-    clearTimeout(timeout);
-    showLink();
-    syncCurrent();
-  });
-
-  showLink();
   syncCurrent();
   const compact = matchMedia("(max-width: 560px)");
-  const placeButton = () => {
+  const placeLink = () => {
     if (compact.matches) menu.prepend(link);
     else tools.before(link);
   };
-  placeButton();
-  compact.addEventListener("change", placeButton);
+  placeLink();
+  compact.addEventListener("change", placeLink);
   // paint() updates this counter after handling jumps, closing aliases, and view transitions.
   new MutationObserver(syncCurrent).observe(counter, {childList: true, subtree: true, characterData: true});
-})();
+}

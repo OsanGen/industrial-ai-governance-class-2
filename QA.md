@@ -14,9 +14,7 @@ The two opening pages build on the published r004 deck at `492ef1951d373ab742360
 
 ## Speaker Notes
 
-The local companion synced all 61 supplied scripts across the 63-stop deck in Chromium and WebKit. The cover and agenda display opening guidance. The existing scripts follow navigation, aliases, factory pages and both closing reminders. Tests covered reloads of both tabs, reopening, a mismatched stop count, a blocked popup and an unavailable viewer. Phones open the feature from Tools.
-
-The generated presentation adds one bridge script reference. The bridge sends the current navigation key and position to the private loopback viewer. The instructor scripts and viewer files reside outside the Pages checkout.
+The 63-stop deck includes opening guidance for the cover and agenda and maps the following 61 stops to their supplied scripts. The hosted viewer decrypts those scripts in the instructor’s browser. Notes follow slide navigation through a same-origin browser channel. A standalone instructor viewer supports manual navigation. Phones open the feature from Tools.
 
 ## Diagram corrections
 

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'">
+  <title>Class 2 | Private Speaker Notes</title>
+  <link rel="stylesheet" href="speaker-notes.css">
+  <script defer src="speaker-notes.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><span class="eyebrow">INSTRUCTOR VIEW | CLASS 2</span><h1>Speaker Notes</h1></div>
+    <span id="sync-state" role="status" aria-live="polite">Opening speaker notes…</span>
+  </header>
+  <main>
+    <nav id="notes-navigation" aria-label="Speaker notes navigation" hidden>
+      <button type="button" id="notes-previous">Previous</button>
+      <select id="notes-slide" aria-label="Choose a slide"></select>
+      <button type="button" id="notes-next">Next</button>
+    </nav>
+    <div class="page-summary"><span id="page-num">Page – / 63</span><span id="page-kind"></span></div>
+    <h2 id="page-title">Speaker Notes</h2>
+    <p id="page-message" hidden></p>
+    <section id="read-box" aria-labelledby="say-head" class="primary" hidden><h3 id="say-head">Read aloud</h3><p id="say"></p></section>
+    <section id="ask-box" aria-labelledby="ask-head" hidden><h3 id="ask-head">Ask / pause</h3><p id="ask"></p></section>
+    <section id="do-box" aria-labelledby="do-head" hidden><h3 id="do-head">Presenter actions (do not read)</h3><ul id="actions"></ul></section>
+    <section id="after-box" aria-labelledby="after-head" hidden><h3 id="after-head">After learner response</h3><p id="after"></p></section>
+    <section id="connect-box" aria-labelledby="connect-head" hidden><h3 id="connect-head">Transition (read aloud)</h3><p id="connect"></p></section>
+    <details id="deeper-box" hidden><summary>Optional SME explanation</summary><p id="deeper"></p></details>
+    <details id="branches-box" hidden><summary>Demo-specific scripts: choose the visible state</summary><div id="branches"></div></details>
+    <details id="sources-box" hidden><summary>Source references and artifact fields</summary><ul id="sources"></ul><p id="artifact-fields"></p></details>
+    <details id="cautions-box" hidden><summary>Source limits / presenter cautions</summary><ul id="cautions"></ul></details>
+  </main>
+  <footer>Private instructor copy. These notes add context; required teaching remains on student slides. Only show the presentation tab to learners.</footer>
+</body>
+</html>
