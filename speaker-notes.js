@@ -3,7 +3,9 @@
 /* The hosted notes are encrypted. The instructor link supplies the browser's key. */
 (() => {
   const byId = id => document.getElementById(id);
-  const connection = new URLSearchParams(location.hash.slice(1));
+  const connection = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  for (const [name, value] of fragment) connection.set(name, value);
   const accessStorage = "spc.class2.notes.access";
   const browserAccessStorage = "spc.class2.notes.browserAccess";
   const incoming = connection.get("access");
@@ -11,12 +13,14 @@
   const session = connection.get("session") || "";
   if (incoming !== null) {
     const url = new URL(location.href);
-    connection.delete("access");
-    url.hash = connection.toString();
+    fragment.delete("access");
+    url.hash = fragment.toString();
     history.replaceState(history.state, "", url);
   }
   try { if (!access) access = sessionStorage.getItem(accessStorage) || ""; }
   catch { /* The presentation link still opens this view. */ }
+  try { if (!access && window.opener?.location.origin === location.origin) access = window.opener.sessionStorage.getItem(accessStorage) || ""; }
+  catch { /* A separate browser window may have its own storage. */ }
   if (!access) {
     try {
       const remembered = JSON.parse(localStorage.getItem(browserAccessStorage));
@@ -26,6 +30,7 @@
   }
   const opening = new Map([["welcome", "Data Boundaries in Industrial AI"], ["agenda", "Agenda"]]);
   let notesByKey = null;
+  let usingSlideCues = false;
   let expectedKeys = [];
   let latest = null;
   let lastRendered = "";
@@ -89,7 +94,8 @@
     document.querySelectorAll("main details").forEach(section => { section.open = false; });
     window.scrollTo(0, 0);
     setText("page-num", `Page ${state.page} / ${expectedKeys.length}`);
-    setText("sync-state", synced ? "Synced to presentation" : "Manual notes");
+    setText("sync-state", usingSlideCues ? (synced ? "Synced · slide cues" : "Manual slide cues")
+      : (synced ? "Synced to presentation" : "Manual notes"));
     const entry = notesByKey.get(state.navigation_key);
     if (!entry) {
       setText("page-kind", "Opening");
@@ -137,12 +143,6 @@
     }
   }
 
-  if (!/^[\da-f]{64}$/i.test(access)) {
-    setText("sync-state", "Speaker notes unavailable");
-    showMessage("Reopen the presentation", "Open the presentation link from your chat and click Speaker Notes.");
-    return;
-  }
-
   const channel = /^[\da-f]{48}$/i.test(session) && typeof BroadcastChannel === "function"
     ? new BroadcastChannel("spc.class2.notes." + session) : null;
   channel?.addEventListener("message", event => {
@@ -159,9 +159,8 @@
   }
 
   function showLinkedSlide() {
-    const link = new URLSearchParams(location.hash.slice(1));
-    const index = Number(link.get("page")) - 1;
-    if (expectedKeys[index] === link.get("key")) manual(index);
+    const index = Number(connection.get("page")) - 1;
+    if (expectedKeys[index] === connection.get("key")) manual(index);
     else manual();
   }
 
@@ -184,7 +183,9 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) hello(); });
 
   async function unlock() {
-    const response = await fetch("speaker-notes.enc", {cache: "no-store"});
+    const url = new URL("speaker-notes.enc", location.href);
+    if (connection.has("v")) url.searchParams.set("v", connection.get("v"));
+    const response = await fetch(url, {cache: "no-store"});
     if (!response.ok) throw Error("The hosted notes could not be loaded.");
     const encrypted = new Uint8Array(await response.arrayBuffer());
     const bytes = Uint8Array.from(access.match(/../g), pair => parseInt(pair, 16));
@@ -197,8 +198,39 @@
     return JSON.parse(new TextDecoder().decode(plaintext));
   }
 
-  unlock()
-    .then(data => {
+  function start(pages) {
+    notesByKey = new Map(pages.map(page => [page.navigation_key, page]));
+    expectedKeys = [...opening.keys(), ...notesByKey.keys()];
+    for (const [index, key] of expectedKeys.entries()) {
+      const title = opening.get(key) || notesByKey.get(key).title;
+      jump.append(new Option(`${index + 1} · ${title}`, String(index)));
+    }
+    if (latest) render(latest);
+    else showLinkedSlide();
+    hello();
+  }
+
+  async function loadSlideCues() {
+    const url = new URL("./", location.href);
+    if (connection.has("v")) url.searchParams.set("v", connection.get("v"));
+    const response = await fetch(url, {cache: "no-store"});
+    if (!response.ok) throw Error("Slides unavailable");
+    const presentation = new DOMParser().parseFromString(await response.text(), "text/html");
+    const stops = [...presentation.querySelectorAll("#deck > article"), ...presentation.querySelectorAll("#deck .closing-anchor")];
+    if (stops.length <= opening.size) throw Error("Slides unavailable");
+    return stops.slice(opening.size).map(stop => {
+      const slide = stop.closest("article");
+      const body = slide.querySelector(".story-body") || slide;
+      const copied = Array.from(body.querySelectorAll("p, li, td"), node => node.textContent.trim());
+      const title = slide.querySelector("h1").textContent;
+      return {navigation_key: stop.id, title, kind: "Slide cues", say: [...new Set(copied.filter(Boolean))].join("\n\n") || title};
+    });
+  }
+
+  async function loadNotes() {
+    try {
+      if (!/^[\da-f]{64}$/i.test(access)) throw Error("No script access in this browser");
+      const data = await unlock();
       if (!Array.isArray(data.pages) || data.pages.length !== 61 ||
           data.pages.some((p, i) => p.page !== i + 1 || !p.navigation_key || typeof p.say !== "string" || !p.say.trim()) ||
           new Set(data.pages.map(page => page.navigation_key)).size !== 61) {
@@ -212,20 +244,20 @@
           localStorage.setItem(browserAccessStorage, JSON.stringify({key: access, until: Date.now() + 8 * 60 * 60_000}));
         } catch { /* The session can still use the presentation link. */ }
       }
-      notesByKey = new Map(data.pages.map(page => [page.navigation_key, page]));
-      expectedKeys = [...opening.keys(), ...notesByKey.keys()];
-      for (const [index, key] of expectedKeys.entries()) {
-        const title = opening.get(key) || notesByKey.get(key).title;
-        jump.append(new Option(`${index + 1} · ${title}`, String(index)));
+      start(data.pages);
+    } catch {
+      try {
+        const cues = await loadSlideCues();
+        usingSlideCues = true;
+        setText("say-head", "Slide cues");
+        start(cues);
+      } catch {
+        setText("sync-state", "Slides unavailable");
+        showMessage("Speaker Notes", "The presentation could not load. Refresh this tab to try again.");
       }
-      if (latest) render(latest);
-      else showLinkedSlide();
-      hello();
-    })
-    .catch(() => {
-      setText("sync-state", "Could not open speaker notes");
-      showMessage("Reopen the presentation", "Open the presentation link from your chat and click Speaker Notes again.");
-    });
+    }
+  }
+  loadNotes();
 
   // Recover when the presenter tab refreshes but this notes tab remains open.
   if (channel) setInterval(hello, 3000);
