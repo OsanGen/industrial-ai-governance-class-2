@@ -4,7 +4,9 @@ Open the [live presentation](https://osangen.github.io/industrial-ai-governance-
 
 ## Present the lesson
 
-Use **Next** and **Previous** to present the entire class. The 21 original slides and five factory screens form one sequence. The last stop revisits slide 6 for the assignment reminder, bringing the counter to 27. **Previous** at that reminder returns to slide 18. **Slides** opens the index, and **Tools** contains the optional presenter controls. On phones, scroll within a screen to read its full contents.
+Use **Next** and **Previous** to present the entire class. The 21 source slides become 54 illustrated teaching pages. Five factory screens and two closing assignment pages complete a 61-stop sequence. The opening carryover slide has five pages. The defect-image example moves through the crop, proposed route, and evidence gate.
+
+**Slides** opens the index, and **Tools** contains presenter controls. Original slide links open the first page of their chapter. A continuation such as `#SLD-L02-13-p02` opens that page directly. On phones, scroll within a page to reach its source note. The two navigation buttons stay anchored below the reading area.
 
 | Control | Keyboard |
 | --- | --- |
@@ -16,11 +18,13 @@ Use **Next** and **Previous** to present the entire class. The 21 original slide
 | Close the diagram or clear emphasis | Escape |
 | Enter or exit presentation view | F |
 
-Each lesson slide has two presenter-controlled cues. The complete teaching copy is visible from the start. **Diagram** opens the editable visual for the current slide. **Actual size** lets readers inspect its labels on a smaller display. Each screen glides in the direction of travel. On supported browsers, the inspection machine on slide 15 moves into the factory workbench. Reduced-motion settings make screen changes and cues instantaneous.
+The 42 original cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. **Diagram** opens the original editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
+
+Ordinary page changes use a short directional glide. Shared illustrations move between the warehouse and its offline boundary, the component crop and its proposed route, and the inspection machine and the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The illustrations, fonts, and diagrams travel with the repository.
 
 ## What Leaves the Factory?
 
-From slide 15, five presses of **Next** take the class through a worked example to the triage matrix. One more opens slide 16. **Previous** retraces every step. [Slide 15](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15) · [Factory walkthrough](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S01)
+Slide 15 has an introduction and an observation page. After the observation page, five presses of **Next** take the class through the worked factory example to its triage matrix. One more opens slide 16. **Previous** retraces every page. [Slide 15](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15) · [Observation page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15-p02) · [Factory walkthrough](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S01)
 
 1. Select one of five inputs to the fictional Meridian inspection cell and examine its collection purpose.
 2. Switch between the raw record and its minimum-data form. Compare what each reveals directly and what someone could infer.
@@ -32,7 +36,7 @@ Learner changes stay in the current browser tab and survive reloads when session
 
 ## Facilitate the activity
 
-The Lesson 2 activity clock starts at 30 minutes on slide 17. Moving to slide 18 closes the three-minute roles round and leaves up to 27 minutes for the remaining rounds. Going back preserves elapsed time. Browsers with session storage also preserve the clock when the tab reloads. When time expires, the presenter advances to the slide 6 assignment reminder. A fresh tab opened independently can start a fresh session.
+The Lesson 2 activity clock starts at 30 minutes on slide 17. Moving to slide 18 closes the three-minute roles round and leaves up to 27 minutes for the remaining rounds. Going back preserves elapsed time. Browsers with session storage also preserve the clock when the tab reloads. The two slide 17 pages share the same running clock. Slide 18 presents the timeline, then the decision/risk and safeguard/evidence parts of the report. After the activity, Next revisits both slide 6 assignment pages. A fresh tab opened independently can start a fresh session.
 
 ## Edit and rebuild
 
@@ -42,9 +46,10 @@ A checkout contains the full editable lesson. Start with the stable slide ID fro
 | --- | --- |
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
+| Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |
 | Slide order, sections, pacing, or the closing destination | [Lesson manifest](lesson/manifest.json) |
 | The factory walkthrough order, narratives, streams, or worked examples | [Factory case](factory-case.json). Each step’s `view` selects its controls and printable table. |
-| Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), and [deck styles](deck.css) |
+| Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), [deck styles](deck.css), and [teaching-page styles](story.css) |
 | Factory controls and layout | [Demo script](factory-demo.js) and [demo styles](factory-demo.css) |
 
 From the repository root, build with Python 3.9 or newer and open `index.html` to preview.
@@ -54,11 +59,11 @@ python3 build.py
 python3 build.py --check
 ```
 
-The build uses the Python standard library. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
+The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
 
 Commit the edited source files with the rebuilt [index.html](index.html) to publish through the existing GitHub Pages site. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken cue references. [Browser checks](QA.md#repeat-the-browser-checks)
 
-To compare against the original r002 handoff, run `python3 build.py --check /path/to/handoff.zip`. The builder also accepts an extracted handoff directory. Omitting `--check` in this mode builds the original teaching slides with the current player and factory case. The editable lesson files stay available for the next standard build.
+To compare against the original r002 handoff, run `python3 build.py --check /path/to/handoff.zip`. The builder also accepts an extracted handoff directory. Omitting `--check` in this mode builds the original teaching copy with the current storyboard, player, and factory case. The editable lesson files stay available for the next standard build.
 
 Headings use Sora and body copy uses Inter. The bundled Latin font files are embedded when the HTML is built. The font binaries and their licenses travel with this folder. [Sora font](https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-xo6eeIw.woff2) · [Sora license](fonts/Sora-OFL.txt) · [Inter font](https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) · [Inter license](fonts/Inter-OFL.txt)
 

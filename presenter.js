@@ -25,7 +25,8 @@
   const totalMinutes = config.rounds.reduce((sum, minutes) => sum + minutes, 0);
   const clockKey = config.run + ".activityDeadline";
   const pages = Array.from(deck.children).filter(el => el.matches("article"));
-  const sequence = [...pages, byId(config.closingTarget)];
+  const closingPages = (config.closingPages || [config.closingTarget]).map(byId);
+  const sequence = [...pages, ...closingPages];
   const machineStep = pages.find(page => page.dataset.view === "cell") || pages.find(page => page.classList.contains("factory-step"));
   byId(config.demoFrom).setAttribute("data-machine-source", "");
   const last = sequence.length - 1;
@@ -59,8 +60,9 @@
 
   function showPacing(index) {
     clearInterval(clockInterval);
-    const isActivity = config.activityScreens.includes(current.id);
-    const carryover = config.carryoverMinutes[current.id] ?? config.carryoverMinutes[index];
+    const source = current.dataset.source || current.id;
+    const isActivity = config.activityScreens.includes(source);
+    const carryover = Number(current.dataset.minutes) || config.carryoverMinutes[source] || config.carryoverMinutes[index];
     byId("pacing").hidden = !carryover && !isActivity;
     byId("remaining").hidden = !isActivity;
     byId("restart-clock").hidden = true;
@@ -68,7 +70,7 @@
       byId("pacing-label").textContent = carryover ? carryover + " min" : "";
       return;
     }
-    const minutes = current.id === roles ? totalMinutes : totalMinutes - config.rounds[0];
+    const minutes = source === roles ? totalMinutes : totalMinutes - config.rounds[0];
     const latestEnd = Date.now() + minutes * 60_000;
     if (!deadline || deadline > latestEnd) setDeadline(latestEnd);
     byId("pacing-label").textContent = "Activity remaining";
@@ -125,7 +127,7 @@
     current.classList.remove("enter-next", "enter-previous", "machine-arrival");
     current = sequence[index];
     const demo = current.classList.contains("factory-step");
-    const closing = index === last;
+    const closing = index >= pages.length;
     root.classList.toggle("in-factory", demo);
     for (const page of pages) page.hidden = page !== current;
     cues = JSON.parse(current.dataset.cues || "[]");
@@ -139,7 +141,7 @@
       demo ? "Factory · " + current.dataset.short : current.dataset.short;
     byId("position-count").textContent = (index + 1) + " / " + sequence.length;
     byId("previous").disabled = index === 0;
-    byId("next").disabled = closing;
+    byId("next").disabled = index === last;
     showPacing(slides.indexOf(current));
     workspace.scrollTop = 0;
     fitDeck();
@@ -160,8 +162,11 @@
     }
     const direction = previous < 0 || reducedMotion.matches ? 0 : Math.sign(index - previous);
     const from = sequence[previous]?.id, to = sequence[index].id;
+    const sharedFrom = sequence[previous]?.querySelector("[data-shared]");
+    const sharedTo = sequence[index].querySelector("[data-shared]");
+    const sharedPair = sharedFrom && sharedTo && sharedFrom.dataset.shared === sharedTo.dataset.shared;
     const machinePair = (from === config.demoFrom && to === machineStep.id) || (from === machineStep.id && to === config.demoFrom);
-    if (direction && machinePair && !interrupted && typeof document.startViewTransition === "function") {
+    if (direction && (machinePair || sharedPair) && !interrupted && typeof document.startViewTransition === "function") {
       try {
         const transition = document.startViewTransition(() => {
           if (flight !== transition) return;
@@ -178,20 +183,24 @@
 
   function go(index) {
     if (!Number.isInteger(index) || index < 0 || index > last || index === position) return;
-    history.pushState(index === last ? {closing: true} : null, "", "#" + sequence[index].id);
+    const closingPart = index - pages.length;
+    const target = closingPart >= 0 ? "closing-assignment" + (closingPart ? "-" + (closingPart + 1) : "") : sequence[index].id;
+    location.hash = target;
     display(index);
   }
 
   function syncLocation(focus = true) {
     const id = location.hash.slice(1);
-    const closing = id === "closing-assignment" || (history.state?.closing && id === config.closingTarget);
-    const index = closing ? last : pages.findIndex(page => page.id === id);
+    const alias = /^closing-assignment(?:-(\d+))?$/.exec(id);
+    const closingIndex = alias ? Number(alias[1] || 1) - 1 : closingPages.findIndex(page => page.id === id);
+    const closing = alias || (history.state?.closing && closingIndex >= 0);
+    const index = closing ? pages.length + Math.max(0, Math.min(closingIndex, closingPages.length - 1)) : pages.findIndex(page => page.id === id);
     display(Math.max(0, index), focus);
   }
 
   function openFigure() {
     menu.open = false;
-    const figure = byId("diagram-" + current.id).content.cloneNode(true);
+    const figure = byId("diagram-" + (current.dataset.source || current.id)).content.cloneNode(true);
     byId("figure").replaceChildren(figure);
     byId("figure-title").textContent = current.querySelector("h1").textContent;
     byId("figure-context").textContent = current.dataset.short + " · Teaching diagram";
@@ -221,7 +230,7 @@
 
   byId("jump").addEventListener("change", event => {
     const value = event.target.value;
-    go(value === "closing" ? last : pages.findIndex(page => page.id === value));
+    go(value === "closing" ? pages.length : pages.findIndex(page => page.id === value));
   });
   byId("next").addEventListener("click", () => go(position + 1));
   byId("previous").addEventListener("click", () => go(position - 1));

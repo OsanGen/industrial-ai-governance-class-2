@@ -1,38 +1,35 @@
 # Class 2 build verification
 
-On December 8, 2026, the local HTML presentation passed its browser checks in Chromium 158.0.8127.18 and WebKit 27.2. All 21 screens were rendered in each engine at 1280 × 720, 960 × 600 and 390 × 844. The first viewport used presentation view at native slide size. The third used the scrolling phone layout. [Visual overview of all 21 screens](qa/slide-overview.jpg)
+On December 9, 2026, the illustrated teaching deck passed in Chromium 158.0.8127.18 and WebKit 27.2. Its 21 source slides produce 54 teaching pages, five factory screens, and two closing assignment pages. [Visual overview of the 54 teaching pages](qa/slide-overview.jpg)
 
 | Check | Observed result |
 | --- | --- |
-| Screen order and copy | The three Lesson 1 carryover IDs precede all 18 Lesson 2 IDs. All 337 text elements matched the handoff, including the visible decision prompts and source notes. |
-| Browser layout | All 126 combinations of screen, viewport and browser passed. Measurements covered glyph bounds, cell boundaries, intersecting text, split words, illustration containment and phone overflow. Every phone slide could scroll to its source note. |
-| Refactor visual comparison | All 27 stops matched the previous release pixel for pixel in Chromium at 1280 × 800, 390 × 844, and 320 × 640. |
-| Visual inspection | Reviewed all 21 Chromium slides at native size, their smaller layouts and their companion diagrams. Widened two desktop label columns to fit “Consequence” on A1 and “Prohibited” on slide 13 at the specified font sizes. |
-| Typography and color | Both embedded fonts loaded offline. Chromium reported rendered Sora heading glyphs and Inter body glyphs. The lowest calculated text contrast among the specified ink and muted text colors on the five permitted backgrounds was 4.806 to 1. |
-| Accent and artwork | Each slide uses its assigned pastel. The four PNGs matched the supplied SHA-256 digests. Slide 15 and the factory cell use the same inspection-machine illustration. |
-| Editable content | The 21 lesson slides contain native HTML text, lists and 13 tables. Their diagrams exposed the specified SVG objects. Changing a text label and a shape dimension in each open diagram changed its measured geometry. |
-| Presenter cues | Exercised all 42 cues, replay and clearing. Each cue targeted the specified groups with a 2 px outline and a 180 ms transition. Reduced motion applied the same outline immediately. The full teaching copy stayed visible. |
-| Next and Previous | Traversed all 27 stops forward and backward with the same two buttons. The count includes the closing visit to slide 6. Previous from slide 16 returned to the matrix. Previous from the closing reminder returned to slide 18, including after reload. Both controls stayed in place. |
-| Transitions | Checked the 200 ms forward and reverse glides, the native machine animation in both directions, interrupted inputs, the ordinary glide when the native API is unavailable, and instant navigation with reduced motion. |
-| Worked example and learner edits | Next alone produced all five labeled reference routes. Selecting other representations changed the direct and inferred exposure. All four routing categories worked. Edited rows were labeled separately, including choices loaded from an earlier session. |
-| Retention and decisions | The slider modeled 24 samples per store at one day and 720 at 30 days. Separate stream windows and routes survived reload. The final matrix carried each choice into the decision, risk, safeguard and evidence discussion. |
-| Offline and static reading | With the interactive script missing, all five worked screens and their shared navigation remained usable. With every script disabled, ordinary links led through the five screens and back from slide 16. The original observations and route comparison were inline. Print and script-free reading included the original 337 teaching texts. |
-| Demo phone layout | All five steps fit 390 px and 320 px widths. The forward action stayed in view. Selecting a matrix row brought its discussion and evidence into view. |
-| Activity and closing | A controlled browser clock showed 30 minutes on slide 17, 29 after one minute in the demo, and 27 after the roles round. Back navigation and reload preserved the elapsed time. Expiry left slide 18 visible until the presenter returned to slide 6. |
-| Local operation and rebuild | The entrypoint loaded directly from disk. Both browser runs completed without an external request. A checkout containing only the editable sources reproduced the published entrypoint byte for byte. The original ZIP and extracted handoff produced the same HTML and four illustration files. |
+| Teaching coverage | All 337 original text elements appear exactly once across the teaching pages with their complete wording and stable IDs. This includes definitions, table entries, decision prompts, and source notes. |
+| Sequence and links | The storyboard defines all 54 teaching pages. All 21 original slide links open the first page of their chapter. Continuation links open their own page. |
+| Layout | All 270 teaching-page and viewport combinations passed in each engine. The five viewports were 1280 × 720 in presentation view, 1280 × 800, 960 × 600, 390 × 844, and 320 × 640. Checks covered clipped text, intersecting text, artwork containment, and horizontal overflow. |
+| Visual review | Reviewed the complete desktop overview and detailed warehouse, consequence, component, timeline, and phone layouts. Each teaching page includes an illustration or explanatory visual. |
+| Original materials | All four PNGs match the original hashes. All 21 editable teaching diagrams retain their specified objects and open from each associated teaching page. Both bundled fonts load offline. |
+| Presenter cues | The 42 original source cue definitions supply 64 page-specific emphasis steps. Every step targeted its visible source group and cleared correctly. |
+| Navigation | The same two controls traverse all 61 stops forward and backward, including both closing assignment pages after reload. Both controls remain anchored. |
+| Motion | Verified the directional glide, warehouse move into and out of its offline boundary, defect-image move into its transfer gate, and inspection-machine move into and out of the workbench. Reduced motion bypasses shared transitions. Missing native transition support uses the regular glide. |
+| Factory case | Next alone produces five labeled reference routes. Learner edits, all boundary categories, representation changes, retention windows, the triage matrix, and group evidence remain usable. Earlier saved choices also load. |
+| Phones | Every teaching page fits the 390 px and 320 px layouts. Source notes remain reachable. All five factory stages retain visible navigation, and matrix selection brings the evidence discussion into view. |
+| Activity | The two slide 17 pages share one 30-minute clock. Slide 18 caps the remaining activity at 27 minutes. The timeline and both report pages preserve elapsed time across navigation and reload. Expiry leaves the current page visible. |
+| Offline and print | The entrypoint loads directly from disk. Print and script-free reading include all 337 teaching texts and the five worked factory screens. Plain HTML links traverse the five opening pages and both closing assignment pages. The factory fallback also works with its interactive script missing. |
+| Build | A standard Python build and the original ZIP build produce the same entrypoint. A clean source checkout reproduces the page. The build rejects missing or repeated teaching text before replacing the published output. |
 
-The screenshots and checks cover the browser presentation and the fictional Meridian demo. Open the production entry points directly. [Slide 15](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15) · [What Leaves the Factory?](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S01)
+Each engine passed 89 interaction checks and all 270 page layouts. The source workflow passed four regression tests covering clean builds, stale output detection, changes to source and case order, missing teaching copy, and missing cue groups. [Chromium results](qa/results-chromium.json) · [WebKit results](qa/results-webkit.json)
 
 ## Repeat the browser checks
 
-The browser suite checks the assembled presentation against the editable files in `lesson/`. The tests use Node.js 20 or newer and the Playwright version pinned in `qa/`. From the repository root, install the test dependencies once.
+Use Node.js 20 or newer and the Playwright version pinned in `qa/`. Install the test dependencies from the repository root.
 
 ```sh
 npm ci --prefix qa
 npm exec --prefix qa -- playwright install chromium webkit
 ```
 
-Build, check the source workflow, and run either browser.
+Build and verify the lesson from the checked-in sources.
 
 ```sh
 python3 build.py --check
@@ -41,13 +38,11 @@ node qa/verify.cjs --local /tmp/class2-checks chromium
 node qa/verify.cjs --local /tmp/class2-checks webkit
 ```
 
-To compare with the original handoff contract, replace `--local` with the path to the extracted handoff directory. Both source modes passed 83 interaction checks and 63 slide layouts per engine. In a separate checkout, changing the slide 15 heading, an observation, a diagram label, a retention example, and the walkthrough order also passed the Chromium suite.
-
-Each run writes a JSON result with per-screen checks. Setting `RENDER=1` also saves slide, diagram and responsive screenshots. [Chromium results](qa/results-chromium.json) · [WebKit results](qa/results-webkit.json)
+Each browser run writes a JSON report. Set `RENDER=1` to capture desktop and phone screenshots. The suite also accepts an extracted original handoff directory in place of `--local` when an independent text contract is available.
 
 ## Build identity
 
 | File | SHA-256 |
 | --- | --- |
 | Original r002 handoff ZIP | `8858e68e57a025d693d00b3ef0609edc99e65032a4b83ad4ea1684f37d677440` |
-| Assembled index.html | `4057885fc0de48abe9b7c1bdcaef8e0472c61d0d3fe52b825f3eb94d29cd0f7f` |
+| Assembled index.html | `7063045f1303d145bb2f79bf6bfc74354f31bad08a4cdfd1d4f73476337cc4ca` |

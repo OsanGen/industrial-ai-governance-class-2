@@ -1,0 +1,1029 @@
+{
+  "SPC-L01-CARRY-A1": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "scene",
+        "alt": "Industrial illustration of aisle",
+        "image": "aisle",
+        "share": "warehouse"
+      },
+      "title": "Stop the Line"
+    },
+    {
+      "blocks": [
+        3
+      ],
+      "visual": {
+        "kind": "scope",
+        "alt": "Offline synthetic study separated from a disconnected live fleet",
+        "image": "aisle",
+        "share": "warehouse"
+      },
+      "title": "Where does the recommendation stop?"
+    },
+    {
+      "blocks": [
+        {
+          "block": 4,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "lanes",
+        "alt": "Low and Medium consequences in focus",
+        "active": [
+          0,
+          1
+        ],
+        "labels": [
+          "Administrative support",
+          "Bounded recommendations"
+        ]
+      },
+      "title": "What counts as Low or Medium?"
+    },
+    {
+      "blocks": [
+        {
+          "block": 4,
+          "rows": [
+            3,
+            4
+          ]
+        },
+        5
+      ],
+      "visual": {
+        "kind": "lanes",
+        "alt": "High and Critical consequences in focus",
+        "active": [
+          2,
+          3
+        ],
+        "labels": [
+          "Consequential decisions",
+          "Equipment, safety, actuation"
+        ]
+      },
+      "title": "What makes it High or Critical?"
+    },
+    {
+      "blocks": [
+        6
+      ],
+      "visual": {
+        "kind": "scene",
+        "alt": "Industrial illustration of review",
+        "image": "review",
+        "share": "review"
+      },
+      "title": "Make the call."
+    }
+  ],
+  "SPC-L01-CARRY-A2": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Capability, Autonomy, Authority, Consequence",
+        "steps": [
+          "Capability",
+          "Autonomy",
+          "Authority",
+          "Consequence"
+        ]
+      },
+      "minutes": 7
+    },
+    {
+      "blocks": [
+        3,
+        4,
+        7
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Route package, Supervisor approval, Fleet manager",
+        "steps": [
+          "Route package",
+          "Supervisor approval",
+          "Fleet manager"
+        ],
+        "active": 2,
+        "image": "aisle",
+        "share": "warehouse"
+      },
+      "minutes": 5,
+      "title": "The handoff changes the authority."
+    },
+    {
+      "blocks": [
+        5,
+        6
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Record the gate at the proposed transfer boundary",
+        "status": "Record the gate",
+        "image": "aisle",
+        "share": "warehouse",
+        "to": "Operational effect"
+      },
+      "minutes": 7,
+      "title": "Revise the boundary."
+    }
+  ],
+  "SPC-L01-CARRY-A3": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Decision, Risk",
+        "steps": [
+          "Decision",
+          "Risk"
+        ],
+        "image": "review",
+        "share": "review"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            3,
+            4
+          ]
+        },
+        3
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Safeguard, Owner, Evidence",
+        "steps": [
+          "Safeguard",
+          "Owner",
+          "Evidence"
+        ],
+        "image": "review",
+        "share": "review"
+      },
+      "title": "Show the control. Name the gap."
+    }
+  ],
+  "SLD-L02-01": [
+    {
+      "blocks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through What may it do?, What data may it use?",
+        "steps": [
+          "What may it do?",
+          "What data may it use?"
+        ],
+        "image": "aisle"
+      }
+    },
+    {
+      "blocks": [
+        5
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Capture + process, Move + access, Retain + delete",
+        "steps": [
+          "Capture + process",
+          "Move + access",
+          "Retain + delete"
+        ]
+      },
+      "title": "Draw the data boundary."
+    }
+  ],
+  "SLD-L02-02": [
+    {
+      "blocks": [
+        1,
+        2,
+        3
+      ],
+      "visual": {
+        "kind": "streams",
+        "alt": "Five industrial data streams connect to an inspection cell",
+        "image": "inspection",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        4,
+        5
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Approved purpose at the proposed transfer boundary",
+        "status": "Approved purpose",
+        "image": "inspection",
+        "share": "inspection",
+        "to": "Quality + worker awareness"
+      },
+      "title": "Define the smallest useful path."
+    }
+  ],
+  "SLD-L02-03": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Camera, LiDAR",
+        "steps": [
+          "Camera",
+          "LiDAR"
+        ],
+        "image": "inspection",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Vibration, Maintenance text, Defect image",
+        "steps": [
+          "Vibration",
+          "Maintenance text",
+          "Defect image"
+        ],
+        "image": "component",
+        "share": "component"
+      },
+      "title": "A waveform. A note. A defect image."
+    },
+    {
+      "blocks": [
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Equipment, Measurements + status, Boundary decision",
+        "steps": [
+          "Equipment",
+          "Measurements + status",
+          "Boundary decision"
+        ]
+      },
+      "title": "What counts as telemetry?"
+    }
+  ],
+  "SLD-L02-04": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "layers",
+        "alt": "Raw and derived records highlighted in five data layers",
+        "active": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "layers",
+        "alt": "Context, output and log records highlighted",
+        "active": [
+          2,
+          3,
+          4
+        ]
+      },
+      "title": "The record keeps growing."
+    },
+    {
+      "blocks": [
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Count, Time + location, Sensitive inference",
+        "steps": [
+          "Count",
+          "Time + location",
+          "Sensitive inference"
+        ]
+      },
+      "title": "A count can still reveal the line."
+    }
+  ],
+  "SLD-L02-05": [
+    {
+      "blocks": [
+        {
+          "block": 1,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Justified route at the proposed transfer boundary",
+        "status": "Justified route",
+        "image": "inspection",
+        "origin": "Edge-only",
+        "to": "Controlled cloud",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 1,
+          "rows": [
+            3,
+            4
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Restricted / prohibited at the proposed transfer boundary",
+        "status": "Restricted / prohibited",
+        "image": "inspection",
+        "share": "inspection"
+      },
+      "title": "Additional review. Or a hard stop."
+    },
+    {
+      "blocks": [
+        2,
+        3
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Boundary category, Processing location, Permitted recipient",
+        "steps": [
+          "Boundary category",
+          "Processing location",
+          "Permitted recipient"
+        ]
+      },
+      "title": "Category and location each need a decision."
+    }
+  ],
+  "SLD-L02-06": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "record",
+        "alt": "Fields in the decision record",
+        "fields": [
+          "Data + purpose",
+          "Boundary + route",
+          "Controls + owner",
+          "Evidence + gaps"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        3,
+        4,
+        5
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Lesson 1 risk map, Telemetry matrix, Company record",
+        "steps": [
+          "Lesson 1 risk map",
+          "Telemetry matrix",
+          "Company record"
+        ]
+      },
+      "title": "Carry your company case forward."
+    }
+  ],
+  "SLD-L02-07": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Inspect before upload at the proposed transfer boundary",
+        "status": "Inspect before upload",
+        "image": "inspection",
+        "to": "External AI service"
+      }
+    },
+    {
+      "blocks": [
+        3,
+        4,
+        5
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Text, Tokens + context, Permission + retention",
+        "steps": [
+          "Text",
+          "Tokens + context",
+          "Permission + retention"
+        ]
+      },
+      "title": "Capacity does not establish permission."
+    }
+  ],
+  "SLD-L02-08": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Raw capture, Local processing, Approved event",
+        "steps": [
+          "Raw capture",
+          "Local processing",
+          "Approved event"
+        ],
+        "image": "inspection",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            3,
+            4
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Waveform / note, Feature / redaction, Approved destination",
+        "steps": [
+          "Waveform / note",
+          "Feature / redaction",
+          "Approved destination"
+        ]
+      },
+      "title": "Minimize the signal and the note."
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            5
+          ]
+        },
+        3
+      ],
+      "visual": {
+        "kind": "crop",
+        "alt": "Component crop with only justified context",
+        "image": "component",
+        "share": "component"
+      },
+      "title": "Crop the image. Assess what remains."
+    }
+  ],
+  "SLD-L02-09": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Capture, Local preprocessing, Model input, Output",
+        "steps": [
+          "Capture",
+          "Local preprocessing",
+          "Model input",
+          "Output"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "record",
+        "alt": "Fields in the decision record",
+        "fields": [
+          "Necessary data",
+          "Permitted use",
+          "Copies + duration",
+          "Accountable owner"
+        ]
+      },
+      "title": "Every stage has an owner."
+    }
+  ],
+  "SLD-L02-10": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "items": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Application, Main model path, Output",
+        "steps": [
+          "Application",
+          "Main model path",
+          "Output"
+        ],
+        "branches": [
+          "Integrations",
+          "Debug + analytics",
+          "Support + remote access"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "items": [
+            4,
+            5
+          ]
+        },
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Source, Destination, Permission",
+        "steps": [
+          "Source",
+          "Destination",
+          "Permission"
+        ],
+        "branches": [
+          "Backups + exports",
+          "Updates + diagnostics"
+        ]
+      },
+      "title": "Follow the secondary exits."
+    }
+  ],
+  "SLD-L02-11": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Permitted input, Minimization, Approved destination",
+        "steps": [
+          "Permitted input",
+          "Minimization",
+          "Approved destination"
+        ],
+        "image": "review",
+        "share": "review"
+      }
+    },
+    {
+      "blocks": [
+        3
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Usable fallback at the proposed transfer boundary",
+        "status": "Usable fallback",
+        "image": "review",
+        "share": "review",
+        "to": "Exception owner"
+      },
+      "title": "Make the reviewed route practical."
+    }
+  ],
+  "SLD-L02-12": [
+    {
+      "blocks": [
+        {
+          "block": 1,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "record",
+        "alt": "Fields in the decision record",
+        "fields": [
+          "Who can access?",
+          "What persists?",
+          "For how long?"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 1,
+          "rows": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Verify the controls at the proposed transfer boundary",
+        "status": "Verify the controls",
+        "origin": "Deletion + reuse",
+        "to": "Accountable owner"
+      },
+      "title": "Ask for proof that the rule operates."
+    },
+    {
+      "blocks": [
+        2,
+        3
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Storage + logs, Support + residency, Retention + deletion",
+        "steps": [
+          "Storage + logs",
+          "Support + residency",
+          "Retention + deletion"
+        ]
+      },
+      "title": "Storage and support still need controls."
+    }
+  ],
+  "SLD-L02-13": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "crop",
+        "alt": "An illustrative component image cropped for defect assessment",
+        "image": "component",
+        "share": "component"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            4
+          ]
+        },
+        {
+          "block": 3,
+          "rows": [
+            1,
+            3
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Transfer held at the proposed transfer boundary",
+        "status": "Transfer held",
+        "image": "component",
+        "share": "component",
+        "to": "Destination unresolved"
+      },
+      "title": "A proposed route reaches a gate."
+    },
+    {
+      "blocks": [
+        {
+          "block": 3,
+          "rows": [
+            2,
+            4
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Hold pending verification at the proposed transfer boundary",
+        "status": "Hold pending verification",
+        "image": "component",
+        "share": "component",
+        "to": "Access · retention · deletion"
+      },
+      "title": "Evidence and an owner unlock the decision."
+    }
+  ],
+  "SLD-L02-14": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "items": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Purpose, Exposure, Movement, Consequence",
+        "steps": [
+          "Purpose",
+          "Exposure",
+          "Movement",
+          "Consequence"
+        ]
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "items": [
+            4,
+            5
+          ]
+        },
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Controls + evidence, Accountable owner, Lesson 3",
+        "steps": [
+          "Controls + evidence",
+          "Accountable owner",
+          "Lesson 3"
+        ]
+      },
+      "title": "State the gate and carry the gaps."
+    }
+  ],
+  "SLD-L02-15": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "streams",
+        "alt": "Five industrial data streams at the inspection cell",
+        "image": "inspection",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "scene",
+        "alt": "Industrial illustration of inspection",
+        "image": "inspection",
+        "share": "inspection"
+      },
+      "title": "Watch what stays, leaves, and persists."
+    }
+  ],
+  "SLD-L02-16": [
+    {
+      "blocks": [
+        1,
+        {
+          "block": 2,
+          "rows": [
+            1
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "gate",
+        "alt": "Prohibited at the proposed transfer boundary",
+        "status": "Prohibited",
+        "image": "inspection",
+        "share": "inspection",
+        "origin": "Continuous raw video",
+        "to": "General external service"
+      }
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            2
+          ]
+        },
+        3
+      ],
+      "visual": {
+        "kind": "flow",
+        "alt": "Information path through Local raw video, Justified event, Approved outbound path",
+        "steps": [
+          "Local raw video",
+          "Justified event",
+          "Approved outbound path"
+        ],
+        "image": "inspection",
+        "share": "inspection"
+      },
+      "title": "A smaller representation changes the path."
+    },
+    {
+      "blocks": [
+        4
+      ],
+      "visual": {
+        "kind": "record",
+        "alt": "Fields in the decision record",
+        "fields": [
+          "Access + support copies",
+          "Retention + deletion",
+          "Permitted reuse",
+          "Accountable ownership"
+        ]
+      },
+      "title": "Which evidence would permit the path?"
+    }
+  ],
+  "SLD-L02-17": [
+    {
+      "blocks": [
+        1,
+        2
+      ],
+      "visual": {
+        "kind": "streams",
+        "alt": "Decide the justified path for each of five streams",
+        "image": "inspection",
+        "share": "inspection"
+      }
+    },
+    {
+      "blocks": [
+        3,
+        4
+      ],
+      "visual": {
+        "kind": "scene",
+        "alt": "Industrial illustration of review",
+        "image": "review",
+        "share": "review"
+      },
+      "title": "Assign the four review roles.",
+      "layout": "roles-page"
+    }
+  ],
+  "SLD-L02-18": [
+    {
+      "blocks": [
+        1
+      ],
+      "visual": {
+        "kind": "timeline",
+        "alt": "Six activity rounds total 30 minutes",
+        "caption": "One activity · six rounds"
+      },
+      "layout": "timeline-page"
+    },
+    {
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "report",
+        "alt": "A 60-second report covers decision, risk, safeguard and evidence"
+      },
+      "title": "Open with the decision and the risk."
+    },
+    {
+      "title": "Name the safeguard. Show the evidence.",
+      "blocks": [
+        {
+          "block": 2,
+          "rows": [
+            3,
+            4
+          ]
+        },
+        3
+      ],
+      "visual": {
+        "kind": "report",
+        "alt": "A 60-second report covers decision, risk, safeguard and evidence"
+      }
+    }
+  ]
+}

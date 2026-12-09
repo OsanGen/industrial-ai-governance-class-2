@@ -7,12 +7,14 @@ const {pathToFileURL} = require("node:url");
 async function verifyTransitions(browser, entry, behavioral, {beforeIntro, intro, cell, stepIds}) {
   const tab = await browser.newPage({viewport: {width: 1280, height: 800}, reducedMotion: "no-preference"});
   try {
-    await tab.addInitScript(() => {
+    await tab.addInitScript(({intro, cell}) => {
       const native = document.startViewTransition?.bind(document);
       window.machineFlights = [];
       if (!native) return;
       document.startViewTransition = update => {
         const origin = document.querySelector("#deck > article:not([hidden])");
+        const targetId = location.hash.slice(1);
+        if (!((origin.id === intro && targetId === cell) || (origin.id === cell && targetId === intro))) return native(update);
         const source = [...origin.querySelectorAll(".scene, .factory-machine")].find(el => el.getClientRects().length);
         const record = {from: origin.id, x: source.getBoundingClientRect().x};
         window.machineFlights.push(record);
@@ -27,17 +29,17 @@ async function verifyTransitions(browser, entry, behavioral, {beforeIntro, intro
         transition.finished.then(() => { record.finished = true; });
         return transition;
       };
-    });
+    }, {intro,cell});
     const cellIsNext = stepIds[0] === cell;
     const enterCell = () => cellIsNext ? tab.locator("#next").click() : tab.locator("#jump").selectOption(cell);
     const leaveCell = () => cellIsNext ? tab.locator("#previous").click() : tab.locator("#jump").selectOption(intro);
-    await tab.goto(entry + "#" + beforeIntro);
+    await tab.goto(entry + "#SLD-L02-14");
     await tab.locator("#next").click();
-    const arrival = await tab.locator("#" + intro).evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
+    const arrival = await tab.locator("#SLD-L02-14-p02").evaluate(el => [getComputedStyle(el).animationDuration, getComputedStyle(el).getPropertyValue("--entry-x").trim()]);
     await tab.locator("#previous").click();
-    const reverse = await tab.locator("#" + beforeIntro).evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
+    const reverse = await tab.locator("#SLD-L02-14").evaluate(el => getComputedStyle(el).getPropertyValue("--entry-x").trim());
     behavioral(arrival.join(" ") === "0.2s 24px" && reverse === "-24px", "Ordinary navigation uses opposite 200 ms directional glides");
-    await tab.locator("#next").click();
+    await tab.locator("#jump").selectOption(intro);
     await enterCell();
     await tab.waitForFunction(() => window.machineFlights[0]?.finished);
     await leaveCell();
@@ -69,7 +71,7 @@ async function verifyFactory({page, browser, entry, root, factory, player, ids, 
   const testRoutes = {camera: "prohibited", lidar: "edge", vibration: "cloud", notes: "restricted", defects: "cloud"};
   const stepIds = steps.map(step => step.id);
   const views = Object.fromEntries(steps.map(step => [step.view, step.id]));
-  const sequence = ids.flatMap(id => id === player.demoFrom ? [id, ...stepIds] : [id]).concat(player.closingTarget);
+  const sequence = ids.flatMap(id => id === player.demoFrom ? [id, ...stepIds] : [id]).concat(player.closingPages || [player.closingTarget]);
   await verifyTransitions(browser, entry, behavioral, {
     beforeIntro: ids[ids.indexOf(player.demoFrom) - 1], intro: player.demoFrom, cell: views.cell, stepIds
   });
@@ -108,7 +110,7 @@ async function verifyFactory({page, browser, entry, root, factory, player, ids, 
   behavioral(forward && backward && await page.locator("#previous").isDisabled(), "The two buttons traverse every stop in both directions, including the repeated slide 6 after reload");
   behavioral(anchored && !dialogs, "Both controls stay in identical positions through the lesson and no review dialog opens");
   await page.locator("#jump").selectOption("SLD-L02-06"); await previous();
-  behavioral(await active() === "SLD-L02-05", "The ordinary slide 6 still goes back to slide 5");
+  behavioral(await active() === ids[ids.indexOf("SLD-L02-06")-1], "The ordinary slide 6 still goes back to slide 5");
   await visit("cell");
   for (const key of keys) {
     await pick(key);
@@ -211,7 +213,7 @@ async function verifyFactory({page, browser, entry, root, factory, player, ids, 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "class2-case-"));
   const fallback = await browser.newPage({reducedMotion:"reduce"});
   try {
-    for (const file of ["index.html", "presenter.js", "deck.css", "factory-demo.css"]) fs.copyFileSync(path.join(root, file), path.join(dir, file));
+    for (const file of ["index.html", "presenter.js", "deck.css", "factory-demo.css", "story.css"]) fs.copyFileSync(path.join(root, file), path.join(dir, file));
     fs.symlinkSync(path.join(root,"assets"), path.join(dir,"assets"));
     await fallback.goto(pathToFileURL(path.join(dir,"index.html")).href + "#" + player.demoFrom);
     for (let i = 1; i <= steps.length; i++) {

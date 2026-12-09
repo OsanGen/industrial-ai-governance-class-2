@@ -39,5 +39,8 @@ module.exports = async function lessonExpectations(page, root, source) {
     }
     return {screens, panels};
   }, fragments);
-  return {...expected, assets: manifest.assets, player: manifest.player};
+  const storyboard = JSON.parse(read(path.join(folder, "storyboard.json")));
+  const pages = manifest.sections.flatMap(section => section.slides).flatMap(id =>
+    storyboard[id].map((spec, i) => ({id: i ? id + "-p" + String(i + 1).padStart(2, "0") : id, source: id})));
+  return {...expected, pages, assets: manifest.assets, player: manifest.player};
 };

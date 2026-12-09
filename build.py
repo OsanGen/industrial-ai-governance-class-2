@@ -9,12 +9,13 @@ import os
 import re
 import tempfile
 from dataclasses import dataclass
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from zipfile import BadZipFile
 
 from authoring.factory import factory_articles
 from authoring.lesson import inline_diagram, load_lesson
+from authoring.storyboard import teaching_pages
 
 ROOT = Path(__file__).resolve().parent
 
@@ -26,7 +27,7 @@ class Page:
     html: str
 
 
-def ordered_sections(lesson, case, machine):
+def ordered_sections(lesson, case, machine, chapters):
     config = lesson.player
     intro = lesson.slides[config["demoFrom"]]
     diagrams = {
@@ -41,11 +42,13 @@ def ordered_sections(lesson, case, machine):
         pages = []
         for sid in section["slides"]:
             slide = lesson.slides[sid]
-            label = slide.meta.short.removeprefix("Slide ").removeprefix("Carryover ")
-            html = slide.html
-            if sid == config["demoFrom"]:
-                html = html.replace("<article ", "<article data-machine-source ", 1)
-            pages.append(Page(sid, f"{label} · {slide.meta.title}", html))
+            for page in chapters[sid]:
+                html = page.html
+                if sid == config["demoFrom"] and page is chapters[sid][-1]:
+                    html = html.replace("<article ", "<article data-machine-source ", 1)
+                label = page.label.removeprefix("Slide ").removeprefix("Carryover ")
+                title = unescape(re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1])
+                pages.append(Page(page.id, f"{label} · {title}", html))
             if sid == config["demoFrom"]:
                 for step in case["steps"]:
                     pages.append(Page(step["id"], "Factory · " + step["tab"], demo[step["id"]]))
@@ -63,7 +66,7 @@ def menu_options(sections):
     return "\n".join(options)
 
 
-def reading_navigation(pages, closing_target):
+def reading_navigation(pages, closing_pages):
     def bar(previous, following, closing=False):
         controls = []
         for label, target in (("Previous", previous), ("Next", following)):
@@ -76,9 +79,13 @@ def reading_navigation(pages, closing_target):
         previous = pages[i - 1].id if i else None
         following = pages[i + 1].id if i + 1 < len(pages) else "closing-assignment"
         nav = bar(previous, following)
-        if page.id == closing_target:
-            nav += '<span id="closing-assignment" class="closing-anchor" aria-hidden="true"></span>'
-            nav += bar(pages[-1].id, None, closing=True)
+        if page.id in closing_pages:
+            closing_index = closing_pages.index(page.id)
+            alias = "closing-assignment" + (f"-{closing_index + 1}" if closing_index else "")
+            previous = pages[-1].id if not closing_index else "closing-assignment" + (f"-{closing_index}" if closing_index > 1 else "")
+            following = f"closing-assignment-{closing_index + 2}" if closing_index + 1 < len(closing_pages) else None
+            nav += f'<span id="{alias}" class="closing-anchor" aria-hidden="true"></span>'
+            nav += bar(previous, following, closing=True)
         result.append(page.html.removesuffix("</article>") + nav + "</article>")
     return "\n".join(result)
 
@@ -105,18 +112,23 @@ def render(root, lesson):
         raise ValueError("The slide introducing the factory needs a scene from the asset manifest")
     machine = {"path": scene["src"].removeprefix("assets/"), "width_px": int(scene["width"]),
                "height_px": int(scene["height"]), "alt": scene["alt"]}
-    sections = ordered_sections(lesson, case, machine)
+    chapters = teaching_pages(root, lesson)
+    sections = ordered_sections(lesson, case, machine, chapters)
+    config = dict(lesson.player)
+    config["demoFrom"] = chapters[config["demoFrom"]][-1].id
+    config["closingPages"] = [page.id for page in chapters[config["closingTarget"]]]
+    config["closingTarget"] = config["closingPages"][0]
     pages = [page for _, group in sections for page in group]
     values = {
         "FONT_RULES": embedded_fonts(root),
-        "SLIDES": reading_navigation(pages, lesson.player["closingTarget"]),
+        "SLIDES": reading_navigation(pages, config["closingPages"]),
         "OPTIONS": menu_options(sections),
         "FIRST_LABEL": escape(lesson.slides[pages[0].id].meta.short),
-        "STOP_COUNT": str(len(pages) + 1),
+        "STOP_COUNT": str(len(pages) + len(config["closingPages"])),
         "DIAGRAMS": "\n".join(f'<template id="diagram-{sid}">{slide.diagram}</template>'
                              for sid, slide in lesson.slides.items()),
         "CASE": script_json({"streams": case["streams"], "routes": case["routes"], "machine": machine["path"]}),
-        "CONFIG": script_json(lesson.player),
+        "CONFIG": script_json(config),
     }
 
     def expand(match):
@@ -160,7 +172,8 @@ def build(root, source=None, check=False):
         write_changed(path, outputs[path])
     verb = "Verified" if check else "Built"
     cues = sum(len(s.meta.cues) for s in lesson.slides.values())
-    print(f"{verb} {len(lesson.slides)} lesson slides, {cues} cues and {len(lesson.images)} illustrations.")
+    pages = outputs[root / "index.html"].count(b'class="slide ')
+    print(f"{verb} {pages} teaching pages from {len(lesson.slides)} lesson slides, {cues} source cues and {len(lesson.images)} illustrations.")
     return True
 
 

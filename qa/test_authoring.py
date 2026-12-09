@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("lesson", "assets", "fonts", "authoring", "build.py", "factory-case.json",
-          "player.template.html", "presenter.js", "factory-demo.js", "deck.css", "factory-demo.css")
+          "player.template.html", "presenter.js", "factory-demo.js", "deck.css", "factory-demo.css", "story.css")
 
 
 class AuthoringTest(unittest.TestCase):
@@ -69,7 +69,7 @@ class AuthoringTest(unittest.TestCase):
 
         self.run_build()
         html = self.index.read_text()
-        self.assertIn('<option value="SLD-L02-15">15 · An updated heading</option>', html)
+        self.assertIn('<option value="SLD-L02-15">15 · 1/2 · An updated heading</option>', html)
         self.assertIn('<li>An updated observation?</li>', html)
         self.assertEqual(html.count("An updated diagram"), 2)
         routing = html.index('<article id="VDM-L02-S03" class="factory-step" data-step="2" data-view="routing"')
@@ -79,6 +79,16 @@ class AuthoringTest(unittest.TestCase):
         self.assertIn('<a href="#VDM-L02-S02">Next</a>', html[routing:exposure])
         self.assertIn('<td data-label="Modeled window">11 days</td>', html)
         self.run_build("--check")
+
+    def test_incomplete_storyboard_keeps_the_published_page(self):
+        self.run_build()
+        published = self.index.read_bytes()
+        path = self.root / "lesson/storyboard.json"
+        storyboard = json.loads(path.read_text())
+        storyboard["SPC-L01-CARRY-A1"][0]["blocks"].remove(2)
+        path.write_text(json.dumps(storyboard))
+        self.assertIn("coverage failed", self.run_build(expected=1))
+        self.assertEqual(published, self.index.read_bytes())
 
     def test_broken_cue_is_reported_before_replacing_the_page(self):
         self.run_build()
