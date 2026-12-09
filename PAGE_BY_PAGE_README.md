@@ -6,7 +6,7 @@ Each page entry gives its exact visible text, its main visual, its motion and an
 
 Desktop teaching pages use a white canvas, charcoal text, Sora headings, Inter body text and blue, yellow or pink pastel accents. Teaching text usually sits on the left and the explanatory visual on the right. On phones these areas stack vertically, and Next/Previous stay below the scrolling content. [Teaching-page overview](qa/slide-overview.jpg)
 
-The common header reads “Industrial AI Governance” and “Class 2”, with Slides and Tools. On teaching pages, Tools contains Learner handout, Diagram, the current cue label, Replay cues and Presentation view. During the factory demo, Tools offers Learner handout and Presentation view. The footer shows the chapter or factory-stage label, the presentation-stop counter, Previous and Next. Diagram opens the complete editable diagram for the current source chapter. Each page link opens the corresponding stop on the live presentation.
+The common header reads “Industrial AI Governance” and “Class 2”, with Slides and Tools. Speaker Notes opens the instructor’s separate local viewer from the desktop header or the phone’s Tools menu. On teaching pages, Tools contains Learner handout, Diagram, the current cue label, Replay cues and Presentation view. During the factory demo, Tools offers Learner handout and Presentation view. The footer shows the chapter or factory-stage label, the presentation-stop counter, Previous and Next. Diagram opens the complete editable diagram for the current source chapter. Each page link opens the corresponding stop on the live presentation.
 
 ## Page index
 

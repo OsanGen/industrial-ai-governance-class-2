@@ -24,6 +24,12 @@ The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy
 
 The cover’s inspection cell moves into the agenda’s third station in 340 ms. The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The three illustrations, editable diagrams, sample artwork and fonts load from the checkout.
 
+## Speaker Notes
+
+On the instructor’s computer, start the private companion with its `launch_notes.command`, then click **Speaker Notes** on the presentation. On a phone, open **Tools → Speaker Notes**. The separate tab follows Next, Previous, slide jumps and the closing reminders. The supplied scripts begin with the first A1 page, after the cover and agenda. Share the presentation tab with the class.
+
+The public site sends the current slide key and position to the local viewer. The instructor’s notes live in the local companion.
+
 ## Finish the Lesson 1 activity
 
 The ten carryover pages follow the reviewed **Stop the Line** activity. A1 uses five pages for setup and the initial decision, with 3 + 7 minutes shared across those pages. A2 uses two pages for examining the changed workflow and revising the same record, with 5 + 7 minutes. A3 uses three pages for selected shareback, one provisional A2 consequence judgement, and an independent exit, with 3 + 3 + 2 minutes. The pacing label identifies the current round. Moving between pages within a round does not allocate extra time.

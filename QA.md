@@ -12,6 +12,12 @@ The two opening pages build on the published r004 deck at `492ef1951d373ab742360
 | Learner release | PASS | The opening is untimed. Printing from it includes the cover and agenda. Next from the agenda exposes the A1 handout and enters its existing setup. |
 | Offline | PASS | HTML navigation traverses the cover, agenda, A1 and closing links with scripts disabled. |
 
+## Speaker Notes
+
+The local companion synced all 61 supplied scripts across the 63-stop deck in Chromium and WebKit. The cover and agenda display opening guidance. The existing scripts follow navigation, aliases, factory pages and both closing reminders. Tests covered reloads of both tabs, reopening, a mismatched stop count, a blocked popup and an unavailable viewer. Phones open the feature from Tools.
+
+The generated presentation adds one bridge script reference. The bridge sends the current navigation key and position to the private loopback viewer. The instructor scripts and viewer files reside outside the Pages checkout.
+
 ## Diagram corrections
 
 | Fix | Stops | Result | Evidence |
@@ -68,6 +74,6 @@ Set `RENDER=1` to capture desktop and phone screenshots. The original r003 packa
 | File | SHA-256 |
 | --- | --- |
 | r004 correction handoff | `c390f655bd3cc7a2d51d703a9eee98056c31b65db64b87104529fa666aa60570` |
-| Assembled index.html | `c07e0fa2b5937b89daa31ed49bf6c0aae90946aef01b56b6de0d2956bbf1737d` |
+| Assembled index.html | `fc0cf07f9ae5b8d2481bd44f2fc2011ef0977f80584d3e4de1e3ecb71f9a956a` |
 
 The published r004 commit above is the comparison point for the opening pages.
