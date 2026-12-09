@@ -22,13 +22,13 @@ body { min-height: 100vh; }
   stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round;
 }
 button, select { font: inherit; color: inherit; }
-button, .picker {
+button, .picker, a.quiet {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 36px; padding: 0 11px; border: 1px solid transparent;
   border-radius: 6px; background: transparent; cursor: pointer;
   font-size: 13px; line-height: 1.2; font-weight: 600; white-space: nowrap;
 }
-button:hover, .picker:hover { background-color: #f0f2f3; }
+button:hover, .picker:hover, a.quiet:hover { background-color: #f0f2f3; }
 button:disabled { color: #828990; opacity: .6; cursor: default; background: transparent; }
 :focus-visible, .picker:focus-within { outline: 2px solid var(--text); outline-offset: 3px; }
 button.primary { background: var(--text); color: #fff; border-color: var(--text); }
@@ -72,6 +72,7 @@ button.primary:hover { background: #40434a; }
 .pacing .icon { width: 15px; height: 15px; }
 .pacing time { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--text); }
 .quiet { min-height: 26px; padding: 2px 5px; font-size: 12px; text-decoration: underline; }
+a.quiet { color: inherit; }
 .picker { position: relative; border-color: var(--edge); }
 .picker .chevron { width: 13px; }
 .picker select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
@@ -237,7 +238,7 @@ dialog::backdrop { background: #20242a84; }
   display: grid; min-width: 174px; padding: 5px; border: 1px solid var(--edge); background: #fff;
   box-shadow: 0 5px 18px #1827301a; border-radius: 8px; }
 .presenter-tools:not([open]) .teaching-tools { display: none; }
-.teaching-tools button { width: 100%; justify-content: flex-start; }
+.teaching-tools button, .teaching-tools a.quiet { width: 100%; justify-content: flex-start; }
 @media (max-width: 760px) {
   .controls, .presenting .controls { position: relative; padding: 5px 10px max(5px, env(safe-area-inset-bottom)); min-height: 49px; }
   .position { flex: 1; flex-wrap: wrap; gap: 0 6px; }

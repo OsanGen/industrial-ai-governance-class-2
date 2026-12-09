@@ -12,57 +12,52 @@
 
   const navigationKeys = [...deck.querySelectorAll(":scope > article"), ...deck.querySelectorAll(".closing-anchor")]
     .map(element => element.id);
-  const button = document.createElement("button");
-  button.id = "spc-speaker-notes-button";
-  button.type = "button";
-  button.className = "quiet";
+  const link = document.createElement("a");
+  link.id = "spc-speaker-notes-button";
+  link.className = "quiet";
+  link.rel = "opener";
+  link.referrerPolicy = "no-referrer";
 
-  function showButton(label = "Speaker Notes", title = "Open private speaker notes in a separate tab") {
-    button.textContent = label;
-    button.title = title;
+  function showLink(label = "Speaker Notes", title = "Open private speaker notes in a separate tab") {
+    link.textContent = label;
+    link.title = title;
   }
 
   let token = "";
   try { token = sessionStorage.getItem(tokenKey) || ""; }
   catch { /* The current tab can still open the companion without storage. */ }
+  if (!token) {
+    token = Array.from(crypto.getRandomValues(new Uint8Array(24)), byte => byte.toString(16).padStart(2, "0")).join("");
+    try { sessionStorage.setItem(tokenKey, token); }
+    catch { /* The token stays available in this tab for its current session. */ }
+  }
+  link.target = "spc-class-2-notes-" + token;
+  const notesUrl = new URL("/speaker-notes.html", notesOrigin);
   let notesTab = null;
-  let connected = false;
   let timeout;
 
-  function sendCurrent() {
-    if (!connected || !notesTab || notesTab.closed) return;
+  function syncCurrent() {
     const position = /^(\d+)\s*\/\s*(\d+)$/.exec(counter.textContent.trim());
     if (!position) return;
     const page = Number(position[1]);
+    const navigationKey = navigationKeys[page - 1] || "";
+    notesUrl.hash = new URLSearchParams({session: token, origin: location.origin, page: String(page), key: navigationKey}).toString();
+    link.href = notesUrl.href;
+    if (!notesTab || notesTab.closed) return;
     notesTab.postMessage({
       type: "SPC_NOTES_STATE",
       session: token,
       page,
       total: Number(position[2]),
-      navigation_key: navigationKeys[page - 1] || ""
+      navigation_key: navigationKey
     }, notesOrigin);
   }
 
-  button.addEventListener("click", () => {
-    if (!token) {
-      token = Array.from(crypto.getRandomValues(new Uint8Array(24)), byte => byte.toString(16).padStart(2, "0")).join("");
-      try { sessionStorage.setItem(tokenKey, token); }
-      catch { /* The token stays available in this tab for its current session. */ }
-    }
-
-    const url = new URL("/speaker-notes.html", notesOrigin);
-    url.hash = new URLSearchParams({session: token, origin: location.origin}).toString();
+  link.addEventListener("click", () => {
     clearTimeout(timeout);
-    connected = false;
-    notesTab = window.open(url.href, "spc-class-2-notes-" + token);
-    if (!notesTab) {
-      showButton("Allow notes popup", "Allow the Speaker Notes popup and click again");
-      return;
-    }
-    showButton();
-    notesTab.focus();
+    showLink();
     timeout = setTimeout(() => {
-      showButton("Notes not connected", "Start the local Class 2 Speaker Notes server and click again");
+      showLink("Speaker Notes · Retry", "Keep the private Class 2 Speaker Notes server running on this computer and try again");
     }, 4500);
   });
 
@@ -71,20 +66,20 @@
     if (event.data?.type !== "SPC_NOTES_READY" || event.data.session !== token) return;
     if (notesTab && !notesTab.closed && event.source !== notesTab) return;
     notesTab = event.source;
-    connected = true;
     clearTimeout(timeout);
-    showButton();
-    sendCurrent();
+    showLink();
+    syncCurrent();
   });
 
-  showButton();
+  showLink();
+  syncCurrent();
   const compact = matchMedia("(max-width: 560px)");
   const placeButton = () => {
-    if (compact.matches) menu.prepend(button);
-    else tools.before(button);
+    if (compact.matches) menu.prepend(link);
+    else tools.before(link);
   };
   placeButton();
   compact.addEventListener("change", placeButton);
   // paint() updates this counter after handling jumps, closing aliases, and view transitions.
-  new MutationObserver(sendCurrent).observe(counter, {childList: true, subtree: true, characterData: true});
+  new MutationObserver(syncCurrent).observe(counter, {childList: true, subtree: true, characterData: true});
 })();

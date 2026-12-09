@@ -26,7 +26,7 @@ The cover’s inspection cell moves into the agenda’s third station in 340 ms.
 
 ## Speaker Notes
 
-On the instructor’s computer, start the private companion with its `launch_notes.command`, then click **Speaker Notes** on the presentation. On a phone, open **Tools → Speaker Notes**. The separate tab follows Next, Previous, slide jumps and the closing reminders. The supplied scripts begin with the first A1 page, after the cover and agenda. Share the presentation tab with the class.
+On the instructor’s computer, start the private companion with its `launch_notes.command`, then click **Speaker Notes** on the presentation. On a phone, open **Tools → Speaker Notes**. The separate tab opens at the current slide and follows Next, Previous, slide jumps and the closing reminders. If the notes tab loses its connection, use its slide menu and Previous or Next. The supplied scripts begin with the first A1 page, after the cover and agenda. Share the presentation tab with the class.
 
 The public site sends the current slide key and position to the local viewer. The instructor’s notes live in the local companion.
 
