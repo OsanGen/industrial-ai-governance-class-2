@@ -233,7 +233,7 @@ async function verifyFactory({page, browser, entry, root, factory, player, ids, 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "class2-case-"));
   const fallback = await browser.newPage({reducedMotion:"reduce"});
   try {
-    for (const file of ["index.html", "presenter.js", "deck.css", "factory-demo.css", "story.css"]) fs.copyFileSync(path.join(root, file), path.join(dir, file));
+    for (const file of ["index.html", "presenter.js", "deck.css", "factory-demo.css", "story.css", "opening.css"]) fs.copyFileSync(path.join(root, file), path.join(dir, file));
     fs.symlinkSync(path.join(root,"assets"), path.join(dir,"assets"));
     await fallback.goto(pathToFileURL(path.join(dir,"index.html")).href + "#" + player.demoFrom);
     for (let i = 1; i <= steps.length; i++) {

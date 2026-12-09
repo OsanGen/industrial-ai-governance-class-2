@@ -13,6 +13,7 @@ const root = path.resolve(__dirname, "..");
 const entry = pathToFileURL(path.join(root, "index.html")).href;
 const errors = [];
 const report = {engine, entry:"index.html", screens:[], interactionChecks:[], errors};
+const opening = ["welcome", "agenda"];
 const render = process.env.RENDER === "1";
 fs.mkdirSync(evidence, {recursive:true});
 function check(pass, label) { if (!pass) errors.push(label); }
@@ -24,7 +25,12 @@ function layoutCheck(id) {
   const slide = document.getElementById(id), bounds = slide.getBoundingClientRect();
   const scale = bounds.width / (matchMedia("(max-width:760px)").matches ? bounds.width : 1280);
   const problems = [];
-  const labels = [...slide.querySelectorAll("h1, .copy, .story-source, .story-eyebrow, .story-art strong, .story-art li span, .story-art figcaption, .story-art .scope-stop, .story-art svg text, .record-sheet span, .clock-face > span")];
+  const labels = [...slide.querySelectorAll([
+    "h1", ".copy", ".story-source", ".story-eyebrow", ".story-art strong", ".story-art li span", ".story-art figcaption",
+    ".story-art .scope-stop", ".story-art svg text", ".record-sheet span", ".clock-face > span",
+    ".opening-eyebrow", ".opening-subtitle", ".opening-callout", ".agenda-list strong",
+    ".agenda-list p", ".agenda-index", ".agenda-station > span"
+  ].join(", "))];
   const glyphs = [];
   for (const el of labels) {
     const range = document.createRange(); range.selectNodeContents(el);
@@ -75,7 +81,12 @@ async function main() {
     await page.evaluate(()=>document.fonts.ready);
     const config = await page.locator("#deck-config").evaluate(el=>JSON.parse(el.textContent));
     const ids = expected.pages.map(p=>p.id);
+    const teachingOrder = [...opening, ...ids];
     const factory = JSON.parse(fs.readFileSync(path.join(root,"factory-case.json"),"utf8"));
+    const stopCount = teachingOrder.length + factory.steps.length + config.closingPages.length;
+    behavioral(await page.locator("#welcome").isVisible() && await page.locator("#previous").isDisabled() &&
+      await page.locator("#position-count").innerText() === "1 / 63" && stopCount === 63,
+      "The cover opens first with 63 total stops");
     const sourceTexts = expected.screens.flatMap(s=>s.text_elements);
     const actual = await page.locator(".story-slide .copy").evaluateAll(els=>els.map(el=>({element_id:el.id,text:el.textContent})));
     const actualIds = actual.map(x=>x.element_id);
@@ -100,7 +111,7 @@ async function main() {
         await page.keyboard.press("f");
         await page.locator("html.presenting").waitFor();
       }
-      for(const id of ids) {
+      for(const id of teachingOrder) {
         if(native) await page.evaluate(id=>{location.hash=id;},id);
         else await page.locator("#jump").selectOption(id);
         await page.locator("#"+id+":visible").waitFor();
@@ -110,7 +121,8 @@ async function main() {
         if(native || width===390)await shot((native?"desktop-":"phone-")+id);
         if(width<761) {
           await page.locator("#workspace").evaluate(el=>{el.scrollTop=el.scrollHeight;});
-          check(await page.locator("#"+id+" .story-source").evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable source note "+id);
+          const lastContent = opening.includes(id) ? ".opening-stage" : ".story-source";
+          check(await page.locator("#"+id+" "+lastContent).evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable page content "+id);
         }
       }
       if(native) await page.keyboard.press("f");
@@ -144,7 +156,7 @@ async function main() {
     factoryPage.on("pageerror",e=>errors.push(e.message));
     try {
       await factoryPage.goto(entry);
-      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids,behavioral,shot});
+      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids:teachingOrder,behavioral,shot});
     } finally { await factoryPage.close(); }
 
     const animationPage = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"no-preference"});
@@ -163,6 +175,7 @@ async function main() {
             const after = to.getBoundingClientRect();
             move.matches = move.name === getComputedStyle(to).viewTransitionName;
             move.changed = ["x","y","width","height"].some(key=>Math.abs(move.before[key]-after[key])>5);
+            move.shrunk = after.width < before.width * .65;
           });
           transition.finished.then(()=>{move.finished=true;});
           return transition;
@@ -197,12 +210,40 @@ async function main() {
       await animationPage.keyboard.press("c");
       behavioral(await animationPage.locator("#SPC-L01-CARRY-A2__block_01").evaluate(el=>getComputedStyle(el,"::after").transitionDuration)==="0s",
         "Reduced motion makes the revised emphasis instantaneous");
+      await animationPage.emulateMedia({reducedMotion:"no-preference"});
+      await animationPage.locator("#jump").selectOption("welcome");
+      const openingBefore = await animationPage.evaluate(()=>window.storyMoves.length);
+      await animationPage.locator("#next").click();
+      await animationPage.waitForFunction(previous=>window.storyMoves.length===previous+1 && window.storyMoves.at(-1).finished,openingBefore);
+      behavioral(await animationPage.locator("#agenda").isVisible() &&
+        await animationPage.evaluate(()=>window.storyMoves.at(-1).matches && window.storyMoves.at(-1).shrunk),
+        "The cover's inspection cell travels into a smaller agenda station");
+      await animationPage.emulateMedia({reducedMotion:"reduce"});
+      await animationPage.locator("#previous").click();
+      behavioral(await animationPage.locator("#welcome").isVisible() &&
+        await animationPage.evaluate(previous=>window.storyMoves.length===previous+1 &&
+          document.getElementById("welcome").getAnimations({subtree:true}).length===0,openingBefore),
+        "Reduced motion cuts back to the fully visible cover");
     } finally {await animationPage.close();}
 
     const handoutManifest=JSON.parse(fs.readFileSync(path.join(root,"lesson","manifest.json"),"utf8")).handouts;
     const releasePage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
     try {
       await releasePage.goto(entry);
+      await releasePage.locator("#next").click();
+      await releasePage.keyboard.press("d");
+      behavioral(await releasePage.locator("#agenda").isVisible() &&
+        await releasePage.locator("#learner-handout").evaluate(el=>el.hidden) &&
+        await releasePage.locator("#pacing").isHidden() && await releasePage.locator("#figure-dialog").isHidden(),
+        "The cover and agenda run before the first release or activity clock");
+      await releasePage.emulateMedia({media:"print"});
+      behavioral(JSON.stringify(await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(opening),
+        "Printing the opening includes the two opening pages");
+      await releasePage.emulateMedia({media:"screen"});
+      await releasePage.locator("#next").click();
+      behavioral(await releasePage.locator("#SPC-L01-CARRY-A1").isVisible() &&
+        (await releasePage.locator("#learner-handout").getAttribute("href")).endsWith(config.handouts[0].href),
+        "Next from the agenda enters the original A1 release");
       for(const [id,phase] of [["SPC-L01-CARRY-A1",1],["SPC-L01-CARRY-A2",2],["SPC-L01-CARRY-A3",3],["SLD-L02-01",4]]) {
         await releasePage.locator("#jump").selectOption(id);
         behavioral((await releasePage.locator("#learner-handout").getAttribute("href")).endsWith(config.handouts[phase-1].href),
@@ -286,9 +327,12 @@ async function main() {
     try {
       await staticPage.goto(entry);
       behavioral(await staticPage.locator(".copy:visible").count()===sourceTexts.length,"Script-free reading includes every teaching text");
-      await staticPage.goto(entry+"#SPC-L01-CARRY-A1");
+      for(const nextId of ["agenda","SPC-L01-CARRY-A1"]) {
+        await staticPage.locator(".reading-nav:visible").getByRole("link",{name:"Next"}).click();
+        check(staticPage.url().endsWith("#"+nextId),"Script-free opening link reaches "+nextId);
+      }
       for(let n=0;n<5;n++)await staticPage.locator(".reading-nav:visible").getByRole("link",{name:"Next"}).click();
-      behavioral(staticPage.url().endsWith("#SPC-L01-CARRY-A2"),"Ordinary HTML links traverse all five opening pages");
+      behavioral(staticPage.url().endsWith("#SPC-L01-CARRY-A2"),"Ordinary HTML links traverse the opener, agenda, and five A1 pages");
       await staticPage.goto(entry+"#"+ids.at(-1));
       const nav=()=>staticPage.locator(".reading-nav:visible");
       await nav().getByRole("link",{name:"Next"}).click();await nav().getByRole("link",{name:"Next"}).click();

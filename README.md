@@ -1,12 +1,12 @@
 # Class 2 · Industrial AI Governance
 
-The local deck combines the r003 lesson with the r004 diagram corrections and updated OSAN artwork. Open the rebuilt presentation in a browser with the folder contents together. [Local presentation](index.html) · [Published course site](https://osangen.github.io/industrial-ai-governance-class-2/)
+The deck opens with **Data Boundaries in Industrial AI** and an illustrated agenda, followed by the r004 lesson. Open the rebuilt presentation in a browser with the folder contents together. [Local presentation](index.html) · [Published course site](https://osangen.github.io/industrial-ai-governance-class-2/)
 
-The page-by-page guide records the exact displayed text, main visual, timing and motion for all 61 presentation stops, including the interactive factory variants. [Page-by-page README](PAGE_BY_PAGE_README.md)
+The page-by-page guide records the displayed text, visuals, timing and motion for all 63 stops, including the interactive factory variants. [Page-by-page README](PAGE_BY_PAGE_README.md)
 
 ## Present the lesson
 
-Use **Next** and **Previous** to present the entire class. The 21 source slides become 54 illustrated teaching pages. Five factory screens and two closing assignment pages complete a 61-stop sequence. The opening carryover slide has five pages. The defect-image example moves through the crop, proposed route, and evidence gate.
+Use **Next** and **Previous** to present the entire class. The cover and agenda lead into 54 teaching pages from 21 source chapters, five factory screens and two closing assignment pages. Press **Next** on the agenda to enter the A1 carryover and release its learner handout.
 
 **Slides** opens the index, and **Tools** contains presenter controls. Original slide links open the first page of their chapter. A continuation such as `#SLD-L02-13-p02` opens that page directly. On phones, scroll within a page to reach its source note. The two navigation buttons stay anchored below the reading area.
 
@@ -22,17 +22,17 @@ Use **Next** and **Previous** to present the entire class. The 21 source slides 
 
 The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
 
-The eight revised chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The three illustrations, editable diagrams, sample artwork and fonts load from the checkout.
+The cover’s inspection cell moves into the agenda’s third station in 340 ms. The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The three illustrations, editable diagrams, sample artwork and fonts load from the checkout.
 
 ## Finish the Lesson 1 activity
 
-The ten opening pages follow the reviewed **Stop the Line** activity. A1 uses five pages for setup and the initial decision, with 3 + 7 minutes shared across those pages. A2 uses two pages for examining the changed workflow and revising the same record, with 5 + 7 minutes. A3 uses three pages for selected shareback, one provisional A2 consequence judgement, and an independent exit, with 3 + 3 + 2 minutes. The pacing label identifies the current round. Moving between pages within a round does not allocate extra time.
+The ten carryover pages follow the reviewed **Stop the Line** activity. A1 uses five pages for setup and the initial decision, with 3 + 7 minutes shared across those pages. A2 uses two pages for examining the changed workflow and revising the same record, with 5 + 7 minutes. A3 uses three pages for selected shareback, one provisional A2 consequence judgement, and an independent exit, with 3 + 3 + 2 minutes. The pacing label identifies the current round. Moving between pages within a round does not allocate extra time.
 
 The instructor advances to A2 with **Next** after the initial record is saved, then advances to A3 after the revision is saved. Learners keep their initial reasoning beside the revisions. GTL routing identifies required information, review or stopping action. The separate consequence judgement records potential effects, a rationale and a reassessment trigger.
 
 **Tools → Learner handout** opens the current release in a printable page. Each page also offers the exact supplied Markdown. A1 includes the starting facts, references and blank six-block record. A2 provides the workflow change after initial recording. A3 provides the bridge and independent exit after revised recording. The assignment handoff becomes available on entering Lesson 2 after the exit. Use these phased handouts for learner copies. The complete presentation is instructor material.
 
-During the carryover, printing the presentation includes only the current and preceding phases. On entering Lesson 2, the complete teaching series is printable. The instructor master, reasoning key, source PDFs and rollback archive stay outside this checkout. Original chapter links still work. The former `#SPC-L01-CARRY-A2-p03` continuation opens the revised-record page.
+Before A1, printing includes the cover and agenda. During the carryover, printing includes the current and preceding phases. On entering Lesson 2, the complete teaching series is printable. The instructor master, reasoning key, source PDFs and rollback archive stay outside this checkout. Original chapter links still work. The former `#SPC-L01-CARRY-A2-p03` continuation opens the revised-record page.
 
 ## What Leaves the Factory?
 
@@ -60,6 +60,7 @@ A checkout contains the full editable lesson. Start with the stable slide ID fro
 
 | To change | Edit |
 | --- | --- |
+| Cover or agenda wording, layout and visual details | [Opening sources](lesson/opening) and [opening styles](opening.css) |
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |

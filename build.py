@@ -29,6 +29,21 @@ class Page:
     phase: int = 4
 
 
+def opening_pages(root, machine):
+    inspection = (
+        f'<img class="opening-machine" data-shared="opening-inspection" src="assets/{escape(machine["path"])}" '
+        f'width="{machine["width_px"]}" height="{machine["height_px"]}" alt="{escape(machine["alt"])}">'
+    )
+    pages = []
+    for page_id, label in (("welcome", "Welcome"), ("agenda", "Agenda")):
+        template = root / "lesson" / "opening" / f"{page_id}.html"
+        html = template.read_text(encoding="utf-8").strip()
+        if not re.match(rf'<article\b[^>]*\sid="{page_id}"', html) or not html.endswith("</article>"):
+            raise ValueError(f"{template.name} must contain the {page_id} article")
+        pages.append(Page(page_id, label, html.replace("@@INSPECTION@@", inspection), phase=0))
+    return pages
+
+
 def ordered_sections(lesson, case, machine, chapters):
     config = lesson.player
     intro = lesson.slides[config["demoFrom"]]
@@ -123,20 +138,21 @@ def render(root, lesson, handouts):
     machine = {"path": scene["src"].removeprefix("assets/"), "width_px": int(scene["width"]),
                "height_px": int(scene["height"]), "alt": scene["alt"]}
     chapters = teaching_pages(root, lesson)
-    sections = ordered_sections(lesson, case, machine, chapters)
+    sections = [("Opening", opening_pages(root, machine)), *ordered_sections(lesson, case, machine, chapters)]
     config = dict(lesson.player)
     config["handouts"] = handouts
     config["demoFrom"] = chapters[config["demoFrom"]][-1].id
     config["closingPages"] = [page.id for page in chapters[config["closingTarget"]]]
     config["closingTarget"] = config["closingPages"][0]
     pages = [page for _, group in sections for page in group]
+    if len({page.id for page in pages}) != len(pages):
+        raise ValueError("Presentation pages must have distinct IDs")
     values = {
         "FONT_RULES": embedded_fonts(root),
         "ARTWORK": (root / "lesson" / "artwork.svg").read_text(encoding="utf-8").strip(),
         "SLIDES": reading_navigation(pages, config["closingPages"], handouts, config.get("aliases", {})),
-        "FIRST_HANDOUT": handouts[0]["href"] if handouts else "#",
         "OPTIONS": menu_options(sections),
-        "FIRST_LABEL": escape(lesson.slides[pages[0].id].meta.short),
+        "FIRST_LABEL": escape(pages[0].label),
         "STOP_COUNT": str(len(pages) + len(config["closingPages"])),
         "DIAGRAMS": "\n".join(f'<template id="diagram-{sid}">{slide.diagram}</template>'
                              for sid, slide in lesson.slides.items()),
@@ -187,7 +203,7 @@ def build(root, source=None, check=False):
         write_changed(path, outputs[path])
     verb = "Verified" if check else "Built"
     cues = sum(len(s.meta.cues) for s in lesson.slides.values())
-    pages = outputs[root / "index.html"].count(b'class="slide ')
+    pages = outputs[root / "index.html"].count(b'class="slide story-slide')
     print(f"{verb} {pages} teaching pages from {len(lesson.slides)} lesson slides, {cues} source cues and {len(lesson.images)} illustrations.")
     return True
 

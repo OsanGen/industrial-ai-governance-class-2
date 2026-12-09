@@ -129,18 +129,20 @@
     root.dataset.learnerPhase = current.dataset.learnerPhase;
     const handout = config.handouts?.find(item => item.phase === Number(current.dataset.learnerPhase));
     const handoutLink = byId("learner-handout");
+    handoutLink?.toggleAttribute("hidden", !handout);
     if (handoutLink && handout) {
       handoutLink.href = handout.href;
       handoutLink.title = handout.title;
     }
     const demo = current.classList.contains("factory-step");
+    const opening = current.classList.contains("opening-slide");
     const closing = index >= pages.length;
     root.classList.toggle("in-factory", demo);
     for (const page of pages) page.hidden = page !== current;
     cues = JSON.parse(current.dataset.cues || "[]");
     clearCues();
     if (demo) factory?.setStep(current);
-    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo;
+    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo || opening;
     const title = current.querySelector("h1");
     document.title = title.textContent + " · Class 2";
     byId("jump").value = closing ? "closing" : current.id;
@@ -209,9 +211,10 @@
   }
 
   function openFigure() {
+    const template = byId("diagram-" + (current.dataset.source || current.id));
+    if (!template) return;
     menu.open = false;
-    const figure = byId("diagram-" + (current.dataset.source || current.id)).content.cloneNode(true);
-    byId("figure").replaceChildren(figure);
+    byId("figure").replaceChildren(template.content.cloneNode(true));
     byId("figure-title").textContent = current.querySelector("h1").textContent;
     byId("figure-context").textContent = current.dataset.short + " · Teaching diagram";
     byId("figure-viewport").classList.remove("actual-size");

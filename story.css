@@ -427,7 +427,8 @@
 @media print {
   .story-slide, .enhanced .story-slide, .story-slide[hidden] { display: flex !important; width: 1280px; height: 720px; min-height: 720px; overflow: clip; padding: 48px 76px 42px; background: var(--paper); }
   .story-main { grid-template-columns: minmax(0, 1.16fr) minmax(0,1fr); }
-  :root[data-learner-phase="1"] #deck > article[data-learner-phase]:not([data-learner-phase="1"]),
+  :root[data-learner-phase="0"] #deck > article:not([data-learner-phase="0"]),
+  :root[data-learner-phase="1"] #deck > article:is([data-learner-phase="2"], [data-learner-phase="3"], [data-learner-phase="4"]),
   :root[data-learner-phase="2"] #deck > article:is([data-learner-phase="3"], [data-learner-phase="4"]),
   :root[data-learner-phase="3"] #deck > article[data-learner-phase="4"] { display: none !important; }
 }

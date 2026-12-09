@@ -3,6 +3,20 @@
   "entry": "index.html",
   "screens": [
     {
+      "id": "welcome",
+      "width": 1280,
+      "scale": 1,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "agenda",
+      "width": 1280,
+      "scale": 1,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
       "id": "SPC-L01-CARRY-A1",
       "width": 1280,
       "scale": 1,
@@ -381,6 +395,20 @@
       "view": "1280x720"
     },
     {
+      "id": "welcome",
+      "width": 1163,
+      "scale": 0.9083333015441895,
+      "problems": [],
+      "view": "1280x800"
+    },
+    {
+      "id": "agenda",
+      "width": 1163,
+      "scale": 0.9083333015441895,
+      "problems": [],
+      "view": "1280x800"
+    },
+    {
       "id": "SPC-L01-CARRY-A1",
       "width": 1163,
       "scale": 0.9083333015441895,
@@ -759,6 +787,20 @@
       "view": "1280x800"
     },
     {
+      "id": "welcome",
+      "width": 821,
+      "scale": 0.6416666507720947,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "agenda",
+      "width": 821,
+      "scale": 0.6416666507720947,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
       "id": "SPC-L01-CARRY-A1",
       "width": 821,
       "scale": 0.6416666507720947,
@@ -1137,6 +1179,20 @@
       "view": "960x600"
     },
     {
+      "id": "welcome",
+      "width": 390,
+      "scale": 1,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "agenda",
+      "width": 390,
+      "scale": 1,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
       "id": "SPC-L01-CARRY-A1",
       "width": 390,
       "scale": 1,
@@ -1513,6 +1569,20 @@
       "scale": 1,
       "problems": [],
       "view": "390x844"
+    },
+    {
+      "id": "welcome",
+      "width": 320,
+      "scale": 1,
+      "problems": [],
+      "view": "320x640"
+    },
+    {
+      "id": "agenda",
+      "width": 320,
+      "scale": 1,
+      "problems": [],
+      "view": "320x640"
     },
     {
       "id": "SPC-L01-CARRY-A1",
@@ -1895,6 +1965,10 @@
   ],
   "interactionChecks": [
     {
+      "check": "The cover opens first with 63 total stops",
+      "pass": true
+    },
+    {
       "check": "Every original teaching text is present exactly once with its complete wording",
       "pass": true
     },
@@ -2227,6 +2301,26 @@
       "pass": true
     },
     {
+      "check": "The cover's inspection cell travels into a smaller agenda station",
+      "pass": true
+    },
+    {
+      "check": "Reduced motion cuts back to the fully visible cover",
+      "pass": true
+    },
+    {
+      "check": "The cover and agenda run before the first release or activity clock",
+      "pass": true
+    },
+    {
+      "check": "Printing the opening includes the two opening pages",
+      "pass": true
+    },
+    {
+      "check": "Next from the agenda enters the original A1 release",
+      "pass": true
+    },
+    {
       "check": "The released learner handout matches phase 1",
       "pass": true
     },
@@ -2371,7 +2465,7 @@
       "pass": true
     },
     {
-      "check": "Ordinary HTML links traverse all five opening pages",
+      "check": "Ordinary HTML links traverse the opener, agenda, and five A1 pages",
       "pass": true
     },
     {
