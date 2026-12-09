@@ -102,11 +102,12 @@ async function main() {
   const jump = async id => {
     await page.evaluate(id => { location.hash = id; }, id);
     await page.locator("#" + id).waitFor({state: "visible"});
+    await page.locator("#" + id).evaluate(el => Promise.allSettled(el.getAnimations().map(animation => animation.finished)));
   };
   const focusHeading = () => page.locator(".slide:visible h1").focus();
   const emphasized = () => page.locator(".slide:visible .emphasis").evaluateAll(nodes => nodes.map(n => n.id).sort());
   const shot = async (name, locator = page) => {
-    if (saveRenders) await locator.screenshot({path: path.join(evidence, name + ".png")});
+    if (saveRenders) await locator.screenshot({path: path.join(evidence, name + ".png"), animations: "disabled"});
   };
   try {
     await page.goto(entry);
@@ -132,7 +133,8 @@ async function main() {
     }
     await page.keyboard.press("f");
     await page.locator("html.presenting").waitFor();
-    await page.waitForFunction(() => getComputedStyle(document.querySelector(".controls")).opacity === "0");
+    behavioral(await page.locator("#next").isVisible() && await page.locator("#previous").isVisible() &&
+      await page.locator(".controls").evaluate(el => getComputedStyle(el).opacity === "1"), "Fullscreen keeps both navigation controls visible");
     const frame = await page.locator("#deck").boundingBox();
     check(Math.abs(frame.width - 1280) < 1 && Math.abs(frame.height - 720) < 1, "Native presentation extent");
     for (const [index, screen] of screens.entries()) {
@@ -164,7 +166,6 @@ async function main() {
       // Escape can also release native fullscreen in some hosts. Re-enter for consistent 1:1 renders.
       if (!(await page.locator("html").evaluate(el => el.classList.contains("presenting")))) {
         await page.keyboard.press("f");
-        await page.waitForFunction(() => !document.documentElement.classList.contains("tools-visible"));
       }
       await page.keyboard.press("d");
       const figure = page.locator("#figure svg");
@@ -241,7 +242,7 @@ async function main() {
     await page.keyboard.press("Home"); await page.keyboard.press("ArrowRight");
     await page.keyboard.press("c"); await page.keyboard.press("ArrowLeft"); await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === ids[1] && !(await emphasized()).length, "Backward and forward navigation restore static copy");
-    await verifyFactory({page, browser, entry, root, fallbackLabel: contract.handoffs.visual_demo.static_fallback.visible_label, behavioral, shot});
+    await verifyFactory({page, browser, entry, root, behavioral, shot});
 
     // A new tab/session, with controlled browser time, tests the actual activity clock.
     await page.evaluate(() => sessionStorage.clear());
@@ -249,11 +250,10 @@ async function main() {
     await page.clock.install({time: new Date("2026-12-08T17:00:00Z")});
     await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "30:00", "Role assignment begins the 30-minute activity");
-    await page.locator("#revisit-matrix").click();
-    await page.locator('#factory-demo[data-step="VDM-L02-S01"]').waitFor();
-    await page.locator("#factory-steps a").last().click();
+    await page.locator("#previous").click(); await page.locator("#previous").click();
+    await page.locator("#VDM-L02-S05:visible").waitFor();
     await page.clock.fastForward(60000);
-    await page.locator("#factory-next").click();
+    await page.locator("#next").click(); await page.locator("#next").click();
     behavioral(await activeId() === "SLD-L02-17" && await page.locator("#remaining").innerText() === "29:00", "A minute spent in the demo counts toward the existing activity deadline");
     await page.clock.fastForward(120000); await page.keyboard.press("ArrowRight");
     behavioral(await activeId() === "SLD-L02-18" && await page.locator("#remaining").innerText() === "27:00", "Slide 18 continues the remaining 27 minutes");
@@ -271,12 +271,22 @@ async function main() {
         (getComputedStyle(e).outlineStyle !== "none" || e.closest(".picker")?.matches(":focus-within"));
     }), "Keyboard focus is visible on the controls");
     await page.emulateMedia({media: "print"});
-    behavioral(await page.locator(".slide:visible").count() === 21, "Print view includes all 21 screens");
+    behavioral(await page.locator(".slide:visible").count() === 21 && await page.locator(".factory-static:visible").count() === 5,
+      "Print view includes all 21 teaching slides and five worked demo screens");
 
     const staticPage = await browser.newPage({javaScriptEnabled: false, viewport: {width: 1280, height: 720}});
     await staticPage.goto(entry);
-    behavioral(await staticPage.locator(".slide:visible").count() === 21 &&
-      await staticPage.locator(".copy:visible").count() === 337, "Script-free reading view exposes the full lesson copy");
+    behavioral(await staticPage.locator(".slide:visible").count() === 21 && await staticPage.locator(".factory-static:visible").count() === 5 &&
+      await staticPage.locator(".copy:visible").count() === 337, "Script-free reading includes all 337 teaching texts and all five demo screens in order");
+    await staticPage.goto(entry + "#SLD-L02-15");
+    const staticNav = staticPage.locator(".reading-nav:visible");
+    for (let i = 1; i <= 6; i++) await staticNav.getByRole("link", {name: "Next"}).click();
+    await staticNav.getByRole("link", {name: "Previous"}).click();
+    behavioral(staticPage.url().endsWith("#VDM-L02-S05"), "Plain HTML Next and Previous also traverse the complete demo with all scripts disabled");
+    await staticPage.goto(entry + "#SLD-L02-18");
+    await staticNav.getByRole("link", {name: "Next"}).click();
+    await staticNav.getByRole("link", {name: "Previous"}).click();
+    behavioral(staticPage.url().endsWith("#SLD-L02-18"), "The script-free closing reminder also returns to slide 18");
     await staticPage.close();
   } catch (error) {
     errors.push(error.stack || error.message);

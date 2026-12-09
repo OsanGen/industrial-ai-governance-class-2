@@ -387,255 +387,283 @@
       "pass": true
     },
     {
+      "check": "Fullscreen keeps both navigation controls visible",
+      "pass": true
+    },
+    {
       "check": "Backward and forward navigation restore static copy",
       "pass": true
     },
     {
-      "check": "Slide 15 launch control fits between the machine and decision prompt",
+      "check": "Ordinary navigation uses opposite 200 ms directional glides",
       "pass": true
     },
     {
-      "check": "Slide 15 launches the production cell with five steps and five interactive streams",
+      "check": "The native inspection-machine transition completes both ways with distinct source and destination positions",
       "pass": true
     },
     {
-      "check": "Production camera opens its own collection purpose and input",
+      "check": "Rapid inputs cancel stale transitions and arrive at exactly the requested screen",
       "pass": true
     },
     {
-      "check": "LiDAR zones opens its own collection purpose and input",
+      "check": "Reduced motion cuts directly into the workbench without animating the machine or streams",
       "pass": true
     },
     {
-      "check": "Vibration telemetry opens its own collection purpose and input",
+      "check": "Browsers without native shared transitions use the ordinary glide",
       "pass": true
     },
     {
-      "check": "Maintenance notes opens its own collection purpose and input",
+      "check": "Next alone produces five explicitly labeled example routes",
       "pass": true
     },
     {
-      "check": "Defect images opens its own collection purpose and input",
+      "check": "The closing assignment reminder ends the presentation",
       "pass": true
     },
     {
-      "check": "Production camera shows the original record",
+      "check": "The two buttons traverse every stop in both directions, including the repeated slide 6 after reload",
       "pass": true
     },
     {
-      "check": "Production camera changes both direct exposure and inference when minimized",
+      "check": "Both controls stay in identical positions through the lesson and no review dialog opens",
       "pass": true
     },
     {
-      "check": "LiDAR zones shows the original record",
+      "check": "The ordinary slide 6 still goes back to slide 5",
       "pass": true
     },
     {
-      "check": "LiDAR zones changes both direct exposure and inference when minimized",
+      "check": "Production camera exposes its collection purpose and input",
       "pass": true
     },
     {
-      "check": "Vibration telemetry shows the original record",
+      "check": "LiDAR zones exposes its collection purpose and input",
       "pass": true
     },
     {
-      "check": "Vibration telemetry changes both direct exposure and inference when minimized",
+      "check": "Vibration telemetry exposes its collection purpose and input",
       "pass": true
     },
     {
-      "check": "Maintenance notes shows the original record",
+      "check": "Maintenance notes exposes its collection purpose and input",
       "pass": true
     },
     {
-      "check": "Maintenance notes changes both direct exposure and inference when minimized",
+      "check": "Defect images exposes its collection purpose and input",
       "pass": true
     },
     {
-      "check": "Defect images shows the original record",
+      "check": "The production-cell screen contains the four original observations and its teaching diagram",
       "pass": true
     },
     {
-      "check": "Defect images changes both direct exposure and inference when minimized",
+      "check": "Production camera exposes its raw record",
       "pass": true
     },
     {
-      "check": "Raw external camera case shows the prohibited general-service rule",
+      "check": "Production camera exposes the change in direct and inferred information",
       "pass": true
     },
     {
-      "check": "Arrow keys change a focused routing radio within its demo step",
+      "check": "LiDAR zones exposes its raw record",
       "pass": true
     },
     {
-      "check": "Changing the representation reopens its routing decision",
+      "check": "LiDAR zones exposes the change in direct and inferred information",
       "pass": true
     },
     {
-      "check": "Production camera records its proposed route independently",
+      "check": "Vibration telemetry exposes its raw record",
       "pass": true
     },
     {
-      "check": "LiDAR zones records its proposed route independently",
+      "check": "Vibration telemetry exposes the change in direct and inferred information",
       "pass": true
     },
     {
-      "check": "Vibration telemetry records its proposed route independently",
+      "check": "Maintenance notes exposes its raw record",
       "pass": true
     },
     {
-      "check": "Maintenance notes records its proposed route independently",
+      "check": "Maintenance notes exposes the change in direct and inferred information",
       "pass": true
     },
     {
-      "check": "Defect images records its proposed route independently",
+      "check": "Defect images exposes its raw record",
       "pass": true
     },
     {
-      "check": "The minimized cloud proposal stays held for evidence",
+      "check": "Defect images exposes the change in direct and inferred information",
       "pass": true
     },
     {
-      "check": "One day models 24 samples per store",
+      "check": "The evidence comparison is available inline on the routing screen",
       "pass": true
     },
     {
-      "check": "Arrow keys adjust the focused slider without leaving retention",
+      "check": "A proposed raw camera transfer shows the general-service prohibition",
       "pass": true
     },
     {
-      "check": "Thirty days model 720 samples and identify secondary copies and controls",
+      "check": "Native radio keys keep the current step",
       "pass": true
     },
     {
-      "check": "A blocked route distinguishes existing stores from new capture",
+      "check": "A representation change reopens the learner’s route decision",
       "pass": true
     },
     {
-      "check": "Retention windows stay independent across streams",
+      "check": "Production camera preserves its own chosen boundary",
       "pass": true
     },
     {
-      "check": "Reload preserves the representation, route, selected stream and retention window",
+      "check": "LiDAR zones preserves its own chosen boundary",
       "pass": true
     },
     {
-      "check": "The final matrix freezes all five proposals for discussion",
+      "check": "Vibration telemetry preserves its own chosen boundary",
       "pass": true
     },
     {
-      "check": "Production camera matrix row carries its data, route and window into the four-part share-back",
+      "check": "Maintenance notes preserves its own chosen boundary",
       "pass": true
     },
     {
-      "check": "LiDAR zones matrix row carries its data, route and window into the four-part share-back",
+      "check": "Defect images preserves its own chosen boundary",
       "pass": true
     },
     {
-      "check": "Vibration telemetry matrix row carries its data, route and window into the four-part share-back",
+      "check": "A day models 24 samples per store",
       "pass": true
     },
     {
-      "check": "Maintenance notes matrix row carries its data, route and window into the four-part share-back",
+      "check": "Slider arrow keys adjust the window without changing screens",
       "pass": true
     },
     {
-      "check": "Defect images matrix row carries its data, route and window into the four-part share-back",
+      "check": "The 30-day window, 720 samples and secondary-copy controls survive reload",
       "pass": true
     },
     {
-      "check": "Reviewers can return keyboard focus to the selected matrix row",
+      "check": "A prohibited route distinguishes existing stores from new capture",
       "pass": true
     },
     {
-      "check": "The matrix continues to slide 16 and can be reopened",
+      "check": "Production camera carries its edited decision into the four-part group discussion",
       "pass": true
     },
     {
-      "check": "Browser Back restores the matrix from the slide 16 handoff",
+      "check": "LiDAR zones carries its edited decision into the four-part group discussion",
       "pass": true
     },
     {
-      "check": "A matrix reopened during the activity remembers its return slide after reload",
+      "check": "Vibration telemetry carries its edited decision into the four-part group discussion",
       "pass": true
     },
     {
-      "check": "The running activity clock is visible again on return",
+      "check": "Maintenance notes carries its edited decision into the four-part group discussion",
       "pass": true
     },
     {
-      "check": "Presenter Next, arrow keys and Escape operate the demo from slide 15",
+      "check": "Defect images carries its edited decision into the four-part group discussion",
       "pass": true
     },
     {
-      "check": "Demo step 1 fits 390px and keeps the next action in view",
+      "check": "Group discussion returns focus to the selected row",
       "pass": true
     },
     {
-      "check": "Demo step 2 fits 390px and keeps the next action in view",
+      "check": "Previous from slide 16 returns to the edited matrix",
       "pass": true
     },
     {
-      "check": "Demo step 3 fits 390px and keeps the next action in view",
+      "check": "Browser Back and Forward restore the corresponding lesson and demo screens",
       "pass": true
     },
     {
-      "check": "Demo step 4 fits 390px and keeps the next action in view",
+      "check": "At 390px, demo 1 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Demo step 5 fits 390px and keeps the next action in view",
+      "check": "At 390px, demo 2 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Selecting a matrix row brings group evidence into view at 390px",
+      "check": "At 390px, demo 3 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Demo step 1 fits 320px and keeps the next action in view",
+      "check": "At 390px, demo 4 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Demo step 2 fits 320px and keeps the next action in view",
+      "check": "At 390px, demo 5 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Demo step 3 fits 320px and keeps the next action in view",
+      "check": "Selecting a row brings group evidence into view at 390px",
       "pass": true
     },
     {
-      "check": "Demo step 4 fits 320px and keeps the next action in view",
+      "check": "At 320px, demo 1 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Demo step 5 fits 320px and keeps the next action in view",
+      "check": "At 320px, demo 2 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "Selecting a matrix row brings group evidence into view at 320px",
+      "check": "At 320px, demo 3 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "A direct matrix link in a new session shows five open decisions",
+      "check": "At 320px, demo 4 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "A group can return directly to the activity from its reviewed matrix",
+      "check": "At 320px, demo 5 fits and both controls stay anchored",
       "pass": true
     },
     {
-      "check": "The demo carries a proposal into the matrix when browser storage is unavailable",
+      "check": "Selecting a row brings group evidence into view at 320px",
       "pass": true
     },
     {
-      "check": "A direct demo link displays the labeled static scenario if the interactive asset is missing",
+      "check": "An earlier session keeps its saved row alongside clearly marked examples",
       "pass": true
     },
     {
-      "check": "The fallback preserves the two evidence states",
+      "check": "In-memory choices work when session storage is unavailable",
       "pass": true
     },
     {
-      "check": "Slide 15 keeps its static review entry when the interactive asset is missing",
+      "check": "Missing interactive script retains readable inline step 1",
+      "pass": true
+    },
+    {
+      "check": "Missing interactive script retains readable inline step 2",
+      "pass": true
+    },
+    {
+      "check": "Missing interactive script retains readable inline step 3",
+      "pass": true
+    },
+    {
+      "check": "Missing interactive script retains readable inline step 4",
+      "pass": true
+    },
+    {
+      "check": "Missing interactive script retains readable inline step 5",
+      "pass": true
+    },
+    {
+      "check": "The fallback contains a complete worked matrix",
+      "pass": true
+    },
+    {
+      "check": "Fallback controls return from slide 16 to the matrix",
       "pass": true
     },
     {
@@ -671,11 +699,19 @@
       "pass": true
     },
     {
-      "check": "Print view includes all 21 screens",
+      "check": "Print view includes all 21 teaching slides and five worked demo screens",
       "pass": true
     },
     {
-      "check": "Script-free reading view exposes the full lesson copy",
+      "check": "Script-free reading includes all 337 teaching texts and all five demo screens in order",
+      "pass": true
+    },
+    {
+      "check": "Plain HTML Next and Previous also traverse the complete demo with all scripts disabled",
+      "pass": true
+    },
+    {
+      "check": "The script-free closing reminder also returns to slide 18",
       "pass": true
     }
   ],

@@ -1,0 +1,224 @@
+{
+  "steps": [
+    {
+      "tab": "Production cell",
+      "title": "What Leaves the Factory?",
+      "brief": "You’re the data steward for a fictional quality and worker-awareness system at Meridian Precision Works.",
+      "id": "VDM-L02-S01",
+      "story": "Five streams meet at one inspection cell. Follow the production camera from a worker-facing frame to an occupancy event."
+    },
+    {
+      "tab": "Exposure",
+      "title": "What can this stream reveal?",
+      "brief": "Compare the original record with a smaller representation. Watch which details disappear and what can still be inferred.",
+      "id": "VDM-L02-S02",
+      "story": "A full camera frame reveals faces and the floor plan. A zone event retains presence and time. Repeated events can still reveal shift patterns."
+    },
+    {
+      "tab": "Routing",
+      "title": "Where should each stream go?",
+      "brief": "Four processing boundaries are available. You can change any representation or proposed route.",
+      "id": "VDM-L02-S03",
+      "story": "Keep raw camera footage at the factory edge. A spindle health feature is a candidate for controlled cloud processing once the destination and controls are verified."
+    },
+    {
+      "tab": "Retention",
+      "title": "How many records could persist?",
+      "brief": "Explore how the retention window changes the amount held and the controls each route needs.",
+      "id": "VDM-L02-S04",
+      "story": "One hypothetical sample per hour adds 24 records per store each day. After seven days, the store holds 168. Backups and support logs can extend that history."
+    },
+    {
+      "tab": "Triage matrix",
+      "title": "Review the telemetry triage matrix",
+      "brief": "Carry one decision, risk, safeguard and evidence question into the slide 16 discussion.",
+      "id": "VDM-L02-S05",
+      "story": "Five proposed routes lead to a group decision. The cloud proposals still need evidence of who can access the data and how every retained copy is deleted."
+    }
+  ],
+  "streams": {
+    "camera": {
+      "name": "Production camera",
+      "type": "Video",
+      "icon": "camera",
+      "purpose": "Detect occupancy near the inspection cell so workers can be alerted.",
+      "context": "Camera ID, zone and capture time",
+      "output": "Occupancy alert",
+      "raw": {
+        "name": "Continuous video",
+        "sample": "Zone B · full frame · worker beside the cell",
+        "visible": "Faces, equipment, paths and the surrounding floor plan.",
+        "inference": "Repeated footage can reveal shift patterns and individual routines."
+      },
+      "minimum": {
+        "name": "Zone occupancy event",
+        "sample": "Zone B · occupied · one event",
+        "visible": "A presence event in a defined zone and time interval.",
+        "inference": "A sequence of events can still reveal when a shift or workstation is active."
+      },
+      "owner": "Line safety lead",
+      "safeguard": "Keep full frames local and limit any outbound event to the approved zone and time window.",
+      "evidence": "Can an export, debug log or support session still expose worker-facing frames?",
+      "reuse": "Individual worker tracking",
+      "example": {
+        "form": "raw",
+        "route": "edge",
+        "days": 1
+      }
+    },
+    "lidar": {
+      "name": "LiDAR zones",
+      "type": "Spatial data",
+      "icon": "lidar",
+      "purpose": "Recognize when a defined clearance zone is occupied.",
+      "context": "Zone, sensor position and event time",
+      "output": "Zone alert",
+      "raw": {
+        "name": "Spatial point cloud",
+        "sample": "Cell perimeter · successive distance scans",
+        "visible": "Distances, movement paths and the geometry of the cell.",
+        "inference": "Repeated scans can reconstruct the layout and recurring travel routes."
+      },
+      "minimum": {
+        "name": "Zone entry event",
+        "sample": "Zone B · entry recorded",
+        "visible": "An entry into a named zone.",
+        "inference": "Event timing can reveal traffic density and operating hours."
+      },
+      "owner": "Cell safety engineer",
+      "safeguard": "Generate the zone event locally and omit coordinates and trajectories from any proposed transfer.",
+      "evidence": "Can diagnostics or backups reconstruct the original point cloud?",
+      "reuse": "Reconstructing worker trajectories",
+      "example": {
+        "form": "minimum",
+        "route": "edge",
+        "days": 1
+      }
+    },
+    "vibration": {
+      "name": "Vibration telemetry",
+      "type": "Time series",
+      "icon": "vibration",
+      "purpose": "Flag changes in spindle condition for maintenance review.",
+      "context": "Spindle ID, sample time and operating mode",
+      "output": "Condition flag",
+      "raw": {
+        "name": "Spindle waveform",
+        "sample": "Spindle A · timestamped vibration samples",
+        "visible": "The vibration trace across a machine cycle.",
+        "inference": "Frequency and timing patterns can disclose operating speeds and proprietary process behavior."
+      },
+      "minimum": {
+        "name": "Health feature",
+        "sample": "Spindle A · vibration trend elevated",
+        "visible": "A feature summarizing a change in equipment condition.",
+        "inference": "A health trend can still reveal downtime or a change in production load."
+      },
+      "owner": "Maintenance lead",
+      "safeguard": "Calculate the feature near the spindle and restrict access to the original waveform.",
+      "evidence": "Which raw samples, features and diagnostics would the service retain?",
+      "reuse": "Profiling production methods",
+      "example": {
+        "form": "minimum",
+        "route": "cloud",
+        "days": 7
+      }
+    },
+    "notes": {
+      "name": "Maintenance notes",
+      "type": "Text",
+      "icon": "notes",
+      "purpose": "Identify fault categories relevant to the inspection equipment.",
+      "context": "Machine ID, shift and work-order reference",
+      "output": "Fault category",
+      "raw": {
+        "name": "Full work-order note",
+        "sample": "Work order · technician name · supplier part · fault narrative",
+        "visible": "Names, supplier details and the circumstances of a failure.",
+        "inference": "A rare fault or part reference can identify a supplier or a person."
+      },
+      "minimum": {
+        "name": "Redacted fault summary",
+        "sample": "Inspection cell · feed fault · adjustment requested",
+        "visible": "The fault category and the maintenance action needed.",
+        "inference": "An unusual combination of fault and shift can still identify a work order."
+      },
+      "owner": "Maintenance supervisor",
+      "safeguard": "Review the redaction and restrict the original work order to authorized maintenance staff.",
+      "evidence": "Can support staff or prompt logs retrieve the unredacted note?",
+      "reuse": "Personnel performance assessment",
+      "example": {
+        "form": "minimum",
+        "route": "restricted",
+        "days": 3
+      }
+    },
+    "defects": {
+      "name": "Defect images",
+      "type": "Still image",
+      "icon": "defects",
+      "purpose": "Assess a component surface for a possible defect.",
+      "context": "Batch, line and capture time",
+      "output": "Inspection finding",
+      "raw": {
+        "name": "Original defect image",
+        "sample": "Component image · batch ID · line · timestamp",
+        "visible": "Product features and quality information tied to a production run.",
+        "inference": "Image sequences can disclose defect rates, throughput or product design."
+      },
+      "minimum": {
+        "name": "Cropped defect region",
+        "sample": "Surface crop · inspection reference",
+        "visible": "The surface region needed to assess the suspected defect.",
+        "inference": "A distinctive crop or linked batch reference can still identify the product."
+      },
+      "owner": "Quality lead",
+      "safeguard": "Crop to the inspection region and remove unnecessary batch, line and time metadata.",
+      "evidence": "Where do crops and support copies reside, who can export them, and how is deletion verified?",
+      "reuse": "Product reuse outside the inspection purpose",
+      "example": {
+        "form": "minimum",
+        "route": "cloud",
+        "days": 2
+      }
+    }
+  },
+  "routes": {
+    "edge": {
+      "name": "Edge-only",
+      "help": "Keep this representation inside the factory.",
+      "destination": "Factory edge",
+      "gate": "Local controls to verify",
+      "movement": "No outbound transfer is proposed. Any future outbound event needs its own decision.",
+      "copies": "Local inputs, outputs, device logs and maintenance backups.",
+      "control": "Check local access, outbound diagnostics and deletion from the device."
+    },
+    "cloud": {
+      "name": "Controlled cloud",
+      "help": "Propose a named remote processing path.",
+      "destination": "Proposed cloud service",
+      "gate": "Transfer held",
+      "movement": "The selected representation would leave for a named service only after the purpose and controls are verified.",
+      "copies": "Potential model inputs, outputs, service logs, support copies and backups.",
+      "control": "Request the destination, residency, access roles, permitted use and deletion evidence for secondary copies."
+    },
+    "restricted": {
+      "name": "Restricted",
+      "help": "Require additional review before use.",
+      "destination": "Location unresolved",
+      "gate": "Additional review",
+      "movement": "Hold use and movement until a reviewer defines the recipient, location and restrictions.",
+      "copies": "Source records and existing support copies need an inventory.",
+      "control": "Name a reviewer and specify redaction, isolation or role-based access."
+    },
+    "prohibited": {
+      "name": "Prohibited",
+      "help": "Block this use or movement for the stated purpose.",
+      "destination": "No permitted destination",
+      "gate": "Use blocked",
+      "movement": "The proposed workflow may neither use nor transfer this representation for the stated purpose.",
+      "copies": "Previously captured records may still exist outside this proposed workflow.",
+      "control": "Verify the block on integrations, exports and support access. Check existing copies separately."
+    }
+  }
+}

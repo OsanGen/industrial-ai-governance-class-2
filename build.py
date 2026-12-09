@@ -106,7 +106,7 @@ def body_html(block, group, items, shapes):
     return "\n".join(lines)
 
 
-def slide_html(screen, assets, demo):
+def slide_html(screen, assets):
     sid = screen["slide_id"]
     items = {t["element_id"]: t for t in screen["text_elements"]}
     groups = {g["element_id"]: g for g in screen["body_groups"]}
@@ -131,11 +131,6 @@ def slide_html(screen, assets, demo):
         parts.append(f'<img class="placed scene" id="{image["motion_target_id"]}" '
                      f'style="{place(bounds(image))}" src="assets/{escape(image["path"])}" '
                      f'width="{asset["width_px"]}" height="{asset["height_px"]}" alt="{escape(asset["alt"])}">')
-    if sid == demo["from_slide"]:
-        label = escape(demo["static_fallback"]["visible_label"])
-        parts.append('<button type="button" id="launch-factory" class="factory-launch" hidden>'
-                     '<span aria-hidden="true">▷</span> Launch demo</button>')
-        parts.append(f'<noscript><p class="static-demo">{label}</p></noscript>')
     for name in ["decision", "source"]:
         item = items[f"{sid}__{name}"]
         parts.append(text_node(item, "p", "placed " + name, place(bounds(item))))
@@ -143,7 +138,7 @@ def slide_html(screen, assets, demo):
     return "\n".join(parts)
 
 
-def diagram_html(screen, read, assets):
+def diagram_svg(screen, read, assets, inline=False):
     sid = screen["slide_id"]
     ref = screen["illustration"]
     root = ET.fromstring(read(ref["editable_reference_path"]))
@@ -165,8 +160,88 @@ def diagram_html(screen, read, assets):
             node.set("preserveAspectRatio", "xMidYMid meet")
         if (kind == "polyline" or "stroke-dasharray" in node.attrib) and node.get("stroke") == "#B9C3CC":
             node.set("stroke", "#5A626D")
-    return (f'<template id="diagram-{sid}">\n' +
-            ET.tostring(root, encoding="unicode") + "\n</template>")
+    if inline:
+        for node in root.iter():
+            if node.get("id"):
+                node.set("id", "inline-" + node.get("id"))
+        root.set("aria-labelledby", " ".join("inline-" + name for name in root.get("aria-labelledby").split()))
+    return ET.tostring(root, encoding="unicode")
+
+
+def reference_table(headers, rows):
+    head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+    body = []
+    for name, *values in rows:
+        cells = "".join(f'<td data-label="{escape(h)}">{escape(v)}</td>' for h, v in zip(headers[1:], values))
+        body.append(f'<tr><th scope="row">{escape(name)}</th>{cells}</tr>')
+    return f'<table class="factory-matrix"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
+
+
+def factory_articles(case, questions, diagrams, machine):
+    streams = list(case["streams"].values())
+    routes = case["routes"]
+    camera = case["streams"]["camera"]
+    matrix = []
+    retention = []
+    routing = []
+    for stream in streams:
+        example = stream["example"]
+        route = routes[example["route"]]
+        record = stream[example["form"]]["name"]
+        days = example["days"]
+        window = f"{days} day" if days == 1 else f"{days} days"
+        matrix.append((stream["name"], record, route["name"], window, route["gate"]))
+        retention.append((stream["name"], window, str(example["days"] * 24), route["copies"], route["control"]))
+        routing.append((stream["name"], record, route["name"], route["movement"]))
+
+    readouts = [
+        (f'<img class="factory-machine static-machine" src="assets/{escape(machine["path"])}" '
+         f'width="{machine["width_px"]}" height="{machine["height_px"]}" alt="{escape(machine["alt"])}">' +
+         reference_table(["Stream", "Purpose", "Captured input", "Context"],
+                         [(s["name"], s["purpose"], s["raw"]["name"], s["context"]) for s in streams])),
+        reference_table(["Stream", "Original record", "Direct exposure", "Minimum data", "Remaining inference"],
+                        [(s["name"], s["raw"]["name"], s["raw"]["visible"], s["minimum"]["name"],
+                          s["minimum"]["inference"]) for s in streams]),
+        reference_table(["Stream", "Selected record", "Boundary", "Movement"], routing),
+        reference_table(["Stream", "Window", "Samples per store", "Copies", "Control"], retention),
+        (reference_table(["Stream", "Representation", "Boundary", "Modeled window", "Gate"], matrix) +
+         f'<h3>Camera evidence for group review</h3><p>{escape(camera["safeguard"])} {escape(camera["evidence"])}</p>'),
+    ]
+    articles = []
+    for n, step in enumerate(case["steps"]):
+        sid, tab = step["id"], escape(step["tab"])
+        extra = ""
+        if n in diagrams:
+            caption, svg = diagrams[n]
+            prompts = ('<ul class="observation-list">' + "".join(f"<li>{escape(q)}</li>" for q in questions)
+                       + "</ul>") if n == 0 else ""
+            extra = f'<section class="case-diagram"><h2>{caption}</h2>{prompts}{svg}</section>'
+        articles.append(f'''<article id="{sid}" class="factory-step" data-step="{n + 1}" data-short="{tab}" aria-labelledby="{sid}-title">
+  <div class="factory-page"><header class="factory-intro"><p>Meridian Precision Works <span>Fictional case · {tab} · {n + 1} of 5</span></p>
+  <h1 id="{sid}-title" tabindex="-1">{escape(step["title"])}</h1><p class="factory-brief">{escape(step["brief"])}</p></header>
+  <div class="example-story"><strong>Worked example</strong><p>{escape(step["story"])}</p></div>
+  <div class="factory-slot"></div><div class="factory-static">{readouts[n]}</div>{extra}</div>
+</article>''')
+    return articles
+
+
+def reading_navigation(pages, ids, closing_target):
+    def bar(previous, following, closing=False):
+        controls = []
+        for label, target in (("Previous", previous), ("Next", following)):
+            controls.append(f'<a href="#{target}">{label}</a>' if target else f'<span aria-disabled="true">{label}</span>')
+        variant = " closing-nav" if closing else ""
+        return f'<nav class="reading-nav{variant}" aria-label="Presentation controls">{"".join(controls)}</nav>'
+
+    result = []
+    route = [*ids, "closing-assignment"]
+    for i, html in enumerate(pages):
+        nav = bar(ids[i - 1] if i else None, route[i + 1])
+        if ids[i] == closing_target:
+            nav += '<span id="closing-assignment" class="closing-anchor" aria-hidden="true"></span>'
+            nav += bar(ids[-1], None, closing=True)
+        result.append(html.removesuffix("</article>") + nav + "</article>")
+    return "\n".join(result)
 
 
 def embedded_fonts():
@@ -205,15 +280,30 @@ def build(source):
 
         demo = contract["handoffs"]["visual_demo"]
         activity = contract["handoffs"]["activity"]
+        case = json.loads((ROOT / "factory-case.json").read_text(encoding="utf-8"))
         demo_screen = next(s for s in screens if s["slide_id"] == demo["from_slide"])
+        return_screen = next(s for s in screens if s["slide_id"] == demo["return_slide"])
         questions = next(b["items"] for b in demo_screen["copy"]["body_blocks"] if b["kind"] == "bullets")
+        machine = assets[demo_screen["illustration"]["placements"][0]["path"]]
+        diagrams = {0: ("What to observe", diagram_svg(demo_screen, read, assets, inline=True)),
+                    2: ("Compare the two routes", diagram_svg(return_screen, read, assets, inline=True))}
+        pages = []
+        ids = []
         options = []
         for name, subset in [("Lesson 1 carryover", screens[:3]), ("Lesson 2", screens[3:])]:
             options.append(f'<optgroup label="{name}">')
             for screen in subset:
+                pages.append(slide_html(screen, assets))
+                ids.append(screen["slide_id"])
                 short = screen["curriculum_number"] or screen["slide_id"].split("-")[-1]
                 options.append(f'<option value="{screen["slide_id"]}">{short} · {escape(screen["title"])}</option>')
+                if screen is demo_screen:
+                    pages.extend(factory_articles(case, questions, diagrams, machine))
+                    for step in case["steps"]:
+                        ids.append(step["id"])
+                        options.append(f'<option value="{step["id"]}">Factory · {escape(step["tab"])}</option>')
             options.append("</optgroup>")
+        options.append('<option value="closing">Closing · Assignment reminder</option>')
         config = {
             "demoFrom": demo["from_slide"], "demoReturn": demo["return_slide"],
             "activityScreens": activity["from_slides"], "rounds": activity["round_minutes"],
@@ -222,11 +312,12 @@ def build(source):
         }
         replacements = {
             "FONT_RULES": embedded_fonts(),
-            "SLIDES": "\n".join(slide_html(s, assets, demo) for s in screens),
+            "SLIDES": reading_navigation(pages, ids, activity["closing_target"]),
             "OPTIONS": "\n".join(options),
-            "DIAGRAMS": "\n".join(diagram_html(s, read, assets) for s in screens),
-            "FALLBACK_LABEL": escape(demo["static_fallback"]["visible_label"]),
-            "QUESTIONS": "\n".join(f"<li>{escape(q)}</li>" for q in questions),
+            "DIAGRAMS": "\n".join(f'<template id="diagram-{s["slide_id"]}">{diagram_svg(s, read, assets)}</template>'
+                                  for s in screens),
+            "CASE": json.dumps({"streams": case["streams"], "routes": case["routes"], "machine": machine["path"]},
+                               ensure_ascii=False).replace("<", "\\u003c"),
             "CONFIG": json.dumps(config).replace("<", "\\u003c"),
         }
     result = (ROOT / "player.template.html").read_text(encoding="utf-8")

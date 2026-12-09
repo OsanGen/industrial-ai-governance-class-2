@@ -9,24 +9,36 @@
   const deck = byId("deck");
   const dialog = byId("figure-dialog");
   const small = matchMedia("(max-width: 760px)");
-  const [roles, activity] = config.activityScreens;
+  const menu = byId("tools");
+  if (!menu) {
+    // A previously cached entrypoint may request the current script.
+    if (location.protocol.startsWith("http")) {
+      const url = new URL(location.href);
+      if (!url.searchParams.has("player")) {
+        url.searchParams.set("player", "sequence-1");
+        location.replace(url);
+      }
+    }
+    return;
+  }
+  const [roles] = config.activityScreens;
   const totalMinutes = config.rounds.reduce((sum, minutes) => sum + minutes, 0);
   const clockKey = config.run + ".activityDeadline";
-  // Explicit tab stops also expose buttons under macOS WebKit's standard keyboard settings.
-  for (const control of document.querySelectorAll("button, select")) control.tabIndex = 0;
+  const pages = Array.from(deck.children).filter(el => el.matches("article"));
+  const sequence = [...pages, byId(config.closingTarget)];
+  const firstDemo = pages.find(page => page.classList.contains("factory-step"));
+  const last = sequence.length - 1;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const factory = window.createFactoryDemo?.();
+  for (const control of document.querySelectorAll("button, select, summary")) control.tabIndex = 0;
   let current = slides[0];
+  let position = -1;
+  let rendered = -1;
+  let flight = null;
   let cueIndex = -1;
   let cues = [];
-  let reviewStep = null;
   let deadline = 0;
   let clockInterval;
-  let toolsTimeout;
-  const factoryView = byId("factory-demo");
-  const launchFactory = byId("launch-factory");
-  const matrixButton = byId("revisit-matrix");
-  const factory = factoryView && window.createFactoryDemo?.(go, config);
-  const matrixSlides = [config.demoReturn, ...config.activityScreens];
-  if (launchFactory) launchFactory.hidden = !factory;
 
   // The deadline survives slide revisits and reloads in this tab.
   try { deadline = Number(sessionStorage.getItem(clockKey)) || 0; } catch { /* Private file views can disable storage. */ }
@@ -64,7 +76,7 @@
   }
 
   function fitDeck() {
-    if (small.matches || !workspace.clientWidth) return;
+    if (small.matches || root.classList.contains("in-factory") || !workspace.clientWidth) return;
     const css = getComputedStyle(workspace);
     const width = workspace.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
     const height = workspace.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
@@ -103,111 +115,90 @@
     advanceCue();
   }
 
-  function show(slide, focus) {
+  function paint(index, focus, direction) {
+    const focused = document.activeElement;
+    const keepButton = focused === byId("next") || focused === byId("previous");
+    if (dialog.open) dialog.close();
+    menu.open = false;
     clearCues();
-    current = slide;
-    const index = slides.indexOf(current);
-    for (const page of slides) page.hidden = page !== current;
-    cues = JSON.parse(current.dataset.cues);
+    current.classList.remove("enter-next", "enter-previous", "machine-arrival");
+    current = sequence[index];
+    const demo = current.classList.contains("factory-step");
+    const closing = index === last;
+    root.classList.toggle("in-factory", demo);
+    for (const page of pages) page.hidden = page !== current;
+    cues = JSON.parse(current.dataset.cues || "[]");
     clearCues();
+    if (demo) factory?.setStep(current);
+    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo;
     const title = current.querySelector("h1");
     document.title = title.textContent + " · Class 2";
-    byId("jump").value = current.id;
-    byId("position-label").textContent = current.dataset.short;
-    byId("position-count").textContent = (index + 1) + " / " + slides.length;
+    byId("jump").value = closing ? "closing" : current.id;
+    byId("position-label").textContent = closing ? "Closing · Slide 6" :
+      demo ? "Factory · " + current.dataset.short : current.dataset.short;
+    byId("position-count").textContent = (index + 1) + " / " + sequence.length;
     byId("previous").disabled = index === 0;
-    byId("next-label").textContent = current.id === config.demoFrom ? (factory ? "Launch demo" : "Review scenario") :
-      current.id === activity ? "Return to slide 6" : "Next slide";
-    if (matrixButton) {
-      matrixButton.hidden = !factory || !matrixSlides.includes(current.id);
-      matrixButton.textContent = factory?.reviewed ? "Review matrix" : "Open demo";
-    }
-    showPacing(index);
+    byId("next").disabled = closing;
+    showPacing(slides.indexOf(current));
     workspace.scrollTop = 0;
-    if (focus) title.focus({preventScroll: true});
+    fitDeck();
+    if (direction) current.classList.add(direction > 0 ? "enter-next" : "enter-previous");
+    if (focus && (!keepButton || focused.disabled)) title.focus({preventScroll: true});
+    byId("announcement").textContent = title.textContent + ". Screen " + (index + 1) + " of " + sequence.length + ".";
+    rendered = index;
   }
 
-  function go(id, state = null) {
-    const demoStep = factory?.ids.includes(id);
-    if (!demoStep && !slides.some(slide => slide.id === id)) return;
-    if (location.hash !== "#" + id) history.pushState(demoStep ? state : null, "", "#" + id);
-    syncLocation();
+  function display(index, focus = true) {
+    if (index === position) return;
+    const previous = rendered;
+    position = index;
+    const interrupted = flight !== null;
+    if (flight) {
+      flight.skipTransition();
+      flight = null;
+    }
+    const direction = previous < 0 || reducedMotion.matches ? 0 : Math.sign(index - previous);
+    const from = sequence[previous]?.id, to = sequence[index].id;
+    const machinePair = (from === config.demoFrom && to === firstDemo.id) || (from === firstDemo.id && to === config.demoFrom);
+    if (direction && machinePair && !interrupted && typeof document.startViewTransition === "function") {
+      try {
+        const transition = document.startViewTransition(() => {
+          if (flight !== transition) return;
+          paint(index, focus, 0);
+          current.classList.add("machine-arrival");
+        });
+        flight = transition;
+        transition.finished.finally(() => { if (flight === transition) flight = null; }).catch(() => {});
+        return;
+      } catch { /* If this document cannot start a native transition, use its regular entry animation. */ }
+    }
+    paint(index, focus, direction);
+  }
+
+  function go(index) {
+    if (!Number.isInteger(index) || index < 0 || index > last || index === position) return;
+    history.pushState(index === last ? {closing: true} : null, "", "#" + sequence[index].id);
+    display(index);
   }
 
   function syncLocation(focus = true) {
-    if (dialog.open) dialog.close();
     const id = location.hash.slice(1);
-    const demoStep = Boolean(factory?.ids.includes(id));
-    root.classList.toggle("in-factory", demoStep);
-    if (factoryView) factoryView.hidden = !demoStep;
-    if (demoStep) {
-      clearInterval(clockInterval);
-      factory.setStep(id, history.state?.factoryOrigin, focus);
-      return;
-    }
-    if (!factory && /^VDM-L02-S0[1-5]$/.test(id)) {
-      history.replaceState(null, "", "#" + config.demoFrom);
-      show(byId(config.demoFrom), focus);
-      openFigure(0);
-      return;
-    }
-    const match = slides.find(slide => slide.id === id);
-    show(match || slides[0], focus);
-    fitDeck();
+    const closing = id === "closing-assignment" || (history.state?.closing && id === config.closingTarget);
+    const index = closing ? last : pages.findIndex(page => page.id === id);
+    display(Math.max(0, index), focus);
   }
 
-  function openFigure(step = null) {
-    reviewStep = step;
-    const review = step !== null;
-    const id = review && step === 1 ? config.demoReturn : current.id;
-    const figure = byId("diagram-" + id).content.cloneNode(true);
+  function openFigure() {
+    menu.open = false;
+    const figure = byId("diagram-" + current.id).content.cloneNode(true);
     byId("figure").replaceChildren(figure);
-    byId("figure-title").textContent = review ? byId("fallback-label").content.textContent : current.querySelector("h1").textContent;
-    byId("figure-context").textContent = review
-      ? (step === 0 ? "Slide 15 · Factory data streams" : "Slide 15 · Compare the two routes")
-      : current.dataset.short + " · Teaching diagram";
-    byId("review-controls").hidden = !review;
-    byId("observations").hidden = !review;
-    byId("review-next").querySelector("span").textContent = step === 0 ? "Compare routes" : "Continue to slide 16";
-    byId("review-back").querySelector("span").textContent = step === 0 ? "Slide 15" : "Data streams";
+    byId("figure-title").textContent = current.querySelector("h1").textContent;
+    byId("figure-context").textContent = current.dataset.short + " · Teaching diagram";
     byId("figure-viewport").classList.remove("actual-size");
     byId("figure-viewport").scrollTo(0, 0);
     byId("zoom-figure").setAttribute("aria-pressed", "false");
     byId("zoom-figure").querySelector("span").textContent = "Actual size";
     if (!dialog.open) dialog.showModal();
-    if (review) byId("announcement").textContent = byId("figure-context").textContent;
-  }
-
-  function startFactory() {
-    if (factory) go(factory.ids[0], {factoryOrigin: config.demoFrom});
-    else openFigure(0);
-  }
-
-  function forward() {
-    if (current.id === config.demoFrom) return startFactory();
-    if (current.id === activity) return go(config.closingTarget);
-    go(slides[slides.indexOf(current) + 1]?.id);
-  }
-
-  function backward() {
-    go(slides[slides.indexOf(current) - 1]?.id);
-  }
-
-  function reviewForward() {
-    if (reviewStep === 0) openFigure(1);
-    else go(config.demoReturn);
-  }
-
-  function reviewBackward() {
-    if (reviewStep === 1) openFigure(0);
-    else dialog.close();
-  }
-
-  function showTools() {
-    if (!root.classList.contains("presenting")) return;
-    root.classList.add("tools-visible");
-    clearTimeout(toolsTimeout);
-    toolsTimeout = setTimeout(() => root.classList.remove("tools-visible"), 1400);
   }
 
   function presentationMode(on) {
@@ -216,7 +207,6 @@
     byId("full").setAttribute("aria-label", label);
     byId("full").title = label + " (F)";
     fitDeck();
-    showTools();
   }
 
   async function toggleFull() {
@@ -228,19 +218,17 @@
     presentationMode(true);
   }
 
-  byId("jump").addEventListener("change", event => go(event.target.value));
-  byId("next").addEventListener("click", forward);
-  launchFactory?.addEventListener("click", startFactory);
-  matrixButton?.addEventListener("click", () =>
-    go(factory.reviewed ? factory.ids.at(-1) : factory.ids[0], {factoryOrigin: current.id}));
-  byId("previous").addEventListener("click", backward);
+  byId("jump").addEventListener("change", event => {
+    const value = event.target.value;
+    go(value === "closing" ? last : pages.findIndex(page => page.id === value));
+  });
+  byId("next").addEventListener("click", () => go(position + 1));
+  byId("previous").addEventListener("click", () => go(position - 1));
   byId("cue").addEventListener("click", advanceCue);
   byId("replay").addEventListener("click", replay);
   byId("diagram").addEventListener("click", () => openFigure());
-  byId("full").addEventListener("click", toggleFull);
+  byId("full").addEventListener("click", () => { menu.open = false; toggleFull(); });
   byId("close-figure").addEventListener("click", () => dialog.close());
-  byId("review-next").addEventListener("click", reviewForward);
-  byId("review-back").addEventListener("click", reviewBackward);
   byId("zoom-figure").addEventListener("click", event => {
     const zoom = byId("figure-viewport").classList.toggle("actual-size");
     event.currentTarget.setAttribute("aria-pressed", String(zoom));
@@ -252,41 +240,40 @@
     showPacing(slides.indexOf(current));
   });
   document.addEventListener("fullscreenchange", () => presentationMode(Boolean(document.fullscreenElement)));
-  document.addEventListener("pointermove", showTools);
+  document.addEventListener("click", event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  window.addEventListener("popstate", () => syncLocation());
   window.addEventListener("hashchange", () => syncLocation());
   document.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.defaultPrevented) return;
     const key = event.key.toLowerCase();
-    if (root.classList.contains("in-factory") && key === "escape") {
-      factory.exit();
-    } else if (event.target.matches("select, input, textarea, [contenteditable=true]")) return;
-    else if (root.classList.contains("in-factory")) {
-      if (["arrowright", "pagedown"].includes(key)) factory.move(1);
-      else if (["arrowleft", "pageup"].includes(key)) factory.move(-1);
-      else if (key === "f") toggleFull();
-      else return;
-    } else if (dialog.open) {
-      if (key === "d") dialog.close();
-      else if (reviewStep !== null && ["arrowright", "pagedown"].includes(key)) reviewForward();
-      else if (reviewStep !== null && ["arrowleft", "pageup"].includes(key)) reviewBackward();
-      else return;
-    } else {
-      if (key === " " && event.target.closest("button")) return;
-      switch (key) {
-        case "arrowright": case "pagedown": forward(); break;
-        case "arrowleft": case "pageup": backward(); break;
-        case "c": case " ": advanceCue(); break;
-        case "r": replay(); break;
-        case "d": openFigure(); break;
-        case "f": toggleFull(); break;
-        case "home": go(slides[0].id); break;
-        case "end": go(slides.at(-1).id); break;
-        case "escape":
-          if (root.classList.contains("presenting") && !document.fullscreenElement) presentationMode(false);
-          else clearCues();
-          break;
-        default: return;
-      }
+    if (dialog.open) {
+      if (key === "d") { event.preventDefault(); dialog.close(); }
+      return;
+    }
+    if (key === "escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+      return;
+    }
+    if (event.target.matches("select, input, textarea, [contenteditable=true]")) return;
+    if (key === " " && event.target.closest("button, summary, a")) return;
+    const demo = current.classList.contains("factory-step");
+    switch (key) {
+      case "arrowright": case "pagedown": go(position + 1); break;
+      case "arrowleft": case "pageup": go(position - 1); break;
+      case "home": go(0); break;
+      case "end": go(last); break;
+      case "f": toggleFull(); break;
+      case "c": case " ": if (demo) return; advanceCue(); break;
+      case "r": if (demo) return; replay(); break;
+      case "d": if (demo) return; openFigure(); break;
+      case "escape":
+        if (root.classList.contains("presenting") && !document.fullscreenElement) presentationMode(false);
+        else clearCues();
+        break;
+      default: return;
     }
     event.preventDefault();
   });
