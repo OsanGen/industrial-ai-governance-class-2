@@ -55,6 +55,11 @@ class AuthoringTest(unittest.TestCase):
         self.assertEqual(before.keys(), after.keys())
         self.assertEqual([name for name in before if before[name] != after[name]], [b"deck.css"])
 
+    def test_factory_artwork_required_before_build(self):
+        (self.root / "assets/meridian/layers.webp").unlink()
+        self.assertIn("Missing factory artwork: assets/meridian/layers.webp", self.run_build(expected=1))
+        self.assertFalse(self.index.exists())
+
     def test_slide_and_case_edits_reach_all_reading_modes(self):
         slide = self.root / "lesson/slides/SLD-L02-15.html"
         slide.write_text(slide.read_text().replace("What Leaves the Factory?", "An updated heading")

@@ -1,6 +1,6 @@
 # Class 2 · Industrial AI Governance
 
-The deck opens with **Data Boundaries in Industrial AI** and an illustrated agenda, followed by the r004 lesson. Open the rebuilt presentation in a browser with the folder contents together. [Local presentation](index.html) · [Published course site](https://osangen.github.io/industrial-ai-governance-class-2/)
+The deck opens with **Data Boundaries in Industrial AI** and an illustrated agenda, followed by a guided tour of Meridian Precision Works. Open the rebuilt presentation in a browser with the folder contents together. [Local presentation](index.html) · [Published course site](https://osangen.github.io/industrial-ai-governance-class-2/)
 
 The page-by-page guide records the displayed text, visuals, timing and motion for all 63 stops, including the interactive factory variants. [Page-by-page README](PAGE_BY_PAGE_README.md)
 
@@ -24,7 +24,7 @@ The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy
 
 The cover asks **What would you let leave this factory?** A camera frames a worker, then the raw video and a proposed occupancy alert stop at the same boundary. The sequence plays once in about 4.5 seconds and holds for discussion. **Next** pulls back in 1.16 seconds to reveal the inspection cell at station 03 of the agenda. An outline follows the four station numbers in order and returns to the first one. With reduced motion, both opening pages appear complete immediately. Neither page advances automatically.
 
-The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The four OSAN factory miniatures, three lesson illustrations, editable diagrams, sample artwork and fonts load from the checkout.
+The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The four agenda scenes and 18 additional OSAN illustrations load from the checkout along with the original lesson artwork, diagrams and fonts. The factory demo uses the same physical objects as the teaching pages. Record samples, control states, numbers and evidence prompts remain editable.
 
 ## Speaker Notes
 
@@ -72,6 +72,7 @@ A checkout contains the full editable lesson. Start with the stable slide ID fro
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |
+| Factory scenes and 3D objects | [Meridian illustrations](assets/meridian), [image registry](authoring/miniatures.py) and [teaching visuals](authoring/visuals.py). The layer diagram frames each plate independently. Keep the five plates aligned with their labels when replacing its artwork. |
 | Shared specimen and workflow illustrations | [Artwork](lesson/artwork.svg). The build embeds the editable symbols for the teaching pages and factory demo. |
 | Slide order, sections, pacing, or the closing destination | [Lesson manifest](lesson/manifest.json) |
 | Learner handout content and release identity | The four Markdown sources in [lesson/handouts](lesson/handouts) and their reviewed hashes in the lesson manifest. Rebuild to generate [handouts](handouts). |
@@ -86,7 +87,7 @@ python3 build.py
 python3 build.py --check
 ```
 
-The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It verifies the exact learner-release hashes before generating their HTML. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection image. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
+The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It verifies the exact learner-release hashes before generating their HTML. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection description. The observation page and the factory workbench share the opening’s inspection cell. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
 
 GitHub Pages serves the files committed and pushed to `main`. Include the source edits, rebuilt [index.html](index.html) and generated handouts in an authorized release. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken source references. [Browser checks](QA.md#repeat-the-browser-checks)
 

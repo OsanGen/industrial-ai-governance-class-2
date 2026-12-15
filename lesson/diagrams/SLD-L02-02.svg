@@ -2,24 +2,30 @@
 <title id="SLD-L02-02-figure-title">New worked inspection case while the company case continues</title>
 <desc id="SLD-L02-02-figure-desc">A fictional inspection machine is paired with five candidate information streams: production camera feeds, LiDAR zones, vibration telemetry, maintenance notes and defect images. Company teams retain their existing use case.</desc>
 <rect id="SLD-L02-02-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<text id="SLD-L02-02-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">A new worked inspection example</tspan></text>
-<text id="SLD-L02-02-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">Quality and worker awareness at the fictional Meridian Precision Works.</tspan></text>
-<rect id="SLD-L02-02-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#D9EDF7" stroke="none" stroke-width="2" />
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
+<text id="SLD-L02-02-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">A new worked inspection example</tspan></text>
+<text id="SLD-L02-02-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">Quality and worker awareness at the fictional Meridian Precision Works.</tspan></text>
+<rect id="SLD-L02-02-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#DCEFFD" stroke="none" stroke-width="2" />
 <image id="SLD-L02-02-raster-005" href="../../assets/spc_l02_20261208_r001__stk_002_l02_inspection.png" x="108" y="226" width="525" height="350" preserveAspectRatio="xMidYMid meet" />
-<rect id="SLD-L02-02-shape-006" x="705" y="190" width="467" height="65" rx="10" fill="#D9EDF7" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-02-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="219.0">Production camera feeds</tspan></text>
-<text id="SLD-L02-02-text-008" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="242.0">Images of the inspection scene</tspan></text>
-<rect id="SLD-L02-02-shape-009" x="705" y="268" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-02-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="297.0">LiDAR zones</tspan></text>
-<text id="SLD-L02-02-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="320.0">Spatial and zone observations</tspan></text>
-<rect id="SLD-L02-02-shape-012" x="705" y="346" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-02-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="375.0">Vibration telemetry</tspan></text>
-<text id="SLD-L02-02-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="398.0">Equipment signals</tspan></text>
-<rect id="SLD-L02-02-shape-015" x="705" y="424" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-02-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="453.0">Maintenance notes</tspan></text>
-<text id="SLD-L02-02-text-017" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="476.0">Text and operating context</tspan></text>
-<rect id="SLD-L02-02-shape-018" x="705" y="502" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-02-text-019" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="531.0">Defect images</tspan></text>
-<text id="SLD-L02-02-text-020" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="554.0">Examples associated with quality</tspan></text>
-<text id="SLD-L02-02-text-021" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Teaching example: inspection. Company assignment: continue the use case selected in Lesson 1.</tspan></text>
+<rect id="SLD-L02-02-shape-006" x="705" y="190" width="467" height="65" rx="10" fill="#DCEFFD" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-02-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="219.0">Production camera feeds</tspan></text>
+<text id="SLD-L02-02-text-008" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="242.0">Images of the inspection scene</tspan></text>
+<rect id="SLD-L02-02-shape-009" x="705" y="268" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-02-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="297.0">LiDAR zones</tspan></text>
+<text id="SLD-L02-02-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="320.0">Spatial and zone observations</tspan></text>
+<rect id="SLD-L02-02-shape-012" x="705" y="346" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-02-text-013" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="375.0">Vibration telemetry</tspan></text>
+<text id="SLD-L02-02-text-014" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="398.0">Equipment signals</tspan></text>
+<rect id="SLD-L02-02-shape-015" x="705" y="424" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-02-text-016" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="453.0">Maintenance notes</tspan></text>
+<text id="SLD-L02-02-text-017" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="476.0">Text and operating context</tspan></text>
+<rect id="SLD-L02-02-shape-018" x="705" y="502" width="467" height="65" rx="10" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-02-text-019" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="700" text-anchor="start"><tspan x="725" y="531.0">Defect images</tspan></text>
+<text id="SLD-L02-02-text-020" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="725" y="554.0">Examples associated with quality</tspan></text>
+<text id="SLD-L02-02-text-021" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Teaching example: inspection. Company assignment: continue the use case selected in Lesson 1.</tspan></text>
 </svg>

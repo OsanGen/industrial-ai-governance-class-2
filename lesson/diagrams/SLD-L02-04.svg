@@ -1,67 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-04-figure-title SLD-L02-04-figure-desc"><title id="SLD-L02-04-figure-title">Data relationships: raw, derived, context, output and log</title><desc id="SLD-L02-04-figure-desc">Raw information flows to derived information and then output. Context attaches above the middle of the path. A log branches below the output. A count and time/location combined may reveal sensitive operating information.</desc>
 <rect id="SLD-L02-04-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
 <g id="SLD-L02-04-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SLD-L02-04-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<g id="SLD-L02-04-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="30" font-weight="700">
 <text x="56" y="69.9" text-anchor="start">One data path, with supporting branches</text>
 </g>
-<g id="SLD-L02-04-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<g id="SLD-L02-04-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400">
 <text x="56" y="105.67" text-anchor="start">Context and logs are not extra stages in a five-step chain.</text>
 </g>
-<rect id="SLD-L02-04-shape-004" x="80" y="280" width="286" height="140" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-04-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<rect id="SLD-L02-04-shape-004" x="80" y="280" width="286" height="140" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-04-text-005" fill="#20242B" font-family="Inter, sans-serif" font-size="28" font-weight="700">
 <text x="100" y="324.04" text-anchor="start">Raw</text>
 </g>
-<g id="SLD-L02-04-text-006" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-04-text-006" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="100" y="364.61999999999995" text-anchor="start">Original capture</text>
 </g>
-<rect id="SLD-L02-04-shape-007" x="500" y="280" width="286" height="140" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-04-text-008" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<rect id="SLD-L02-04-shape-007" x="500" y="280" width="286" height="140" rx="16" fill="#DCEFFD" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-04-text-008" fill="#20242B" font-family="Inter, sans-serif" font-size="28" font-weight="700">
 <text x="520" y="324.04" text-anchor="start">Derived</text>
 </g>
-<g id="SLD-L02-04-text-009" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-04-text-009" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="520" y="364.61999999999995" text-anchor="start">Features or</text>
 <text x="520" y="391.4599999999999" text-anchor="start">summaries</text>
 </g>
-<rect id="SLD-L02-04-shape-010" x="920" y="280" width="286" height="140" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-04-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="28" font-weight="700">
+<rect id="SLD-L02-04-shape-010" x="920" y="280" width="286" height="140" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-04-text-011" fill="#20242B" font-family="Inter, sans-serif" font-size="28" font-weight="700">
 <text x="940" y="324.04" text-anchor="start">Output</text>
 </g>
-<g id="SLD-L02-04-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-04-text-012" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="940" y="364.61999999999995" text-anchor="start">Result used by people</text>
 </g>
-<polyline id="SLD-L02-04-connector-013" points="380,350 486,350" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-04-arrowhead-014" points="486,350 477.22417438109625,354.79425538604204 477.22417438109625,345.20574461395796" fill="#24252A" />
-<polyline id="SLD-L02-04-connector-015" points="800,350 906,350" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-04-arrowhead-016" points="906,350 897.2241743810963,354.79425538604204 897.2241743810963,345.20574461395796" fill="#24252A" />
-<rect id="SLD-L02-04-shape-017" x="500" y="122" width="286" height="112" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-04-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<polyline id="SLD-L02-04-connector-013" points="380,350 486,350" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-04-arrowhead-014" points="486,350 477.22417438109625,354.79425538604204 477.22417438109625,345.20574461395796" fill="#20242B" />
+<polyline id="SLD-L02-04-connector-015" points="800,350 906,350" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-04-arrowhead-016" points="906,350 897.2241743810963,354.79425538604204 897.2241743810963,345.20574461395796" fill="#20242B" />
+<rect id="SLD-L02-04-shape-017" x="500" y="122" width="286" height="112" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-04-text-018" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700">
 <text x="520" y="162.32" text-anchor="start">Context</text>
 </g>
-<g id="SLD-L02-04-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<g id="SLD-L02-04-text-019" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400">
 <text x="520" y="199.74" text-anchor="start">Purpose and conditions</text>
 </g>
-<polyline id="SLD-L02-04-connector-020" points="643,244 643,267" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-04-arrowhead-021" points="643,267 638.205744613958,258.22417438109625 647.794255386042,258.22417438109625" fill="#24252A" />
-<rect id="SLD-L02-04-shape-022" x="710" y="504" width="374" height="112" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-04-text-023" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700">
+<polyline id="SLD-L02-04-connector-020" points="643,244 643,267" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-04-arrowhead-021" points="643,267 638.205744613958,258.22417438109625 647.794255386042,258.22417438109625" fill="#20242B" />
+<rect id="SLD-L02-04-shape-022" x="710" y="504" width="374" height="112" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-04-text-023" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700">
 <text x="730" y="544.32" text-anchor="start">Log</text>
 </g>
-<g id="SLD-L02-04-text-024" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400">
+<g id="SLD-L02-04-text-024" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400">
 <text x="730" y="581.74" text-anchor="start">Record of processing/use</text>
 </g>
-<polyline id="SLD-L02-04-connector-025" points="1063,432 1063,468 897,468 897,490" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-04-arrowhead-026" points="897,490 892.205744613958,481.22417438109625 901.794255386042,481.22417438109625" fill="#24252A" />
-<g id="SLD-L02-04-text-027" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<polyline id="SLD-L02-04-connector-025" points="1063,432 1063,468 897,468 897,490" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-04-arrowhead-026" points="897,490 892.205744613958,481.22417438109625 901.794255386042,481.22417438109625" fill="#20242B" />
+<g id="SLD-L02-04-text-027" fill="#525D6B" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">Derived information, outputs, context and logs can retain or reveal sensitive meaning.</text>
 </g>
-<g id="SLD-L02-04-inference" transform="translate(82 467)" font-family="Inter, sans-serif" fill="#24252A" font-weight="650">
-  <rect width="185" height="45" rx="4" fill="#FFFFFF" stroke="#24252A" stroke-width="1.5"/>
-  <rect x="203" width="230" height="45" rx="4" fill="#FFFFFF" stroke="#24252A" stroke-width="1.5"/>
+<g id="SLD-L02-04-inference" transform="translate(82 467)" font-family="Inter, sans-serif" fill="#20242B" font-weight="650">
+  <rect width="185" height="45" rx="4" fill="#FFFFFF" stroke="#20242B" stroke-width="1.5"/>
+  <rect x="203" width="230" height="45" rx="4" fill="#FFFFFF" stroke="#20242B" stroke-width="1.5"/>
   <text x="92" y="28" text-anchor="middle" font-size="17">Count</text>
   <text x="318" y="28" text-anchor="middle" font-size="17">Time + location</text>
-  <path d="M92 45V60H318V45M205 60V72" fill="none" stroke="#24252A" stroke-width="1.5"/>
+  <path d="M92 45V60H318V45M205 60V72" fill="none" stroke="#20242B" stroke-width="1.5"/>
   <text x="205" y="94" text-anchor="middle" font-size="16">may reveal</text>
-  <rect x="99" y="104" width="212" height="36" rx="4" fill="#D9EDF7"/>
+  <rect x="99" y="104" width="212" height="36" rx="4" fill="#DCEFFD"/>
   <text x="205" y="128" text-anchor="middle" font-size="17">Sensitive inference</text>
 </g>
 </g></svg>

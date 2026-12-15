@@ -3,14 +3,16 @@
 from html import escape
 
 from .lesson import valid_page_id
+from .miniatures import miniature
 
 
-def reference_table(headers, rows):
+def reference_table(headers, rows, streams):
     head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
     body = []
-    for name, *values in rows:
+    for stream, (name, *values) in zip(streams, rows):
         cells = "".join(f'<td data-label="{escape(h)}">{escape(v)}</td>' for h, v in zip(headers[1:], values))
-        body.append(f'<tr><th scope="row">{escape(name)}</th>{cells}</tr>')
+        thumbnail = miniature(stream["icon"], "stream-model")
+        body.append(f'<tr><th scope="row">{thumbnail}{escape(name)}</th>{cells}</tr>')
     return f'<table class="factory-matrix"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
 
 
@@ -31,18 +33,17 @@ def factory_articles(case, questions, diagrams, machine):
         retention.append((stream["name"], window, str(example["days"] * 24), route["copies"], route["control"]))
         routing.append((stream["name"], record, route["name"], route["movement"]))
 
-    cell_image = (f'<img class="factory-machine static-machine" src="assets/{escape(machine["path"])}" '
-                  f'width="{machine["width_px"]}" height="{machine["height_px"]}" alt="{escape(machine["alt"])}">')
+    cell_image = miniature("inspection", "factory-machine static-machine", alt=machine["alt"])
     cells = [(s["name"], s["purpose"], s["raw"]["name"], s["context"]) for s in streams]
     exposure = [(s["name"], s["raw"]["name"], s["raw"]["visible"], s["minimum"]["name"], s["minimum"]["inference"])
                 for s in streams]
     evidence = f'<h3>Camera evidence for group review</h3><p>{escape(camera["safeguard"])} {escape(camera["evidence"])}</p>'
     readouts = {
-        "cell": cell_image + reference_table(["Stream", "Purpose", "Captured input", "Context"], cells),
-        "exposure": reference_table(["Stream", "Original record", "Direct exposure", "Minimum data", "Remaining inference"], exposure),
-        "routing": reference_table(["Stream", "Selected record", "Boundary", "Movement"], routing),
-        "retention": reference_table(["Stream", "Window", "Samples per store", "Copies", "Control"], retention),
-        "matrix": reference_table(["Stream", "Representation", "Boundary", "Modeled window", "Gate"], matrix) + evidence,
+        "cell": cell_image + reference_table(["Stream", "Purpose", "Captured input", "Context"], cells, streams),
+        "exposure": reference_table(["Stream", "Original record", "Direct exposure", "Minimum data", "Remaining inference"], exposure, streams),
+        "routing": reference_table(["Stream", "Selected record", "Boundary", "Movement"], routing, streams),
+        "retention": reference_table(["Stream", "Window", "Samples per store", "Copies", "Control"], retention, streams),
+        "matrix": reference_table(["Stream", "Representation", "Boundary", "Modeled window", "Gate"], matrix, streams) + evidence,
     }
     articles = {}
     for n, step in enumerate(case["steps"]):
@@ -56,8 +57,8 @@ def factory_articles(case, questions, diagrams, machine):
                        + "</ul>") if view == "cell" else ""
             extra = f'<section class="case-diagram"><h2>{caption}</h2>{prompts}{svg}</section>'
         articles[sid] = f'''<article id="{sid}" class="factory-step" data-step="{n + 1}" data-view="{view}" data-short="{tab}" aria-labelledby="{sid}-title">
-  <div class="factory-page"><header class="factory-intro"><p>Meridian Precision Works <span>Fictional case · {tab} · {n + 1} of {len(case["steps"])}</span></p>
-  <h1 id="{sid}-title" tabindex="-1">{escape(step["title"])}</h1><p class="factory-brief">{escape(step["brief"])}</p></header>
+  <div class="factory-page"><p class="factory-origin"><span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Meridian Precision Works <span class="case-progress">Fictional case · {tab} · {n + 1} of {len(case["steps"])}</span></p>
+  <header class="factory-intro"><h1 id="{sid}-title" tabindex="-1">{escape(step["title"])}</h1><p class="factory-brief">{escape(step["brief"])}</p></header>
   <div class="example-story"><strong>Worked example</strong><p>{escape(step["story"])}</p></div>
   <div class="factory-slot"></div><div class="factory-static">{readouts[view]}</div>{extra}</div>
 </article>'''

@@ -1,77 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-12-figure-title SLD-L02-12-figure-desc"><title id="SLD-L02-12-figure-title">Five control questions before a data path advances</title><desc id="SLD-L02-12-figure-desc">Five equally sized control cards ask about access, retention, deletion, permitted use and ownership. The labels are requirements. Verify evidence for deletion and permitted reuse, with an accountable owner responsible for verification and changes.</desc>
 <rect id="SLD-L02-12-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
 <g id="SLD-L02-12-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SLD-L02-12-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<g id="SLD-L02-12-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="30" font-weight="700">
 <text x="56" y="69.9" text-anchor="start">Tie each control to a concrete decision</text>
 </g>
-<rect id="SLD-L02-12-shape-003" x="58" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<circle id="SLD-L02-12-circle-004" cx="172" cy="242" r="34" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<g id="SLD-L02-12-text-005" fill="#24252A" font-family="Inter, sans-serif" font-size="27" font-weight="700">
+<rect id="SLD-L02-12-shape-003" x="58" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<circle id="SLD-L02-12-circle-004" cx="172" cy="242" r="34" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<g id="SLD-L02-12-text-005" fill="#20242B" font-family="Inter, sans-serif" font-size="27" font-weight="700">
 <text x="172.0" y="247.11" text-anchor="middle">1</text>
 </g>
-<g id="SLD-L02-12-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<g id="SLD-L02-12-text-006" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="172.0" y="343.25" text-anchor="middle">Access</text>
 </g>
-<g id="SLD-L02-12-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<g id="SLD-L02-12-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="400">
 <text x="172.0" y="411.53" text-anchor="middle">Who can see or</text>
 <text x="172.0" y="437.15" text-anchor="middle">change it?</text>
 </g>
-<rect id="SLD-L02-12-shape-008" x="304" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<circle id="SLD-L02-12-circle-009" cx="418" cy="242" r="34" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<g id="SLD-L02-12-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="27" font-weight="700">
+<rect id="SLD-L02-12-shape-008" x="304" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<circle id="SLD-L02-12-circle-009" cx="418" cy="242" r="34" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<g id="SLD-L02-12-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="27" font-weight="700">
 <text x="418.0" y="247.11" text-anchor="middle">2</text>
 </g>
-<g id="SLD-L02-12-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<g id="SLD-L02-12-text-011" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="418.0" y="343.25" text-anchor="middle">Retention</text>
 </g>
-<g id="SLD-L02-12-text-012" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<g id="SLD-L02-12-text-012" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="400">
 <text x="418.0" y="411.53" text-anchor="middle">How long may it</text>
 <text x="418.0" y="437.15" text-anchor="middle">remain?</text>
 </g>
-<rect id="SLD-L02-12-shape-013" x="550" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<circle id="SLD-L02-12-circle-014" cx="664" cy="242" r="34" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<g id="SLD-L02-12-text-015" fill="#24252A" font-family="Inter, sans-serif" font-size="27" font-weight="700">
+<rect id="SLD-L02-12-shape-013" x="550" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<circle id="SLD-L02-12-circle-014" cx="664" cy="242" r="34" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<g id="SLD-L02-12-text-015" fill="#20242B" font-family="Inter, sans-serif" font-size="27" font-weight="700">
 <text x="664.0" y="247.11" text-anchor="middle">3</text>
 </g>
-<g id="SLD-L02-12-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<g id="SLD-L02-12-text-016" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="664.0" y="343.25" text-anchor="middle">Deletion</text>
 </g>
-<g id="SLD-L02-12-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<g id="SLD-L02-12-text-017" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="400">
 <text x="664.0" y="411.53" text-anchor="middle">What removal is</text>
 <text x="664.0" y="437.15" text-anchor="middle">evidenced?</text>
 </g>
-<rect id="SLD-L02-12-shape-018" x="796" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<circle id="SLD-L02-12-circle-019" cx="910" cy="242" r="34" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<g id="SLD-L02-12-text-020" fill="#24252A" font-family="Inter, sans-serif" font-size="27" font-weight="700">
+<rect id="SLD-L02-12-shape-018" x="796" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<circle id="SLD-L02-12-circle-019" cx="910" cy="242" r="34" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<g id="SLD-L02-12-text-020" fill="#20242B" font-family="Inter, sans-serif" font-size="27" font-weight="700">
 <text x="910.0" y="247.11" text-anchor="middle">4</text>
 </g>
-<g id="SLD-L02-12-text-021" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<g id="SLD-L02-12-text-021" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="910.0" y="343.25" text-anchor="middle">Use</text>
 </g>
-<g id="SLD-L02-12-text-022" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<g id="SLD-L02-12-text-022" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="400">
 <text x="910.0" y="411.53" text-anchor="middle">What purpose is</text>
 <text x="910.0" y="437.15" text-anchor="middle">allowed?</text>
 </g>
-<rect id="SLD-L02-12-shape-023" x="1042" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<circle id="SLD-L02-12-circle-024" cx="1156" cy="242" r="34" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<g id="SLD-L02-12-text-025" fill="#24252A" font-family="Inter, sans-serif" font-size="27" font-weight="700">
+<rect id="SLD-L02-12-shape-023" x="1042" y="180" width="228" height="350" rx="20" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<circle id="SLD-L02-12-circle-024" cx="1156" cy="242" r="34" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<g id="SLD-L02-12-text-025" fill="#20242B" font-family="Inter, sans-serif" font-size="27" font-weight="700">
 <text x="1156.0" y="247.11" text-anchor="middle">5</text>
 </g>
-<g id="SLD-L02-12-text-026" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<g id="SLD-L02-12-text-026" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="1156.0" y="343.25" text-anchor="middle">Owner</text>
 </g>
-<g id="SLD-L02-12-text-027" fill="#24252A" font-family="Inter, sans-serif" font-size="21" font-weight="400">
+<g id="SLD-L02-12-text-027" fill="#20242B" font-family="Inter, sans-serif" font-size="21" font-weight="400">
 <text x="1156.0" y="411.53" text-anchor="middle">Who answers for</text>
 <text x="1156.0" y="437.15" text-anchor="middle">the boundary?</text>
 </g>
-<g id="SLD-L02-12-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<g id="SLD-L02-12-text-028" fill="#525D6B" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">Control requirements are not evidence that the controls are implemented.</text>
 </g>
-<g id="SLD-L02-12-evidence-role" font-family="Inter, sans-serif" fill="#24252A">
-  <rect x="62" y="558" width="344" height="55" rx="4" fill="#D9EDF7"/>
+<g id="SLD-L02-12-evidence-role" font-family="Inter, sans-serif" fill="#20242B">
+  <rect x="62" y="558" width="344" height="55" rx="4" fill="#DCEFFD"/>
   <text x="80" y="592" font-size="21" font-weight="700">Verify deletion and reuse controls</text>
   <text x="498" y="594" font-size="19">verifies controls and handles changes</text>
-  <path d="M469 608H899" stroke="#24252A" stroke-dasharray="4 5"/>
+  <path d="M469 608H899" stroke="#20242B" stroke-dasharray="4 5"/>
   <text x="938" y="592" font-size="22" font-weight="700">Accountable owner</text>
 </g>
 </g></svg>

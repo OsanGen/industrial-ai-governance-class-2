@@ -4,7 +4,7 @@ This guide describes the 63-stop Class 2 build. Next and Previous follow the unt
 
 Each page entry gives its exact visible text, its main visual, its motion and any timing label. The factory entries also include the alternate text exposed by the stream, representation, route and retention controls. Their initial views assume a fresh browser session with the camera selected and all five example rows intact.
 
-Desktop teaching pages use a white canvas, charcoal text, Sora headings, Inter body text and blue, yellow or pink pastel accents. Teaching text usually sits on the left and the explanatory visual on the right. On phones these areas stack vertically, and Next/Previous stay below the scrolling content. [Teaching-page overview](qa/slide-overview.jpg)
+Desktop teaching pages use a white canvas, charcoal text, Sora headings, Inter body text and the four OSAN station colors. Blue marks the carryover, mint the data boundary, yellow the factory walkthrough and pink the group challenge and closing return. Teaching text usually sits on the left and the explanatory visual on the right. On phones these areas stack vertically, and Next/Previous stay below the scrolling content. [Teaching-page overview](qa/slide-overview.jpg)
 
 The common header reads “Industrial AI Governance” and “Class 2”, with Slides and Tools. Speaker Notes opens the instructor’s separate hosted viewer from the desktop header or the phone’s Tools menu. On teaching pages, Tools contains Learner handout, Diagram, the current cue label, Replay cues and Presentation view. During the factory demo, Tools offers Learner handout and Presentation view. The footer shows the chapter or factory-stage label, the presentation-stop counter, Previous and Next. Diagram opens the complete editable diagram for the current source chapter. Each page link opens the corresponding stop on the live presentation.
 
@@ -182,7 +182,7 @@ The pacing label reads “3 min”.
 
 ### Visual shown
 
-A worker in workwear and a low-profile autonomous mobile robot are drawn in three-quarter view on white. The worker’s vest and robot’s load deck share a pale yellow accent. Their labels sit beneath them and the context caption runs across the bottom. The native drawing carries the lettering reproduced in the on-screen text above.
+A worker and a loaded mobile robot share Intersection X. Both are labeled beneath the model. No traffic route is drawn.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -217,7 +217,7 @@ The pacing label reads “3 min”.
 
 ### Visual shown
 
-Synthetic input documents, an offline laptop and an initial triage record are arranged from top to bottom. The arrows connect their workflow and the labels describe the offline limits. The native drawing carries the lettering reproduced in the on-screen text above.
+An offline laptop sits beside a stack of documents. The screen shows the mobile robot. Arrows link the synthetic inputs, read-only study and initial triage record below.
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -250,7 +250,7 @@ The pacing label reads “7 min”.
 
 ### Visual shown
 
-A ruled worksheet headed “Governance Triage Record” uses a pastel tab and a restrained offset edge. The fields read “Purpose + actor”, “Capability”, “Authority + boundary”, “Facts + unknowns”, “GTL + exact stop”, “Review + prohibited action”.
+A tabbed folder marks the “Governance Triage Record” worksheet. The fields read “Purpose + actor”, “Capability”, “Authority + boundary”, “Facts + unknowns”, “GTL + exact stop”, “Review + prohibited action”.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -351,7 +351,7 @@ The pacing label reads “5 min”.
 
 ### Visual shown
 
-The illustrated steps run top to bottom and use arrows to show sequence. They read “Importable route package → Supervisor review → Approval click → LIVE fleet manager”. The final step has a dashed edge marking the proposed handoff to the live fleet manager.
+An operator and a mobile robot appear above the proposed handoff. Arrows lead from the importable route package through supervisor review and an approval click. A dashed outline marks the live fleet manager.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -394,7 +394,7 @@ The pacing label reads “7 min”.
 
 ### Visual shown
 
-A ruled worksheet headed “Initial + revised record” uses a pastel tab and a restrained offset edge. Blank initial lines sit alongside the revised record with its named fields. The fields read “Authority + causal path”, “GTL + exact stop”, “Prohibited next action”, “Review + evidence”, “Bounded executive sentence”.
+A tabbed folder marks the “Initial + revised record” worksheet. Blank lines for the initial decision sit beside the revised fields.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -429,7 +429,7 @@ The pacing label reads “3 min”.
 
 ### Visual shown
 
-A large “60” stands above the four report parts in reading order.
+A stopwatch shows “60” above the four report parts in reading order.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -466,7 +466,7 @@ The pacing label reads “3 min”.
 
 ### Visual shown
 
-The four exact consequence definitions form the main visual on the right. Low, Medium, High and Critical are reference rows with charcoal left edges.
+The worker and robot return beside the four consequence definitions. Low, Medium, High and Critical each have a pastel label.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -496,7 +496,7 @@ The pacing label reads “2 min”.
 
 ### Visual shown
 
-A large white response card has a charcoal border and a pink top edge. It holds the independent exit sentence and its three blank spaces.
+A tabbed folder sits above the independent exit sentence and its three blanks.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -529,7 +529,7 @@ Slide 1 · 1/2 · `SLD-L02-01`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-Definitions for multimodal data, telemetry and edge processing sit beside the carryover text. Each has a left rule and a pale background.
+Stacked data layers, a motor sensor and an edge computer illustrate the definitions of multimodal data, telemetry and edge processing.
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -562,7 +562,7 @@ Slide 1 · 2/2 · `SLD-L02-01-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-The illustrated steps run top to bottom and use arrows to show sequence. They read “Use → Move + access → Keep + reuse → Remove”.
+A camera and local server sit above four linked steps. The sequence runs from “Use” through “Move + access” and “Keep + reuse” to “Remove”.
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -597,7 +597,7 @@ Slide 2 · 1/2 · `SLD-L02-02`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The inspection machine anchors five separate specimen rows. Each row has a small depiction of its input, from a camera frame and LiDAR points through the vibration trace, maintenance note and component image. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+A technician monitors a robotic gear inspection cell. Five labeled miniatures below show the camera, LiDAR sensor, vibration sensor, maintenance notes and defect images. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -626,7 +626,7 @@ Slide 2 · 2/2 · `SLD-L02-02-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-A ruled worksheet headed “Your company case” uses a pastel tab and a restrained offset edge. The fields read “Use-case identity”, “Assessed configuration”, “Retained reasoning”.
+A tabbed folder marks the “Your company case” worksheet. The fields read “Use-case identity”, “Assessed configuration”, “Retained reasoning”.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -657,7 +657,7 @@ Slide 3 · 1/3 · `SLD-L02-03`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The two specimen cards pair a camera frame with a LiDAR point cloud of the same illustrative scene. Each is a separate input. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Separate camera and LiDAR models sit beneath the inspection cell. Each represents a distinct stream. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -686,7 +686,7 @@ Slide 3 · 2/3 · `SLD-L02-03-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-An illustrative manufactured component used for a defect-image assessment. A waveform, a maintenance note and a component specimen sit in three independent labeled cards. [Illustration file](assets/spc_l02_20261208_r001__stk_004_l02_component.png)
+Two technicians inspect a gear at a workbench. Three samples below represent vibration, a maintenance note and a defect image. [Illustration file](assets/meridian/bench.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -716,7 +716,7 @@ Slide 3 · 3/3 · `SLD-L02-03-p03`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-The illustrated steps run left to right and use arrows to show sequence. They read “Equipment → Measurements + status → Boundary decision”.
+A motor-mounted sensor and a waveform illustrate the path from equipment to measurements and status, then to the boundary decision.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -758,9 +758,9 @@ Slide 4 · 1/3 · `SLD-L02-04`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-Five ruled specimen rows pair Raw, Derived, Context, Output and Log with their examples and small depictions. The accent highlights “Raw”, “Derived”.
+Five separated layers line up with the record types and examples. The first two labels, Raw and Derived, are highlighted.
 
-The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. The record sheets arrive in a short stagger. Reduced motion makes the movement and emphasis instantaneous.
+The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. On forward entry the five plates separate over 700 ms. Their labels appear in sequence. Reduced motion makes the movement and emphasis instantaneous.
 
 <a id="page-21"></a>
 
@@ -797,9 +797,9 @@ Slide 4 · 2/3 · `SLD-L02-04-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-Five ruled specimen rows pair Raw, Derived, Context, Output and Log with their examples and small depictions. The accent highlights “Context”, “Output”, “Log”.
+Five separated layers line up with the record types and examples. The last three labels, Context, Output and Log, are highlighted.
 
-The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. The record sheets arrive in a short stagger. Reduced motion makes the movement and emphasis instantaneous.
+The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. The five labels appear in sequence, with the emphasis moving to the final three layers. Reduced motion makes the movement and emphasis instantaneous.
 
 <a id="page-22"></a>
 
@@ -828,7 +828,7 @@ Slide 4 · 3/3 · `SLD-L02-04-p03`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-“Count” and “Time + location” converge through “may reveal” to “Sensitive inference”.
+A tally represents “Count”. A clock and map pin represent “Time + location”. Their lines meet at “may reveal” above “Sensitive inference”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -858,7 +858,7 @@ Slide 5 · 1/3 · `SLD-L02-05`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. Two independent options share one visual area. **Edge-only.** The record stays inside its local boundary. **Controlled cloud.** A control gate precedes a dashed remote proposal. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Two independent options sit below the gear inspection cell. **Edge-only.** The record stays inside its local boundary. **Controlled cloud.** A control gate precedes a dashed remote proposal. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -886,7 +886,7 @@ Slide 5 · 2/3 · `SLD-L02-05-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. Two independent options share one visual area. **Restricted.** A separate review marker shows the hold before use. **Prohibited.** The line ends at a stop marker. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Two independent options sit below the gear inspection cell. **Restricted.** A separate review marker shows the hold before use. **Prohibited.** The line ends at a stop marker. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -916,7 +916,7 @@ Slide 5 · 3/3 · `SLD-L02-05-p03`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-A ruled record lays out “Boundary category”, “Processing location”, “Permitted recipient” as separate fields.
+Separate illustrations mark “Boundary category”, “Processing location” and “Permitted recipient”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -946,7 +946,7 @@ Slide 6 · 1/2 · `SLD-L02-06`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-The illustrated steps run top to bottom and use arrows to show sequence. They read “Governance Triage Record → Company Risk Lane Map → Telemetry Triage Matrix”.
+A laptop and record files sit above three linked steps. Arrows lead from the Governance Triage Record to the Company Risk Lane Map and then to the Telemetry Triage Matrix.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -983,7 +983,7 @@ Slide 6 · 2/2 · `SLD-L02-06-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-A ruled worksheet headed “Telemetry triage” uses a pastel tab and a restrained offset edge. The fields read “Scope + authority”, “Consequence + rationale”, “Safeguard + owner”, “Gate + reassessment trigger”, “GTL + exact stop”, “Evidence + unknowns”.
+A tabbed folder marks the “Telemetry triage” worksheet. The fields read “Scope + authority”, “Consequence + rationale”, “Safeguard + owner”, “Gate + reassessment trigger”, “GTL + exact stop”, “Evidence + unknowns”.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1013,7 +1013,7 @@ Slide 7 · 1/2 · `SLD-L02-07`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The origin is “Local”. A solid charcoal boundary separates it from the gate card, which reads “Inspect before upload”. The gate identifies “External AI service”. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+A yellow boundary separates the local inspection cell from the proposed external AI service. A padlock marks “Inspect before upload”. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1045,7 +1045,7 @@ Slide 7 · 2/2 · `SLD-L02-07-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-Text and token rectangles occupy the capacity area. A separate gate card carries “Permission + retention”.
+A striped barrier stands in front of a server. Below it, token blocks illustrate capacity, and a separate gate marks “Permission + retention”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1077,7 +1077,7 @@ Slide 8 · 1/3 · `SLD-L02-08`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. Camera and LiDAR raw specimens sit opposite their smaller event representations. A local processing device separates the two columns. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Below the inspection cell, camera and LiDAR samples sit opposite smaller event representations. A local processing device separates the columns. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1105,7 +1105,7 @@ Slide 8 · 2/3 · `SLD-L02-08-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-A waveform and a note sit opposite a feature and a redacted version. A gate below identifies the approved destination requirement.
+A maintenance clipboard sits above the comparison. A waveform and note face a compact feature and redacted note. A gate marks the approved destination requirement.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1135,7 +1135,7 @@ Slide 8 · 3/3 · `SLD-L02-08-p03`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-An illustrative manufactured component used for a defect-image assessment. Four blue corner brackets mark a region on the contained component illustration. Beneath it, the sequence reads “Component image → Necessary crop → Minimum context”, with “Necessary crop” in charcoal. [Illustration file](assets/spc_l02_20261208_r001__stk_004_l02_component.png)
+Blue crop brackets frame part of a machined gear. The highlighted “Necessary crop” sits between “Component image” and “Minimum context”. [Illustration file](assets/meridian/defects.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1164,7 +1164,7 @@ Slide 9 · 1/2 · `SLD-L02-09`. [Open live page](https://osangen.github.io/indus
 
 ### Visual shown
 
-The illustrated steps run left to right and use arrows to show sequence. They read “Capture → Local preprocessing → Model input → Output”.
+A camera and edge computer sit above the path from capture through local preprocessing and model input to output.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1198,7 +1198,7 @@ Slide 9 · 2/2 · `SLD-L02-09-p02`. [Open live page](https://osangen.github.io/i
 
 ### Visual shown
 
-A ruled worksheet headed “Telemetry triage” uses a pastel tab and a restrained offset edge. The fields read “Necessary data”, “Permitted use”, “Copies + duration”, “Accountable owner”.
+A tabbed folder marks the “Telemetry triage” worksheet. The fields read “Necessary data”, “Permitted use”, “Copies + duration”, “Accountable owner”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1230,7 +1230,7 @@ Slide 10 · 1/2 · `SLD-L02-10`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-The illustrated steps run left to right and use arrows to show sequence. They read “Application → Main model path → Output”. A dashed branch adds “Integrations”, “Debug + analytics”, “Support + remote access”.
+A cutaway shows the connections beneath the camera and local server. The main path reads “Application → Main model path → Output”. A dashed branch adds “Integrations”, “Debug + analytics”, “Support + remote access”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1269,7 +1269,7 @@ Slide 10 · 2/2 · `SLD-L02-10-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-The main path reads “Source → Permission → Destination” with a dashed segment past the gate. Two gated secondary exit cards sit below the stop rule.
+Beneath the cutaway, the main path reads “Source → Permission → Destination” with a dashed segment past the gate. Two gated secondary exit cards sit below the stop rule.
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1300,7 +1300,7 @@ Slide 11 · 1/2 · `SLD-L02-11`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-Two people examine an industrial case together. The illustrated steps run left to right and use arrows to show sequence. They read “Permitted input → Minimization → Approved destination”. [Illustration file](assets/spc_l02_20261208_r001__stk_003_shared_review.png)
+Two reviewers examine a gear inspection on screen. The illustrated steps run left to right and use arrows to show sequence. They read “Permitted input → Minimization → Approved destination”. [Illustration file](assets/opening/osan-review.webp)
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1329,7 +1329,7 @@ Slide 11 · 2/2 · `SLD-L02-11-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-Two people examine an industrial case together. “Usable fallback” sits under “Local”. A dotted responsibility link labeled “handles exceptions” relates the work to the “Exception owner” callout. [Illustration file](assets/spc_l02_20261208_r001__stk_003_shared_review.png)
+Two reviewers examine a gear inspection on screen. “Usable fallback” sits under “Local”. A dotted responsibility link labeled “handles exceptions” relates the work to the “Exception owner” callout. [Illustration file](assets/opening/osan-review.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1359,7 +1359,7 @@ Slide 12 · 1/3 · `SLD-L02-12`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-A ruled worksheet headed “Telemetry triage” uses a pastel tab and a restrained offset edge. The fields read “Who can access?”, “What persists?”, “For how long?”.
+A storage unit and clock mark the “Telemetry triage” worksheet. The fields read “Who can access?”, “What persists?”, “For how long?”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1389,7 +1389,7 @@ Slide 12 · 2/3 · `SLD-L02-12-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-“Verify the controls” sits under “Deletion + reuse”. A dotted responsibility link labeled “verifies controls and handles changes” relates the work to the “Accountable owner” callout.
+Two reviewers examine the inspection on screen. “Verify the controls” sits under “Deletion + reuse”. A dotted responsibility link labeled “verifies controls and handles changes” relates the work to the “Accountable owner” callout.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1419,7 +1419,7 @@ Slide 12 · 3/3 · `SLD-L02-12-p03`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-A ruled record lays out “Storage + logs”, “Support + residency”, “Retention + deletion” as separate fields.
+Separate illustrations mark “Storage + logs”, “Support + residency” and “Retention + deletion”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1454,7 +1454,7 @@ Slide 13 · 1/3 · `SLD-L02-13`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-An illustrative manufactured component used for a defect-image assessment. Four blue corner brackets mark a region on the contained component illustration. Beneath it, the sequence reads “Component image → Necessary crop → Minimum context”, with “Necessary crop” in charcoal. [Illustration file](assets/spc_l02_20261208_r001__stk_004_l02_component.png)
+Blue crop brackets frame part of a machined gear. The highlighted “Necessary crop” sits between “Component image” and “Minimum context”. [Illustration file](assets/meridian/defects.webp)
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1486,7 +1486,7 @@ Slide 13 · 2/3 · `SLD-L02-13-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-An illustrative manufactured component used for a defect-image assessment. The origin is “Local”. A solid charcoal boundary separates it from the gate card, which reads “Transfer held”. The gate identifies “Destination unresolved”. [Illustration file](assets/spc_l02_20261208_r001__stk_004_l02_component.png)
+A yellow boundary separates the local gear image from a closed padlock. The labels read “Transfer held” and “Destination unresolved”. [Illustration file](assets/meridian/defects.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1518,7 +1518,7 @@ Slide 13 · 3/3 · `SLD-L02-13-p03`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-An illustrative manufactured component used for a defect-image assessment. The origin is “Local”. A solid charcoal boundary separates it from the gate card, which reads “Hold pending verification”. The gate lists “Access · retention · deletion”, “Evidence”, “Accountable owner”. [Illustration file](assets/spc_l02_20261208_r001__stk_004_l02_component.png)
+The gear stays on the local side of the yellow boundary. A padlock marks the hold pending verification of access, retention, deletion, evidence and accountable ownership. [Illustration file](assets/meridian/defects.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1548,7 +1548,7 @@ Slide 14 · 1/2 · `SLD-L02-14`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-A ruled record lays out “Purpose”, “Exposure”, “Movement”, “Consequence” as separate fields.
+Separate illustrations mark “Purpose”, “Exposure”, “Movement” and “Consequence”.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1611,7 +1611,7 @@ Slide 15 · 1/2 · `SLD-L02-15`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The inspection machine anchors five separate specimen rows. Each row has a small depiction of its input, from a camera frame and LiDAR points through the vibration trace, maintenance note and component image. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+A technician monitors a robotic gear inspection cell. Five labeled miniatures below show the camera, LiDAR sensor, vibration sensor, maintenance notes and defect images. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1639,7 +1639,7 @@ Slide 15 · 2/2 · `SLD-L02-15-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The contained illustration is centered over a blue pastel field. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Blue brackets frame the technician in the inspection camera’s field of view. The same cell appears in the next page’s workbench. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Next carries the inspection machine into the production-cell workbench. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -1697,7 +1697,7 @@ Factory demo · `VDM-L02-S01`. [Open live page](https://osangen.github.io/indust
 
 ### Visual shown
 
-A left sidebar shows five stream buttons with camera, LiDAR, vibration, notes and defect-image icons. The selected production-camera button is highlighted. An inspection-cell illustration sits beside the selected stream’s purpose, captured input and context. Below the workbench, the original observation diagram groups the five streams around the inspection machine.
+Five illustrated stream buttons sit beside the inspection cell. A blue outline follows the selected source, starting with the camera. The readout gives its purpose, captured input and context. The five-stream observation diagram remains below the workbench.
 
 Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 48 and 49 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
@@ -1767,7 +1767,7 @@ Factory demo · `VDM-L02-S02`. [Open live page](https://osangen.github.io/indust
 
 ### Visual shown
 
-The five-stream sidebar stays visible. The selected camera panel contains an illustrated raw/minimum switch, an illustrative-record card, and paired areas for directly visible information and possible inference. Its initial selection is Raw record. The record sample is text displayed inside a bordered card.
+The illustrated switch starts on Raw record. A miniature of the selected source accompanies the sample text. Two panels separate directly visible information from possible inference.
 
 Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 48 and 49 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
@@ -1905,7 +1905,7 @@ Factory demo · `VDM-L02-S03`. [Open live page](https://osangen.github.io/indust
 
 ### Visual shown
 
-The sidebar shows each stream’s current boundary. Four selectable boundary cards sit beside the representation switch. A record-to-destination arrow links Continuous video to Factory edge in the default camera view. Below it, a two-path comparison diagram places the blocked raw-video path beside the bounded candidate whose evidence is pending.
+Four boundary choices sit beside the representation switch. The default arrow links Continuous video to Factory edge. A yellow gate marks a conditional path, and a pink stop blocks a prohibited one. The comparison below shows the blocked raw path and the candidate awaiting evidence.
 
 Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 48 and 49 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
@@ -2005,7 +2005,7 @@ Factory demo · `VDM-L02-S04`. [Open live page](https://osangen.github.io/indust
 
 ### Visual shown
 
-The sidebar shows the proposed route for each stream. The main panel has a 1–30 day slider, a duration readout, a sample-count total and 30 small day bars. The default camera view shows 1 day, 24 sample records per store and one filled bar. A 24-mark grid shows the individual samples in a day. Two adjacent panels describe copies and required controls.
+The sidebar shows the proposed route for each stream. A storage unit and clock sit beside a 1–30 day slider, a duration readout, a sample-count total and 30 small day bars. The default camera view shows 1 day, 24 sample records per store and one filled bar. A 24-mark grid shows the individual samples in a day. Two adjacent panels describe copies and required controls.
 
 Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 48 and 49 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
@@ -2085,7 +2085,7 @@ Factory demo · `VDM-L02-S05`. [Open live page](https://osangen.github.io/indust
 
 ### Visual shown
 
-A five-row, five-column telemetry triage matrix fills the workbench. The stream sidebar is replaced by selectable stream names in the table. Each stream is marked Worked example initially. Production camera is the highlighted row, and its Decision, Risk, Safeguard and Evidence discussion appears beneath the table with a Back to selected row button.
+The five-row matrix replaces the sidebar. Each illustrated stream name selects its row. All rows start as worked examples, with Production camera highlighted. Two reviewers appear beside the selected row’s Decision, Risk, Safeguard and Evidence discussion and the Back to selected row button.
 
 Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 48 and 49 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
@@ -2166,7 +2166,7 @@ Slide 16 · 1/3 · `SLD-L02-16`. [Open live page](https://osangen.github.io/indu
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The origin is “Continuous raw video”. A solid charcoal boundary separates it from the gate card, which reads “Prohibited”. The gate identifies “General external service”. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Blue brackets frame the technician. A yellow boundary and a closed barrier mark the continuous raw video route to the general external service as prohibited. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2196,7 +2196,7 @@ Slide 16 · 2/3 · `SLD-L02-16-p02`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. A camera frame remains in the local group, beside a separate event specimen. The event connects down to “Evidence required” and a dashed box for “Proposed outbound path”. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+Below the camera view, raw video stays local. Only the justified event connects to “Evidence required” and the dashed “Proposed outbound path”. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2226,7 +2226,7 @@ Slide 16 · 3/3 · `SLD-L02-16-p03`. [Open live page](https://osangen.github.io/
 
 ### Visual shown
 
-A ruled worksheet headed “Telemetry triage” uses a pastel tab and a restrained offset edge. The fields read “Access + support copies”, “Retention + deletion”, “Permitted reuse”, “Accountable ownership”.
+A closed padlock marks the “Telemetry triage” worksheet. The fields read “Access + support copies”, “Retention + deletion”, “Permitted reuse”, “Accountable ownership”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2260,7 +2260,7 @@ The pacing area shows “Activity remaining” and the shared live countdown.
 
 ### Visual shown
 
-An enclosed industrial inspection machine with a component, camera and sensors. The inspection machine anchors five separate specimen rows. Each row has a small depiction of its input, from a camera frame and LiDAR points through the vibration trace, maintenance note and component image. [Illustration file](assets/spc_l02_20261208_r001__stk_002_l02_inspection.png)
+A technician monitors a robotic gear inspection cell. Five labeled miniatures below show the camera, LiDAR sensor, vibration sensor, maintenance notes and defect images. [Illustration file](assets/opening/osan-inspection.webp)
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2296,7 +2296,7 @@ The pacing area shows “Activity remaining” and the shared live countdown.
 
 ### Visual shown
 
-Two people examine an industrial case together. The contained illustration is centered over a pink pastel field. [Illustration file](assets/spc_l02_20261208_r001__stk_003_shared_review.png)
+Two reviewers study a screen showing the robotic arm and gear. One points to the inspection while the other holds a tablet. [Illustration file](assets/opening/osan-review.webp)
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2342,7 +2342,7 @@ The pacing area shows “Activity remaining” and the shared live countdown.
 
 ### Visual shown
 
-A large “30” appears above “minutes total”. Six segments are sized to the round lengths and labeled 3, 5, 8, 6, 5 and 3. The visual caption reads “One activity · six rounds”.
+A stopwatch shows “30” above “minutes total”. Six segments are sized to the round lengths and labeled 3, 5, 8, 6, 5 and 3. The visual caption reads “One activity · six rounds”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2377,7 +2377,7 @@ The pacing area shows “Activity remaining” and the shared live countdown.
 
 ### Visual shown
 
-A large “60” stands above the four report parts in reading order. The accent highlights “Decision” and “Risk”.
+A stopwatch shows “60” above the four report parts in reading order. The accent highlights “Decision” and “Risk”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2414,7 +2414,7 @@ The pacing area shows “Activity remaining” and the shared live countdown.
 
 ### Visual shown
 
-A large “60” stands above the four report parts in reading order. The accent highlights “Safeguard” and “Evidence”.
+A stopwatch shows “60” above the four report parts in reading order. The accent highlights “Safeguard” and “Evidence”.
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2446,7 +2446,7 @@ This closing stop repeats page 26.
 
 ### Visual shown
 
-The illustrated steps run top to bottom and use arrows to show sequence. They read “Governance Triage Record → Company Risk Lane Map → Telemetry Triage Matrix”.
+A laptop and record files sit above three linked steps. Arrows lead from the Governance Triage Record to the Company Risk Lane Map and then to the Telemetry Triage Matrix.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
@@ -2485,7 +2485,7 @@ This closing stop repeats page 27.
 
 ### Visual shown
 
-A ruled worksheet headed “Telemetry triage” uses a pastel tab and a restrained offset edge. The fields read “Scope + authority”, “Consequence + rationale”, “Safeguard + owner”, “Gate + reassessment trigger”, “GTL + exact stop”, “Evidence + unknowns”.
+A tabbed folder marks the “Telemetry triage” worksheet. The fields read “Scope + authority”, “Consequence + rationale”, “Safeguard + owner”, “Gate + reassessment trigger”, “GTL + exact stop”, “Evidence + unknowns”.
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 

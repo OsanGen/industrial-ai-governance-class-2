@@ -17,6 +17,7 @@
   const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${graphics[key]}</svg>`;
   const specimen = (key, form) => `<svg class="record-specimen" viewBox="0 0 144 88" aria-hidden="true"
     focusable="false"><use href="#art-${key}${form === "minimum" ? "-minimum" : ""}"></use></svg>`;
+  const miniature = key => `<img class="stream-model" src="assets/meridian/${key}.webp" alt="">`;
   const byId = id => document.getElementById(id);
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const keys = Object.keys(streams);
@@ -72,7 +73,7 @@
     streamList.innerHTML = keys.map(key => {
       const s = streams[key];
       return `<button type="button" id="pick-${key}" data-stream="${key}" tabindex="0">
-        <span class="stream-glyph">${icon(s.icon)}</span><span><b>${s.name}</b><small>${s.type}</small></span></button>`;
+        ${miniature(s.icon)}<span><b>${s.name}</b><small>${s.type}</small></span></button>`;
     }).join("");
 
     function formChoice(choice, illustrated = false) {
@@ -92,7 +93,8 @@
       image.classList.remove("static-machine");
       return `<div class="cell-layout">
         <figure class="cell-figure"><figcaption>Inspection cell</figcaption>
-          ${image.outerHTML}</figure>
+          <div class="cell-scene" data-stream="${s.icon}">
+            ${image.outerHTML}<span class="cell-focus" aria-hidden="true"></span></div></figure>
         <div class="cell-readout">${title(s)}
           <dl class="factory-facts"><dt>Purpose</dt><dd>${s.purpose}</dd>
           <dt>Captured input</dt><dd>${s.raw.name}</dd><dt>Context that travels with it</dt><dd>${s.context}</dd></dl></div></div>`;
@@ -100,8 +102,9 @@
 
     function exposureView(s, choice) {
       const data = s[choice.form];
-      return `<div class="factory-panel-inner">${title(s)}${formChoice(choice, true)}
-        <div class="sample-record"><p>Illustrative record</p><h3>${data.name}</h3><samp>${data.sample}</samp></div>
+      return `<div class="factory-panel-inner">${title(s)}
+        <div class="record-comparison">${formChoice(choice, true)}
+        <div class="sample-record">${miniature(s.icon)}<p>Illustrative record</p><h3>${data.name}</h3><samp>${data.sample}</samp></div></div>
         <div class="fact-pair"><section><h3>Directly visible</h3><p>${data.visible}</p></section>
         <section><h3>Possible inference</h3><p>${data.inference}</p></section></div>
         <p class="factory-footnote"><strong>Possible output.</strong> ${s.output}. Access and support logs can also persist.</p></div>`;
@@ -109,29 +112,39 @@
 
     function routingView(s, choice) {
       const route = routeFor(run.selected);
+      // Use the effective gate, including a rule that overrides a learner proposal.
+      const routeArt = {
+        edge: "opening/osan-edge", cloud: "meridian/gate",
+        restricted: "opening/osan-review", prohibited: "meridian/lock"
+      }[route.code];
       const options = Object.entries(routes).map(([key, r]) =>
         `<label class="route-choice"><input type="radio" id="route-${key}" name="factory-route" value="${key}" ${key === choice.route ? "checked" : ""}>
           <span><b>${r.name}</b><small>${r.help}</small></span></label>`).join("");
       return `<div class="factory-panel-inner"><div class="panel-top">${title(s)}<p class="classification-count">${edits()}</p></div>
         ${formChoice(choice)}<fieldset class="route-options"><legend>Processing boundary</legend><div>${options}</div></fieldset>
         <div class="route-path" data-route="${route.code}">
-        <div><small>Selected record</small><strong>${s[choice.form].name}</strong></div>
+        <div class="route-record">${specimen(run.selected, choice.form)}
+          <div><small>Selected record</small><strong>${s[choice.form].name}</strong></div></div>
         <span class="route-line" aria-hidden="true"></span>
-        <div><small>Proposed destination</small><strong>${route.destination}</strong></div></div>
+        <div class="route-destination">
+          ${routeArt ? `<img src="assets/${routeArt}.webp" alt="">` : ""}
+          <div><small>Proposed destination</small><strong>${route.destination}</strong></div></div></div>
         <p class="route-result"><strong>${route.gate}.</strong> ${route.movement}</p>${caseRule(route)}</div>`;
     }
 
     function retentionView(s, choice) {
       const route = routeFor(run.selected);
       return `<div class="factory-panel-inner">${title(s)}
-        <div class="retention-model"><div class="retention-top"><label for="retention-days">Modeled retention</label>
+        <div class="retention-model">
+          <img src="assets/meridian/storage.webp" alt="">
+          <div class="retention-scale"><div class="retention-top"><label for="retention-days">Modeled retention</label>
           <output id="retention-window" for="retention-days"></output></div>
           <input type="range" id="retention-days" min="1" max="30" step="1" value="${choice.days}">
           <div class="range-ends"><span>1 day</span><span>30 days</span></div>
           <div class="retention-total"><strong id="sample-total"></strong><span>sample records per store</span></div>
           <div class="day-bars" aria-hidden="true">${"<i></i>".repeat(30)}</div>
           <div class="day-detail"><div class="hour-marks" aria-hidden="true">${"<i></i>".repeat(24)}</div>
-          <p>Each bar adds one day at one hypothetical sample per hour. A longer history can reveal shift patterns or production changes.</p></div></div>
+          <p>Each bar adds one day at one hypothetical sample per hour. A longer history can reveal shift patterns or production changes.</p></div></div></div>
         <p class="retention-basis"><strong>${route.name}</strong> · ${s[choice.form].name} · <span class="row-origin">${provenance(run.selected)}</span></p>
         ${route.code === "prohibited" ? '<p class="route-result">The workflow is blocked. This window models what an existing store could still hold.</p>' : ""}
         ${caseRule(route)}
@@ -153,7 +166,7 @@
       const data = s[choice.form], route = routeFor(run.selected);
       const rows = keys.map(key => {
         const stream = streams[key], c = choiceFor(key), r = routeFor(key);
-        return `<tr ${run.selected === key ? 'class="selected-row"' : ""}><th scope="row"><button id="matrix-${key}" data-stream="${key}" aria-controls="factory-group-review" aria-pressed="${key === run.selected}" tabindex="0">${stream.name}</button><small class="row-source">${provenance(key)}</small></th>
+        return `<tr ${run.selected === key ? 'class="selected-row"' : ""}><th scope="row"><button id="matrix-${key}" data-stream="${key}" aria-controls="factory-group-review" aria-pressed="${key === run.selected}" tabindex="0">${miniature(stream.icon)}${stream.name}</button><small class="row-source">${provenance(key)}</small></th>
           <td data-label="Representation">${stream[c.form].name}</td><td data-label="Boundary">${r.name}</td>
           <td data-label="Modeled window">${c.days} ${c.days === 1 ? "day" : "days"}</td><td data-label="Gate" data-route="${r.code}">${r.gate}</td></tr>`;
       }).join("");
@@ -161,7 +174,8 @@
         <p class="classification-count">${edits()}</p></div>
         <table class="factory-matrix"><caption class="sr-only">Current routing proposals and modeled retention for five streams</caption>
         <thead><tr><th scope="col">Stream</th><th scope="col">Representation</th><th scope="col">Boundary</th><th scope="col">Modeled window</th><th scope="col">Gate</th></tr></thead><tbody>${rows}</tbody></table>
-        <section class="shareback" id="factory-group-review" aria-labelledby="group-review-title" tabindex="-1"><h3 id="group-review-title">${s.name} for group review</h3>
+        <section class="shareback" id="factory-group-review" aria-labelledby="group-review-title" tabindex="-1">
+        <img src="assets/opening/osan-review.webp" alt=""><h3 id="group-review-title">${s.name} for group review</h3>
         <dl><dt>Decision</dt><dd>${data.name}. ${route.name}. ${route.gate}.</dd>
         <dt>Risk</dt><dd>${data.inference}</dd><dt>Safeguard</dt><dd>${s.safeguard} The proposed reviewer is the ${s.owner.toLowerCase()}.</dd>
         <dt>Evidence</dt><dd>${s.evidence}</dd></dl>${caseRule(route)}

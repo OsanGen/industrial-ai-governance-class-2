@@ -1,75 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-10-figure-title SLD-L02-10-figure-desc"><title id="SLD-L02-10-figure-title">Main processing path and secondary automatic branches</title><desc id="SLD-L02-10-figure-desc">A main input-to-process-to-output path has separate dashed branches to logs, support and backups. Each secondary exit passes through its own permission gate before any transfer.</desc>
 <rect id="SLD-L02-10-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
 <g id="SLD-L02-10-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SLD-L02-10-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<g id="SLD-L02-10-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="30" font-weight="700">
 <text x="56" y="69.9" text-anchor="start">Automatic branches still belong in the boundary</text>
 </g>
-<rect id="SLD-L02-10-shape-003" x="62" y="181" width="326" height="136" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-10-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<rect id="SLD-L02-10-shape-003" x="62" y="181" width="326" height="136" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-10-text-004" fill="#20242B" font-family="Inter, sans-serif" font-size="29" font-weight="700">
 <text x="82" y="225.97" text-anchor="start">Input</text>
 </g>
-<g id="SLD-L02-10-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-10-text-005" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="82" y="266.84" text-anchor="start">Permitted data</text>
 </g>
-<rect id="SLD-L02-10-shape-006" x="476" y="181" width="326" height="136" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-10-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<rect id="SLD-L02-10-shape-006" x="476" y="181" width="326" height="136" rx="16" fill="#DCEFFD" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-10-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="29" font-weight="700">
 <text x="496" y="225.97" text-anchor="start">Process</text>
 </g>
-<g id="SLD-L02-10-text-008" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-10-text-008" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="496" y="266.84" text-anchor="start">Bounded task</text>
 </g>
-<rect id="SLD-L02-10-shape-009" x="890" y="181" width="326" height="136" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-10-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="29" font-weight="700">
+<rect id="SLD-L02-10-shape-009" x="890" y="181" width="326" height="136" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-10-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="29" font-weight="700">
 <text x="910" y="225.97" text-anchor="start">Output</text>
 </g>
-<g id="SLD-L02-10-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400">
+<g id="SLD-L02-10-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400">
 <text x="910" y="266.84" text-anchor="start">Permitted use</text>
 </g>
-<polyline id="SLD-L02-10-connector-012" points="402,249 461,249" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-10-arrowhead-013" points="461,249 452.22417438109625,253.79425538604204 452.22417438109625,244.20574461395796" fill="#24252A" />
-<polyline id="SLD-L02-10-connector-014" points="816,249 875,249" fill="none" stroke="#24252A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<polygon id="SLD-L02-10-arrowhead-015" points="875,249 866.2241743810963,253.79425538604204 866.2241743810963,244.20574461395796" fill="#24252A" />
-<g id="SLD-L02-10-permission" font-family="Inter, sans-serif" fill="#24252A" text-anchor="middle">
-  <path d="M639 326V376M199 376H1072" fill="none" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline id="SLD-L02-10-connector-012" points="402,249 461,249" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-10-arrowhead-013" points="461,249 452.22417438109625,253.79425538604204 452.22417438109625,244.20574461395796" fill="#20242B" />
+<polyline id="SLD-L02-10-connector-014" points="816,249 875,249" fill="none" stroke="#20242B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon id="SLD-L02-10-arrowhead-015" points="875,249 866.2241743810963,253.79425538604204 866.2241743810963,244.20574461395796" fill="#20242B" />
+<g id="SLD-L02-10-permission" font-family="Inter, sans-serif" fill="#20242B" text-anchor="middle">
+  <path d="M639 326V376M199 376H1072" fill="none" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
   <g id="SLD-L02-10-secondary-0">
-    <path d="M199 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="62" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <path d="M199 376V407" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="62" y="407" width="274" height="56" rx="6" fill="#DCEFFD" stroke="#20242B" stroke-width="1.5"/>
     <text x="199" y="441" font-size="20" font-weight="700">Permission required</text>
-    <path d="M199 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="62" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <path d="M199 468V490" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="62" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#525D6B" stroke-dasharray="5 4"/>
     <text x="199" y="535" font-size="21" font-weight="650">Logs</text>
     <text x="199" y="567" font-size="17">Verify access and limits</text>
   </g>
   <g id="SLD-L02-10-secondary-1">
-    <path d="M490 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="353" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <path d="M490 376V407" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="353" y="407" width="274" height="56" rx="6" fill="#DCEFFD" stroke="#20242B" stroke-width="1.5"/>
     <text x="490" y="441" font-size="20" font-weight="700">Permission required</text>
-    <path d="M490 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="353" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <path d="M490 468V490" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="353" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#525D6B" stroke-dasharray="5 4"/>
     <text x="490" y="535" font-size="21" font-weight="650">Support path</text>
     <text x="490" y="567" font-size="17">Verify access and limits</text>
   </g>
   <g id="SLD-L02-10-secondary-2">
-    <path d="M781 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="644" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <path d="M781 376V407" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="644" y="407" width="274" height="56" rx="6" fill="#DCEFFD" stroke="#20242B" stroke-width="1.5"/>
     <text x="781" y="441" font-size="20" font-weight="700">Permission required</text>
-    <path d="M781 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="644" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <path d="M781 468V490" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="644" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#525D6B" stroke-dasharray="5 4"/>
     <text x="781" y="535" font-size="21" font-weight="650">Backups + exports</text>
     <text x="781" y="567" font-size="17">Verify access and limits</text>
   </g>
   <g id="SLD-L02-10-secondary-3">
-    <path d="M1072 376V407" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="935" y="407" width="274" height="56" rx="6" fill="#D9EDF7" stroke="#24252A" stroke-width="1.5"/>
+    <path d="M1072 376V407" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="935" y="407" width="274" height="56" rx="6" fill="#DCEFFD" stroke="#20242B" stroke-width="1.5"/>
     <text x="1072" y="441" font-size="20" font-weight="700">Permission required</text>
-    <path d="M1072 468V490" stroke="#24252A" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="935" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#5A626D" stroke-dasharray="5 4"/>
+    <path d="M1072 468V490" stroke="#20242B" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="935" y="494" width="274" height="108" rx="6" fill="#FFFFFF" stroke="#525D6B" stroke-dasharray="5 4"/>
     <text x="1072" y="535" font-size="21" font-weight="650">Updates + diagnostics</text>
     <text x="1072" y="567" font-size="17">Verify access and limits</text>
   </g>
   <text x="62" y="636" font-size="18" text-anchor="start">Secondary / automatic paths stop before transfer while permission is unresolved.</text>
 </g>
-<g id="SLD-L02-10-text-034" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<g id="SLD-L02-10-text-034" fill="#525D6B" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">The main output can be bounded while a secondary path remains unresolved.</text>
 </g>
 </g></svg>

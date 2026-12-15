@@ -2317,11 +2317,11 @@
       "pass": true
     },
     {
-      "check": "Next from the agenda enters the original A1 release",
+      "check": "Next from the agenda exposes the shared r005 activity download",
       "pass": true
     },
     {
-      "check": "The released learner handout matches phase 1",
+      "check": "The activity link and pacing match phase 1",
       "pass": true
     },
     {
@@ -2329,7 +2329,7 @@
       "pass": true
     },
     {
-      "check": "The released learner handout matches phase 2",
+      "check": "The activity link and pacing match phase 2",
       "pass": true
     },
     {
@@ -2337,7 +2337,7 @@
       "pass": true
     },
     {
-      "check": "The released learner handout matches phase 3",
+      "check": "The activity link and pacing match phase 3",
       "pass": true
     },
     {
@@ -2345,7 +2345,7 @@
       "pass": true
     },
     {
-      "check": "The released learner handout matches phase 4",
+      "check": "The activity link and pacing match phase 4",
       "pass": true
     },
     {
@@ -2409,7 +2409,7 @@
       "pass": true
     },
     {
-      "check": "A3 proceeds through selected shareback, one consequence judgement and independent exit",
+      "check": "A3 keeps its report preview, consequence assessment and final lock pages in order",
       "pass": true
     },
     {

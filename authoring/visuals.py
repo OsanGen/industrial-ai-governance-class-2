@@ -1,28 +1,53 @@
 """Small native illustrations shared by the teaching pages."""
 
-import copy
 import xml.etree.ElementTree as ET
 from html import escape
 
 from .mechanisms import MECHANISMS, artwork, marked_labels
+from .miniatures import miniature
 
 
 ART = {
-    "inspection": ("stk_002_l02_inspection.png", "An enclosed inspection machine with a component, camera, and sensors."),
-    "review": ("stk_003_shared_review.png", "Two people examine an industrial case together."),
-    "component": ("stk_004_l02_component.png", "An illustrative manufactured component for a defect-image assessment."),
+    "inspection": ("inspection", "A technician and a camera at the enclosed robotic gear inspection cell."),
+    "review": ("review", "Two people examine an industrial case together."),
+    "bench": ("bench", "Two technicians inspect a machined gear with a measuring probe."),
+    "dossier": ("dossier", "A blank matrix, case records and a component to review."),
+    "component": ("defects", "A machined gear on the component inspection pad."),
 }
 
 
-def image_html(key, images, scene, pid, shared=""):
-    ending, alt = ART[key]
-    name = next(name for name in images if name.endswith(ending))
-    image_id = pid + "-art"
-    if scene and scene["src"] == "assets/" + name:
-        alt = scene["alt"]
-    share = f' data-shared="{escape(shared)}"' if shared else ""
-    return (f'<img id="{image_id}" class="scene story-scene" src="assets/{name}" width="1536" height="1024" '
-            f'alt="{escape(alt)}"{share}>')
+def scene_image(key, pid, shared="", camera=False):
+    name, alt = ART.get(key, (key, ""))
+    image = miniature(name, "scene story-scene", alt=alt, element_id=pid + "-art", shared=shared)
+    if not camera:
+        return image
+    # Same source and lens coordinates as the cover. No implied outbound movement.
+    return ('<div class="camera-study">' + image +
+            '<svg viewBox="0 0 1536 1024" aria-hidden="true" fill="none" stroke="#235c7a">'
+            '<path d="M1188 219L1262 110L1410 219" fill="#dceffd" stroke-width="4" stroke-dasharray="10 9"/>'
+            '<circle cx="1262" cy="110" r="13" stroke-width="5" fill="#dceffd"/>'
+            '<path stroke-width="9" d="M1252 219H1188V279M1346 219H1410V279M1188 801V861H1252M1346 861H1410V801"/>'
+            '<path class="study-scan" d="M1188 225H1410" stroke-width="7"/></svg></div>')
+
+
+def case_panel(spec, pid, diagram):
+    """Use the labels of the editable case diagram in both reading modes."""
+    nodes = {n.get("id"): n for n in ET.fromstring(diagram)}
+    labels = []
+    for object_id in spec["elements"]:
+        if object_id not in nodes:
+            raise ValueError(f"{pid} refers to a missing native panel element")
+        node = nodes[object_id]
+        if node.tag.endswith("}text"):
+            label = escape("".join(node.itertext()).strip())
+            labels.append(f'<span id="{escape(pid)}-visual-{escape(object_id)}">{label}</span>')
+    if spec["miniature"] == "intersection":
+        title, context, worker, robot, note = labels
+        return (f'<div class="case-name">{title}{context}</div>'
+                + miniature("intersection", "case-model", alt=spec["alt"])
+                + f'<div class="case-pair">{worker}{robot}</div><figcaption>{note}</figcaption>')
+    rows = "".join(f"<li>{labels[i]}{labels[i+1]}</li>" for i in range(0, len(labels), 2))
+    return miniature("offline", "case-model", alt=spec["alt"]) + f'<ol class="case-study">{rows}</ol>'
 
 
 def flow(labels, active=-1, symbols=(), boundary_at=-1):
@@ -40,12 +65,12 @@ def stream_labels():
     streams = [("camera", "Camera"), ("lidar", "LiDAR"), ("vibration", "Vibration"),
                ("notes", "Maintenance notes"), ("defects", "Defect images")]
     return '<ul class="stream-wires">' + "".join(
-        f'<li>{artwork(key, "stream-sample")}<strong>{label}</strong></li>' for key, label in streams) + "</ul>"
+        f'<li>{miniature(key, "stream-sample")}<strong>{label}</strong></li>' for key, label in streams) + "</ul>"
 
 
 def held_gate(spec, image):
     status = spec["status"]
-    symbol = "stop" if status == "Prohibited" else "gate"
+    symbol = "gate" if status == "Prohibited" else "lock"
     origin = escape(spec.get("origin", "Local"))
     destination = escape(spec.get("to", "Remote processing"))
     evidence = spec.get("evidence", [])
@@ -53,10 +78,10 @@ def held_gate(spec, image):
     target = f'<ul>{details}</ul>' if evidence else f'<span>{destination}</span>'
     return (f'<div class="held-gate"><div class="gate-origin">{image}<strong>{origin}</strong></div>'
             '<div class="gate-divider" aria-hidden="true"></div>'
-            f'<div class="gate-review">{artwork(symbol)}<strong>{escape(status)}</strong>{target}</div></div>')
+            f'<div class="gate-review">{miniature(symbol, "gate-model")}<strong>{escape(status)}</strong>{target}</div></div>')
 
 
-def record(spec):
+def record(spec, image):
     title = escape(spec.get("title", "Telemetry triage"))
     groups = "".join(f'<li><strong>{escape(label)}</strong></li>'
                      for label in spec.get("fields", ["Data + purpose", "Boundary + route", "Controls + owner", "Evidence + gaps"]))
@@ -66,7 +91,7 @@ def record(spec):
         fields = ('<div class="paired-record"><section><strong>Initial</strong>'
                   f'<div class="initial-fields" aria-hidden="true">{marks}</div></section>'
                   f'<section><strong>Revised</strong>{fields}</section></div>')
-    return f'<div class="decision-record"><div class="record-tab">{title}</div>{fields}</div>'
+    return f'<div class="decision-record"><div class="record-tab">{image}<strong>{title}</strong></div>{fields}</div>'
 
 
 def report(spec):
@@ -78,29 +103,34 @@ def report(spec):
             '<ol class="report-parts">' + "".join(rows) + "</ol>")
 
 
-def visual_html(spec, images, scene, pid, diagram):
+def layer_model(pid):
+    """Frame the five plates separately, keeping the original perspective and scale."""
+    boundaries = (0, 171, 303, 434, 563, 720)
+    model_id = escape(pid) + "-plates"
+    windows = []
+    for index in reversed(range(5)):
+        y = boundaries[index]
+        height = boundaries[index + 1] - y
+        windows.append(
+            f'<g class="plate" style="--lift:{(4 - index) * 99}px">'
+            f'<svg y="{y}" width="720" height="{height}" viewBox="180 {y} 720 {height}" overflow="hidden">'
+            f'<use href="#{model_id}"/></svg></g>')
+    return ('<svg class="layer-model" viewBox="0 0 720 720" aria-hidden="true" focusable="false">'
+            f'<defs><image id="{model_id}" href="assets/meridian/layers.webp" width="1080" height="720"/></defs>'
+            + "".join(windows) + '</svg>')
+
+
+def visual_html(spec, pid, diagram):
     kind = spec["kind"]
-    key = spec.get("image")
-    image = image_html(key, images, scene, pid, spec.get("share", "")) if key else ""
+    key = spec.get("image") or spec.get("miniature")
+    image = scene_image(key, pid, spec.get("share", ""), spec.get("camera")) if key else ""
     caption = spec.get("caption", "")
     if kind in MECHANISMS:
         body = MECHANISMS[kind](spec, image)
     elif kind == "panel":
-        source = ET.fromstring(diagram)
-        panel = ET.Element(source.tag, {"viewBox": " ".join(map(str, spec["viewbox"])),
-                                       "role": "img", "aria-label": spec["alt"]})
-        selected = set(spec["elements"])
-        for node in source:
-            if node.get("id") in selected:
-                panel.append(copy.deepcopy(node))
-        if len(panel) != len(selected):
-            raise ValueError(f"{pid} refers to a missing native panel element")
-        for node in panel.iter():
-            if node.get("id"):
-                node.set("id", pid + "-visual-" + node.get("id"))
-        body = ET.tostring(panel, encoding="unicode")
+        body = case_panel(spec, pid, diagram)
     elif kind == "scene":
-        body = '<div class="art-wash"></div>' + image
+        body = image
         if "labels" in spec:
             body += '<div class="scene-labels">' + "".join(f"<span>{escape(s)}</span>" for s in spec["labels"]) + "</div>"
     elif kind == "scope":
@@ -121,13 +151,13 @@ def visual_html(spec, images, scene, pid, diagram):
         if "branches" in spec:
             body += '<div class="flow-branches">' + "".join(f"<span>{escape(s)}</span>" for s in spec["branches"]) + "</div>"
     elif kind == "layers":
-        layers = [("Raw", "Video frames", "camera"), ("Derived", "Occupancy count", "count"),
-                  ("Context", "Time · line · location", "clock"), ("Output", "Proximity alert", "camera-minimum"),
-                  ("Log", "Access record", "record")]
-        body = '<div class="record-stack">' + "".join(
+        layers = [("Raw", "Video frames"), ("Derived", "Occupancy count"),
+                  ("Context", "Time · line · location"), ("Output", "Proximity alert"),
+                  ("Log", "Access record")]
+        body = layer_model(pid) + '<div class="record-stack">' + "".join(
             f'<div class="record-sheet {"active" if i in spec.get("active", []) else ""}">'
-            f'{artwork(symbol)}<strong>{name}</strong><span>{example}</span></div>'
-            for i, (name, example, symbol) in enumerate(layers)) + "</div>"
+            f'<strong>{name}</strong><span>{example}</span></div>'
+            for i, (name, example) in enumerate(layers)) + "</div>"
     elif kind == "gate":
         body = held_gate(spec, image)
     elif kind == "crop":
@@ -142,7 +172,7 @@ def visual_html(spec, images, scene, pid, diagram):
     elif kind == "report":
         body = report(spec)
     elif kind == "record":
-        body = record(spec)
+        body = record(spec, image)
     else:
         raise ValueError(f"Unknown storyboard visual: {kind}")
     if caption:

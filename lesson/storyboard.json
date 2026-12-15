@@ -31,10 +31,13 @@
           "SPC-L01-CARRY-A1-circle-017",
           "SPC-L01-CARRY-A1-text-018",
           "SPC-L01-CARRY-A1-text-019"
-        ]
+        ],
+        "miniature": "intersection"
       },
       "minutes": 3,
-      "layout": "opening-scene"
+      "layout": "opening-scene",
+      "station": 1,
+      "highlight": "left off"
     },
     {
       "blocks": [
@@ -43,7 +46,7 @@
       ],
       "visual": {
         "kind": "panel",
-        "alt": "Source documents feed a read-only laptop, then a triage record. The laptop has no live-system connection.",
+        "alt": "Synthetic documents feed a read-only laptop, then a triage record. The laptop has no live-system connection.",
         "viewbox": [
           650,
           190,
@@ -65,10 +68,12 @@
           "SPC-L01-CARRY-A1-shape-031",
           "SPC-L01-CARRY-A1-text-032",
           "SPC-L01-CARRY-A1-text-033"
-        ]
+        ],
+        "miniature": "offline"
       },
       "minutes": 3,
-      "title": "Keep the study offline."
+      "title": "Keep the study offline.",
+      "highlight": "offline"
     },
     {
       "blocks": [
@@ -85,10 +90,12 @@
           "Facts + unknowns",
           "GTL + exact stop",
           "Review + prohibited action"
-        ]
+        ],
+        "miniature": "folder"
       },
       "minutes": 7,
-      "title": "Record the initial decision."
+      "title": "Record the initial decision.",
+      "highlight": "initial decision"
     },
     {
       "blocks": [
@@ -116,7 +123,8 @@
         ]
       },
       "minutes": 7,
-      "title": "Choose the required review route."
+      "title": "Choose the required review route.",
+      "highlight": "review route"
     },
     {
       "blocks": [
@@ -138,11 +146,12 @@
         ],
         "symbols": [
           "review",
-          "stop"
+          "gate"
         ]
       },
       "minutes": 7,
-      "title": "Name the stop and reviewers."
+      "title": "Name the stop and reviewers.",
+      "highlight": "stop"
     }
   ],
   "SPC-L01-CARRY-A2": [
@@ -166,13 +175,16 @@
         "symbols": [
           "record",
           "review",
-          "gate",
+          "click",
           "edge"
         ],
-        "boundary_at": 3
+        "boundary_at": 3,
+        "miniature": "fleet"
       },
       "minutes": 5,
-      "layout": "workflow-page"
+      "layout": "workflow-page",
+      "station": 1,
+      "highlight": "path to action"
     },
     {
       "blocks": [
@@ -192,11 +204,13 @@
           "Review + evidence",
           "Bounded executive sentence"
         ],
-        "paired": true
+        "paired": true,
+        "miniature": "folder"
       },
       "minutes": 7,
       "layout": "record-page",
-      "title": "Revise the same record."
+      "title": "Revise the same record.",
+      "highlight": "same record"
     }
   ],
   "SPC-L01-CARRY-A3": [
@@ -209,7 +223,9 @@
         "kind": "report",
         "alt": "Selected teams report decision, risk, safeguard and evidence in up to sixty seconds."
       },
-      "minutes": 3
+      "minutes": 3,
+      "station": 1,
+      "highlight": "distinct"
     },
     {
       "blocks": [
@@ -226,7 +242,8 @@
       },
       "minutes": 3,
       "layout": "reference-page",
-      "title": "Assess the consequences of A2."
+      "title": "Assess the consequences of A2.",
+      "highlight": "consequences"
     },
     {
       "blocks": [
@@ -243,7 +260,8 @@
       },
       "minutes": 2,
       "layout": "exit-page",
-      "title": "Complete your independent exit."
+      "title": "Complete your independent exit.",
+      "highlight": "independent exit"
     }
   ],
   "SLD-L02-01": [
@@ -264,7 +282,9 @@
           8
         ]
       },
-      "layout": "glossary-page"
+      "layout": "glossary-page",
+      "station": 2,
+      "highlight": "data boundaries"
     },
     {
       "blocks": [
@@ -287,9 +307,11 @@
           "gate",
           "stack",
           "stop"
-        ]
+        ],
+        "miniature": "edge"
       },
-      "title": "Draw the data boundary."
+      "title": "Draw the data boundary.",
+      "highlight": "data boundary"
     }
   ],
   "SLD-L02-02": [
@@ -304,7 +326,9 @@
         "alt": "Five information streams in the new fictional inspection example.",
         "image": "inspection",
         "share": "inspection"
-      }
+      },
+      "station": 2,
+      "highlight": "inspection"
     },
     {
       "blocks": [
@@ -318,9 +342,11 @@
           "Use-case identity",
           "Assessed configuration",
           "Retained reasoning"
-        ]
+        ],
+        "miniature": "folder"
       },
-      "title": "Continue your company use case."
+      "title": "Continue your company use case.",
+      "highlight": "your company"
     }
   ],
   "SLD-L02-03": [
@@ -348,7 +374,9 @@
           "camera",
           "lidar"
         ]
-      }
+      },
+      "station": 2,
+      "highlight": "Five streams"
     },
     {
       "blocks": [
@@ -369,15 +397,15 @@
           "Maintenance text",
           "Defect image"
         ],
-        "image": "component",
-        "share": "component",
+        "image": "bench",
         "symbols": [
           "vibration",
           "notes",
           "defects"
         ]
       },
-      "title": "A waveform. A note. A defect image."
+      "title": "A waveform. A note. A defect image.",
+      "highlight": "defect image"
     },
     {
       "blocks": [
@@ -394,11 +422,13 @@
         ],
         "symbols": [
           "edge",
-          "vibration",
+          "waveform",
           "gate"
-        ]
+        ],
+        "miniature": "vibration"
       },
-      "title": "What counts as telemetry?"
+      "title": "What counts as telemetry?",
+      "highlight": "telemetry"
     }
   ],
   "SLD-L02-04": [
@@ -420,7 +450,9 @@
           0,
           1
         ]
-      }
+      },
+      "station": 2,
+      "highlight": "five data layers"
     },
     {
       "blocks": [
@@ -442,7 +474,8 @@
           4
         ]
       },
-      "title": "The record keeps growing."
+      "title": "The record keeps growing.",
+      "highlight": "growing"
     },
     {
       "blocks": [
@@ -463,7 +496,8 @@
           "clock"
         ]
       },
-      "title": "A count can still reveal the line."
+      "title": "A count can still reveal the line.",
+      "highlight": "reveal the line"
     }
   ],
   "SLD-L02-05": [
@@ -494,7 +528,9 @@
         ],
         "image": "inspection",
         "share": "inspection"
-      }
+      },
+      "station": 2,
+      "highlight": "stated purpose"
     },
     {
       "blocks": [
@@ -524,7 +560,8 @@
         "image": "inspection",
         "share": "inspection"
       },
-      "title": "Additional review. Or a hard stop."
+      "title": "Additional review. Or a hard stop.",
+      "highlight": "hard stop"
     },
     {
       "blocks": [
@@ -545,7 +582,8 @@
           "review"
         ]
       },
-      "title": "Category and location each need a decision."
+      "title": "Category and location each need a decision.",
+      "highlight": "Category and location"
     }
   ],
   "SLD-L02-06": [
@@ -566,10 +604,13 @@
         "vertical": true,
         "symbols": [
           "record",
-          "stack",
-          "record"
-        ]
-      }
+          "files",
+          "sheet"
+        ],
+        "miniature": "dossier"
+      },
+      "station": 2,
+      "highlight": "telemetry matrix"
     },
     {
       "blocks": [
@@ -587,10 +628,12 @@
           "Gate + reassessment trigger",
           "GTL + exact stop",
           "Evidence + unknowns"
-        ]
+        ],
+        "miniature": "folder"
       },
       "title": "Carry the evidence forward.",
-      "layout": "record-page"
+      "layout": "record-page",
+      "highlight": "evidence"
     }
   ],
   "SLD-L02-07": [
@@ -605,7 +648,9 @@
         "status": "Inspect before upload",
         "image": "inspection",
         "to": "External AI service"
-      }
+      },
+      "station": 2,
+      "highlight": "shortcut"
     },
     {
       "blocks": [
@@ -615,9 +660,11 @@
       ],
       "visual": {
         "kind": "capacity",
-        "alt": "Text and tokens illustrate model capacity. Permission and retention are separately reviewed."
+        "alt": "Text and tokens illustrate model capacity. Permission and retention are separately reviewed.",
+        "miniature": "gate"
       },
-      "title": "Capacity does not establish permission."
+      "title": "Capacity does not establish permission.",
+      "highlight": "permission"
     }
   ],
   "SLD-L02-08": [
@@ -648,7 +695,9 @@
           "camera-minimum",
           "lidar-minimum"
         ]
-      }
+      },
+      "station": 2,
+      "highlight": "minimum"
     },
     {
       "blocks": [
@@ -673,9 +722,11 @@
         "minimum": [
           "vibration-minimum",
           "notes-minimum"
-        ]
+        ],
+        "miniature": "notes"
       },
-      "title": "Minimize the signal and the note."
+      "title": "Minimize the signal and the note.",
+      "highlight": "Minimize"
     },
     {
       "blocks": [
@@ -693,7 +744,8 @@
         "image": "component",
         "share": "component"
       },
-      "title": "Crop the image. Assess what remains."
+      "title": "Crop the image. Assess what remains.",
+      "highlight": "what remains"
     }
   ],
   "SLD-L02-09": [
@@ -716,8 +768,11 @@
           "edge",
           "stack",
           "record"
-        ]
-      }
+        ],
+        "miniature": "edge"
+      },
+      "station": 2,
+      "highlight": "workflow"
     },
     {
       "blocks": [
@@ -732,9 +787,11 @@
           "Permitted use",
           "Copies + duration",
           "Accountable owner"
-        ]
+        ],
+        "miniature": "folder"
       },
-      "title": "Every stage has an owner."
+      "title": "Every stage has an owner.",
+      "highlight": "owner"
     }
   ],
   "SLD-L02-10": [
@@ -767,8 +824,12 @@
           "edge",
           "stack",
           "record"
-        ]
-      }
+        ],
+        "miniature": "cutaway",
+        "share": "cutaway"
+      },
+      "station": 2,
+      "highlight": "only one exit"
     },
     {
       "blocks": [
@@ -788,9 +849,12 @@
         "branches": [
           "Backups + exports",
           "Updates + diagnostics"
-        ]
+        ],
+        "miniature": "cutaway",
+        "share": "cutaway"
       },
-      "title": "Follow the secondary exits."
+      "title": "Follow the secondary exits.",
+      "highlight": "secondary exits"
     }
   ],
   "SLD-L02-11": [
@@ -812,9 +876,11 @@
         "symbols": [
           "record",
           "notes-minimum",
-          "gate"
+          "edge"
         ]
-      }
+      },
+      "station": 2,
+      "highlight": "usable"
     },
     {
       "blocks": [
@@ -830,7 +896,8 @@
         "image": "review",
         "share": "review"
       },
-      "title": "Make the reviewed route practical."
+      "title": "Make the reviewed route practical.",
+      "highlight": "practical"
     }
   ],
   "SLD-L02-12": [
@@ -851,8 +918,11 @@
           "Who can access?",
           "What persists?",
           "For how long?"
-        ]
-      }
+        ],
+        "miniature": "storage"
+      },
+      "station": 2,
+      "highlight": "request proof"
     },
     {
       "blocks": [
@@ -871,9 +941,11 @@
         "group": "Deletion + reuse",
         "label": "Verify the controls",
         "owner": "Accountable owner",
-        "relationship": "verifies controls and handles changes"
+        "relationship": "verifies controls and handles changes",
+        "miniature": "review"
       },
-      "title": "Ask for proof that the rule operates."
+      "title": "Ask for proof that the rule operates.",
+      "highlight": "proof"
     },
     {
       "blocks": [
@@ -894,7 +966,8 @@
           "clock"
         ]
       },
-      "title": "Storage and support still need controls."
+      "title": "Storage and support still need controls.",
+      "highlight": "controls"
     }
   ],
   "SLD-L02-13": [
@@ -915,7 +988,9 @@
         "alt": "An illustrative component image cropped for defect assessment",
         "image": "component",
         "share": "component"
-      }
+      },
+      "station": 2,
+      "highlight": "defect image"
     },
     {
       "blocks": [
@@ -941,7 +1016,8 @@
         "share": "component",
         "to": "Destination unresolved"
       },
-      "title": "A proposed route reaches a gate."
+      "title": "A proposed route reaches a gate.",
+      "highlight": "gate"
     },
     {
       "blocks": [
@@ -965,7 +1041,8 @@
           "Accountable owner"
         ]
       },
-      "title": "Evidence and an owner unlock the decision."
+      "title": "Evidence and an owner unlock the decision.",
+      "highlight": "Evidence"
     }
   ],
   "SLD-L02-14": [
@@ -996,7 +1073,9 @@
           "gate",
           "review"
         ]
-      }
+      },
+      "station": 2,
+      "highlight": "decision"
     },
     {
       "blocks": [
@@ -1024,7 +1103,8 @@
           "review"
         ]
       },
-      "title": "Record the proposed boundary."
+      "title": "Record the proposed boundary.",
+      "highlight": "proposed boundary"
     }
   ],
   "SLD-L02-15": [
@@ -1038,7 +1118,10 @@
         "alt": "Five industrial data streams at the inspection cell",
         "image": "inspection",
         "share": "inspection"
-      }
+      },
+      "station": 3,
+      "highlight": "Leaves",
+      "layout": "demo-opener"
     },
     {
       "blocks": [
@@ -1049,9 +1132,11 @@
         "kind": "scene",
         "alt": "Industrial illustration of inspection",
         "image": "inspection",
-        "share": "inspection"
+        "share": "inspection",
+        "camera": true
       },
-      "title": "Watch what stays, leaves, and persists."
+      "title": "Watch what stays, leaves, and persists.",
+      "highlight": "persists"
     }
   ],
   "SLD-L02-16": [
@@ -1072,8 +1157,11 @@
         "image": "inspection",
         "share": "inspection",
         "origin": "Continuous raw video",
-        "to": "General external service"
-      }
+        "to": "General external service",
+        "camera": true
+      },
+      "station": 3,
+      "highlight": "test the claim"
     },
     {
       "blocks": [
@@ -1089,9 +1177,11 @@
         "kind": "outbound",
         "alt": "Raw video remains local. Only the justified event is a candidate. Evidence is required before the proposed outbound path.",
         "image": "inspection",
-        "share": "inspection"
+        "share": "inspection",
+        "camera": true
       },
-      "title": "A smaller representation changes the path."
+      "title": "A smaller representation changes the path.",
+      "highlight": "smaller"
     },
     {
       "blocks": [
@@ -1105,9 +1195,11 @@
           "Retention + deletion",
           "Permitted reuse",
           "Accountable ownership"
-        ]
+        ],
+        "miniature": "lock"
       },
-      "title": "Which evidence would permit the path?"
+      "title": "Which evidence would permit the path?",
+      "highlight": "evidence"
     }
   ],
   "SLD-L02-17": [
@@ -1121,7 +1213,9 @@
         "alt": "Decide the justified path for each of five streams",
         "image": "inspection",
         "share": "inspection"
-      }
+      },
+      "station": 4,
+      "highlight": "minimum data path"
     },
     {
       "blocks": [
@@ -1135,7 +1229,8 @@
         "share": "review"
       },
       "title": "Assign the four review roles.",
-      "layout": "roles-page"
+      "layout": "roles-page",
+      "highlight": "four review roles"
     }
   ],
   "SLD-L02-18": [
@@ -1148,7 +1243,9 @@
         "alt": "Six activity rounds total 30 minutes",
         "caption": "One activity · six rounds"
       },
-      "layout": "timeline-page"
+      "layout": "timeline-page",
+      "station": 4,
+      "highlight": "defend"
     },
     {
       "blocks": [
@@ -1168,7 +1265,8 @@
           1
         ]
       },
-      "title": "Open with the decision and the risk."
+      "title": "Open with the decision and the risk.",
+      "highlight": "decision"
     },
     {
       "title": "Name the safeguard. Show the evidence.",
@@ -1189,7 +1287,8 @@
           2,
           3
         ]
-      }
+      },
+      "highlight": "evidence"
     }
   ]
 }

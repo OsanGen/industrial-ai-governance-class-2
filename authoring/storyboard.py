@@ -146,7 +146,7 @@ class TeachingPage:
     html: str
 
 
-def chapter_pages(slide, specs, images):
+def chapter_pages(slide, specs):
     original = ArticleParser(slide.html).root
     article = next(node for node in original.all() if node.tag == "article")
     sid = slide.meta.id
@@ -180,6 +180,14 @@ def chapter_pages(slide, specs, images):
                 header.children.extend([heading, Node("h1", {"id": heading_id, "class": "heading", "tabindex": "-1"}, [title])])
         else:
             header.children.append(Node("h1", {"id": heading_id, "class": "heading", "tabindex": "-1"}, [title]))
+        # Keep original heading text and IDs, including when an author retitles a page.
+        title_node = header.children[-1]
+        phrase = spec.get("highlight")
+        if phrase and len(title_node.children) == 1 and isinstance(title_node.children[0], str):
+            before, match, after = title_node.children[0].partition(phrase)
+            if match:
+                title_node.children = [before, Node("mark", children=[match]), after]
+        root.attrs["data-station"] = str(specs[0]["station"])
         root.children.append(header)
         blocks = [select_block(article, sid, ref, used) for ref in spec["blocks"]]
         if index == len(specs) - 1:
@@ -219,7 +227,7 @@ def chapter_pages(slide, specs, images):
         html = root.html()
         if visual["kind"] != "source":
             marker = body.html()
-            html = html.replace(marker, marker + visual_html(visual, images, slide.meta.scene, pid, slide.diagram), 1)
+            html = html.replace(marker, marker + visual_html(visual, pid, slide.diagram), 1)
         output.append(TeachingPage(pid, sid, short, html))
     actual = {}
     for page in output:
@@ -246,4 +254,4 @@ def teaching_pages(root, lesson):
     storyboard = json.loads(path.read_text(encoding="utf-8"))
     if storyboard.keys() != lesson.slides.keys():
         raise ValueError("Each lesson slide needs a storyboard entry")
-    return {sid: chapter_pages(slide, storyboard[sid], lesson.images) for sid, slide in lesson.slides.items()}
+    return {sid: chapter_pages(slide, storyboard[sid]) for sid, slide in lesson.slides.items()}

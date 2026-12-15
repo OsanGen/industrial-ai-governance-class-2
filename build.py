@@ -17,6 +17,7 @@ from authoring.factory import factory_articles
 from authoring.handouts import learner_handouts
 from authoring.lesson import inline_diagram, load_lesson
 from authoring.storyboard import teaching_pages
+from authoring.miniatures import OBJECTS, STATIONS
 
 ROOT = Path(__file__).resolve().parent
 
@@ -65,7 +66,7 @@ def ordered_sections(lesson, case, machine, chapters):
                 if sid == config["demoFrom"] and page is chapters[sid][-1]:
                     html = html.replace("<article ", "<article data-machine-source ", 1)
                 label = page.label.removeprefix("Slide ").removeprefix("Carryover ")
-                title = unescape(re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1])
+                title = unescape(re.sub(r"</?mark>", "", re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]))
                 pages.append(Page(page.id, f"{label} · {title}", html, phase))
             if sid == config["demoFrom"]:
                 for step in case["steps"]:
@@ -196,6 +197,11 @@ def build(root, source=None, check=False):
         lesson = load_handoff(source.expanduser())
     else:
         lesson = load_lesson(root)
+    for folder, names in (("meridian", OBJECTS), ("opening", {"osan-" + key for key in STATIONS})):
+        for name in sorted(names):
+            path = root / "assets" / folder / f"{name}.webp"
+            if not path.is_file():
+                raise ValueError(f"Missing factory artwork: {path.relative_to(root)}")
     outputs, handouts = learner_handouts(root)
     if source:
         outputs.update({root / "assets" / name: data for name, data in lesson.images.items()})
@@ -209,7 +215,7 @@ def build(root, source=None, check=False):
     verb = "Verified" if check else "Built"
     cues = sum(len(s.meta.cues) for s in lesson.slides.values())
     pages = outputs[root / "index.html"].count(b'class="slide story-slide')
-    print(f"{verb} {pages} teaching pages from {len(lesson.slides)} lesson slides, {cues} source cues and {len(lesson.images)} illustrations.")
+    print(f"{verb} {pages} teaching pages from {len(lesson.slides)} lesson slides, {cues} source cues, {len(lesson.images)} source illustrations and {len(OBJECTS)} Meridian models.")
     return True
 
 

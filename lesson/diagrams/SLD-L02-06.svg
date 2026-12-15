@@ -2,25 +2,31 @@
 <title id="SLD-L02-06-figure-title">Triage record to Risk Lane Map to telemetry matrix</title>
 <desc id="SLD-L02-06-figure-desc">The triage record supplies reasoning to the Risk Lane Map. Complete and review the company map with its scope, consequences and gaps. Carry those boundaries into the telemetry matrix. None of these steps is represented as already reviewed.</desc>
 <rect id="SLD-L02-06-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<text id="SLD-L02-06-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Make the evidence handoff explicit</tspan></text>
-<text id="SLD-L02-06-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">Keep one company use case and a stated configuration across the artifacts.</tspan></text>
-<rect id="SLD-L02-06-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<rect id="SLD-L02-06-shape-005" x="108" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-06-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="128" y="292.0">Triage record</tspan></text>
-<text id="SLD-L02-06-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="128" y="326.0">Initial + revised</tspan><tspan x="128" y="353.28">reasoning</tspan><tspan x="128" y="380.56">GTL and exact stop</tspan></text>
-<rect id="SLD-L02-06-shape-008" x="501" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<rect id="SLD-L02-06-shape-009" x="502" y="248" width="276" height="9" rx="5" fill="#D9EDF7" stroke="none" stroke-width="2" />
-<text id="SLD-L02-06-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="521" y="292.0">Risk Lane Map</tspan></text>
-<text id="SLD-L02-06-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="521" y="326.0">Complete required</tspan><tspan x="521" y="353.28">fields</tspan><tspan x="521" y="380.56">Record review status</tspan></text>
-<rect id="SLD-L02-06-shape-012" x="894" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SLD-L02-06-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="914" y="292.0">Telemetry</tspan><tspan x="914" y="323.0">matrix</tspan></text>
-<text id="SLD-L02-06-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="914" y="357.0">Carry the bounded</tspan><tspan x="914" y="384.28">case</tspan><tspan x="914" y="411.56">Inspect data</tspan><tspan x="914" y="438.84000000000003">movement</tspan></text>
-<polyline id="SLD-L02-06-connector-015" points="386,355 495,355" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SLD-L02-06-arrowhead-016" points="495,355 485.0,360.0 485.0,350.0" fill="#24252A" />
-<text id="SLD-L02-06-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="440.5" y="324.0">supplies</tspan></text>
-<polyline id="SLD-L02-06-connector-018" points="779,355 888,355" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SLD-L02-06-arrowhead-019" points="888,355 878.0,360.0 878.0,350.0" fill="#24252A" />
-<text id="SLD-L02-06-text-020" fill="#24252A" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="833.5" y="324.0">carries</tspan></text>
-<text id="SLD-L02-06-text-021" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="108" y="546.0">Carry scope, authority, consequence rationale, owner, safeguards and unresolved evidence.</tspan></text>
-<text id="SLD-L02-06-text-022" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">GTL routing and the stop remain separate from the consequence lane. Completion and review are explicit.</tspan></text>
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
+<text id="SLD-L02-06-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Make the evidence handoff explicit</tspan></text>
+<text id="SLD-L02-06-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">Keep one company use case and a stated configuration across the artifacts.</tspan></text>
+<rect id="SLD-L02-06-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<rect id="SLD-L02-06-shape-005" x="108" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-06-text-006" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="128" y="292.0">Triage record</tspan></text>
+<text id="SLD-L02-06-text-007" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="128" y="326.0">Initial + revised</tspan><tspan x="128" y="353.28">reasoning</tspan><tspan x="128" y="380.56">GTL and exact stop</tspan></text>
+<rect id="SLD-L02-06-shape-008" x="501" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<rect id="SLD-L02-06-shape-009" x="502" y="248" width="276" height="9" rx="5" fill="#DCEFFD" stroke="none" stroke-width="2" />
+<text id="SLD-L02-06-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="521" y="292.0">Risk Lane Map</tspan></text>
+<text id="SLD-L02-06-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="521" y="326.0">Complete required</tspan><tspan x="521" y="353.28">fields</tspan><tspan x="521" y="380.56">Record review status</tspan></text>
+<rect id="SLD-L02-06-shape-012" x="894" y="247" width="278" height="222" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SLD-L02-06-text-013" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700" text-anchor="start"><tspan x="914" y="292.0">Telemetry</tspan><tspan x="914" y="323.0">matrix</tspan></text>
+<text id="SLD-L02-06-text-014" fill="#525D6B" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="914" y="357.0">Carry the bounded</tspan><tspan x="914" y="384.28">case</tspan><tspan x="914" y="411.56">Inspect data</tspan><tspan x="914" y="438.84000000000003">movement</tspan></text>
+<polyline id="SLD-L02-06-connector-015" points="386,355 495,355" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SLD-L02-06-arrowhead-016" points="495,355 485.0,360.0 485.0,350.0" fill="#20242B" />
+<text id="SLD-L02-06-text-017" fill="#20242B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="440.5" y="324.0">supplies</tspan></text>
+<polyline id="SLD-L02-06-connector-018" points="779,355 888,355" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SLD-L02-06-arrowhead-019" points="888,355 878.0,360.0 878.0,350.0" fill="#20242B" />
+<text id="SLD-L02-06-text-020" fill="#20242B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="833.5" y="324.0">carries</tspan></text>
+<text id="SLD-L02-06-text-021" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="108" y="546.0">Carry scope, authority, consequence rationale, owner, safeguards and unresolved evidence.</tspan></text>
+<text id="SLD-L02-06-text-022" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">GTL routing and the stop remain separate from the consequence lane. Completion and review are explicit.</tspan></text>
 </svg>

@@ -1,5 +1,19 @@
 # Class 2 build verification
 
+## December 15, 2026 · OSAN teaching pages and interactive demo
+
+The comparison baseline is [the published OSAN opening](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/ddc1ea328ad4baa376bc98579d5628880c357b31). The results below cover the local release build. [All 63 stops](qa/slide-overview.jpg) · [Chromium](qa/results-chromium.json) · [WebKit](qa/results-webkit.json)
+
+| Check | Result |
+| --- | --- |
+| Opening | The first two articles, opening assets and styles match the baseline byte for byte. Desktop and phone screenshots matched in both engines. WebKit resets the scroll position during capture, so the comparison also checked scroll reach separately and captured the complete content at the same width. |
+| Lesson | All 357 teaching text IDs retained their text and page placement. The 63 stops, 64 cue steps, and 575 diagram IDs across 21 diagrams match the baseline. The speaker notes and handouts are unchanged. |
+| Visual comparison | At 1440, 390 and 320 px, the 61 subsequent stops retain all visible wording in both engines. On phones the stream selector also shows the stream type or current proposal. Each stop shows the four OSAN colors. |
+| Controls | Each browser passed 280 layouts and 127 interaction checks, including the five factory steps, navigation, reduced motion, print and script-free reading. Six authoring tests passed. |
+| Print | The full lesson printed to 61 pages in Chromium. The two closing stops reuse the assignment pages. Each factory step fit within one 1280 × 720 page in both engines. |
+
+## Earlier opening and carryover checks
+
 The two opening pages build on the published r004 deck at `492ef1951d373ab74236020941c236551852f312`. On December 9, 2026, the local browser suite passed in Chromium 158.0.8127.18 and WebKit 27.2. [Local presentation](index.html) · [Overview of all 63 stops](qa/slide-overview.jpg) · [Published r004 baseline](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/492ef1951d373ab74236020941c236551852f312)
 
 ## Cover and agenda
@@ -78,6 +92,5 @@ Set `RENDER=1` to capture desktop and phone screenshots. The original r003 packa
 | File | SHA-256 |
 | --- | --- |
 | r004 correction handoff | `c390f655bd3cc7a2d51d703a9eee98056c31b65db64b87104529fa666aa60570` |
-| Assembled index.html | `fc0cf07f9ae5b8d2481bd44f2fc2011ef0977f80584d3e4de1e3ecb71f9a956a` |
-
-The published r004 commit above is the comparison point for the opening pages.
+| Earlier opening build | `fc0cf07f9ae5b8d2481bd44f2fc2011ef0977f80584d3e4de1e3ecb71f9a956a` |
+| December 15 OSAN index.html | `7e6d7df6de315a6579f20d79f4f3f5144e06ae696a8913e30deb48ebafde88ba` |

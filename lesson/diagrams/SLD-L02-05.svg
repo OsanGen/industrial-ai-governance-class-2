@@ -1,56 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-05-figure-title SLD-L02-05-figure-desc"><title id="SLD-L02-05-figure-title">Boundary treatment is separate from processing location</title><desc id="SLD-L02-05-figure-desc">Four boundary categories are shown: edge-only, controlled cloud, restricted and prohibited. Edge-only keeps the classified item local and requires separate assessment of a derived transfer. Controlled cloud is a conditional proposal. Restricted requires review before use. Prohibited stops the stated movement or use. Processing location, recipient and permitted use require separate decisions.</desc>
 <rect id="SLD-L02-05-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
 <g id="SLD-L02-05-content-inset" transform="translate(58 36) scale(0.9)">
-<g id="SLD-L02-05-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="30" font-weight="700">
+<g id="SLD-L02-05-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="30" font-weight="700">
 <text x="56" y="69.9" text-anchor="start">Choose the treatment and the location separately</text>
 </g>
-<rect id="SLD-L02-05-shape-003" x="58" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-05-text-004" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<rect id="SLD-L02-05-shape-003" x="58" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-05-text-004" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700">
 <text x="78" y="214.46" text-anchor="start">Edge-only</text>
 </g>
-<g id="SLD-L02-05-text-005" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<g id="SLD-L02-05-text-005" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400">
 <text x="78" y="254.67000000000002" text-anchor="start">Classified item stays</text>
 <text x="78" y="277.85" text-anchor="start">local. Assess derived</text>
 <text x="78" y="301.03000000000003" text-anchor="start">transfer separately.</text>
 </g>
-<rect id="SLD-L02-05-shape-006" x="365" y="176" width="284" height="230" rx="16" fill="#D9EDF7" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-05-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<rect id="SLD-L02-05-shape-006" x="365" y="176" width="284" height="230" rx="16" fill="#DCEFFD" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-05-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700">
 <text x="385" y="214.46" text-anchor="start">Controlled cloud</text>
 </g>
-<g id="SLD-L02-05-text-008" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<g id="SLD-L02-05-text-008" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400">
 <text x="385" y="254.67000000000002" text-anchor="start">Justified remote route</text>
 <text x="385" y="277.85" text-anchor="start">with defined controls.</text>
 </g>
-<rect id="SLD-L02-05-shape-009" x="672" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-05-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<rect id="SLD-L02-05-shape-009" x="672" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-05-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700">
 <text x="692" y="214.46" text-anchor="start">Restricted</text>
 </g>
-<g id="SLD-L02-05-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<g id="SLD-L02-05-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400">
 <text x="692" y="254.67000000000002" text-anchor="start">Additional review or</text>
 <text x="692" y="277.85" text-anchor="start">limits before use.</text>
 </g>
-<rect id="SLD-L02-05-shape-012" x="979" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-05-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+<rect id="SLD-L02-05-shape-012" x="979" y="176" width="284" height="230" rx="16" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-05-text-013" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700">
 <text x="999" y="214.46" text-anchor="start">Prohibited</text>
 </g>
-<g id="SLD-L02-05-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400">
+<g id="SLD-L02-05-text-014" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400">
 <text x="999" y="254.67000000000002" text-anchor="start">Specified use or</text>
 <text x="999" y="277.85" text-anchor="start">movement not</text>
 <text x="999" y="301.03000000000003" text-anchor="start">permitted.</text>
 </g>
-<rect id="SLD-L02-05-shape-015" x="58" y="450" width="1166" height="140" rx="19" fill="#FFFFFF" stroke="#B9C3CC" stroke-width="2" />
-<g id="SLD-L02-05-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="25" font-weight="700">
+<rect id="SLD-L02-05-shape-015" x="58" y="450" width="1166" height="140" rx="19" fill="#FFFFFF" stroke="#737D8C" stroke-width="2" />
+<g id="SLD-L02-05-text-016" fill="#20242B" font-family="Inter, sans-serif" font-size="25" font-weight="700">
 <text x="80" y="493.25" text-anchor="start">Separate location decision</text>
 </g>
-<g id="SLD-L02-05-text-017" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="400">
+<g id="SLD-L02-05-text-017" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="400">
 <text x="80" y="545.32" text-anchor="start">Processing location   /   Permitted recipient   /   Permitted use</text>
 </g>
-<g id="SLD-L02-05-text-018" fill="#5A626D" font-family="Inter, sans-serif" font-size="17" font-weight="400">
+<g id="SLD-L02-05-text-018" fill="#525D6B" font-family="Inter, sans-serif" font-size="17" font-weight="400">
 <text x="64" y="661.81" text-anchor="start">A category does not establish the actual processing location or destination.</text>
 </g>
-<g id="SLD-L02-05-treatment-marks" fill="none" stroke="#24252A" stroke-width="2">
+<g id="SLD-L02-05-treatment-marks" fill="none" stroke="#20242B" stroke-width="2">
   <rect x="81" y="324" width="104" height="51" rx="4" stroke-dasharray="5 4"/>
-  <rect x="99" y="339" width="26" height="20" fill="#D9EDF7"/>
+  <rect x="99" y="339" width="26" height="20" fill="#DCEFFD"/>
   <path d="M388 349H480M481 332V366"/>
   <path d="M487 349H555M555 337H578V361H555Z" stroke-dasharray="5 4"/>
   <path d="M697 349H746M746 349L760 335L774 349L760 363Z"/>

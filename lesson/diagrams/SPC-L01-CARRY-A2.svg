@@ -2,35 +2,41 @@
 <title id="SPC-L01-CARRY-A2-figure-title">Changed proposed route-package workflow</title>
 <desc id="SPC-L01-CARRY-A2-figure-desc">The proposed case path runs from inputs to an importable route package, supervisor approval and transmission to the live fleet manager. AMR, worker and operational effects are possible. Required review processes are undefined; teams identify the authority and stop boundary.</desc>
 <rect id="SPC-L01-CARRY-A2-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Same model. A changed path to action.</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">12 minutes: examine the workflow for 5, then revise the record for 7.</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#F9E8AA" stroke="none" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A2-shape-005" x="108" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-006" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="273.0">Case inputs</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-007" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="303.28">Synthetic documents</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-008" x="381" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A2-shape-009" x="382" y="232" width="243" height="9" rx="5" fill="#F9E8AA" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-010" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="401" y="273.0">Importable</tspan><tspan x="401" y="300.28">route package</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-011" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="401" y="330.56">Proposed output</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-012" x="654" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-013" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="674" y="273.0">Supervisor</tspan><tspan x="674" y="300.28">approval</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-014" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="674" y="330.56">Review, then click</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-015" x="927" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-016" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="947" y="273.0">LIVE fleet</tspan><tspan x="947" y="300.28">manager</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-017" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="947" y="330.56">Receives the</tspan><tspan x="947" y="354.12">package</tspan></text>
-<polyline id="SPC-L01-CARRY-A2-connector-018" points="353,306 376,306" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-019" points="376,306 366.0,311.0 366.0,301.0" fill="#24252A" />
-<polyline id="SPC-L01-CARRY-A2-connector-020" points="626,306 649,306" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-021" points="649,306 639.0,311.0 639.0,301.0" fill="#24252A" />
-<polyline id="SPC-L01-CARRY-A2-connector-022" points="899,306 922,306" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-023" points="922,306 912.0,311.0 912.0,301.0" fill="#24252A" />
-<polyline id="SPC-L01-CARRY-A2-connector-024" points="1049,381 1049,445" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-025" points="1049,445 1044.0,435.0 1054.0,435.0" fill="#24252A" />
-<rect id="SPC-L01-CARRY-A2-shape-026" x="852" y="445" width="320" height="119" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-027" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="872" y="487.0">Possible effects</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-028" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="872" y="517.28">AMR movement, workers</tspan><tspan x="872" y="540.8399999999999">and operations</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-029" x="108" y="445" width="663" height="119" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-030" fill="#24252A" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="487.0">Review processes are undefined</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-031" fill="#5A626D" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="517.28">Engineering change control, machinery safety, AMR integration,</tspan><tspan x="128" y="540.8399999999999">controls and OT cybersecurity.</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-032" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Where does authority change? Where must the proposed workflow stop?</tspan></text>
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
+<text id="SPC-L01-CARRY-A2-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Same model. A changed path to action.</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">12 minutes: examine the workflow for 5, then revise the record for 7.</tspan></text>
+<rect id="SPC-L01-CARRY-A2-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#FFF2BE" stroke="none" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A2-shape-005" x="108" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-006" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="273.0">Case inputs</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-007" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="303.28">Synthetic documents</tspan></text>
+<rect id="SPC-L01-CARRY-A2-shape-008" x="381" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A2-shape-009" x="382" y="232" width="243" height="9" rx="5" fill="#FFF2BE" stroke="none" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="401" y="273.0">Importable</tspan><tspan x="401" y="300.28">route package</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="401" y="330.56">Proposed output</tspan></text>
+<rect id="SPC-L01-CARRY-A2-shape-012" x="654" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-013" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="674" y="273.0">Supervisor</tspan><tspan x="674" y="300.28">approval</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-014" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="674" y="330.56">Review, then click</tspan></text>
+<rect id="SPC-L01-CARRY-A2-shape-015" x="927" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-016" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="947" y="273.0">LIVE fleet</tspan><tspan x="947" y="300.28">manager</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-017" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="947" y="330.56">Receives the</tspan><tspan x="947" y="354.12">package</tspan></text>
+<polyline id="SPC-L01-CARRY-A2-connector-018" points="353,306 376,306" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-019" points="376,306 366.0,311.0 366.0,301.0" fill="#20242B" />
+<polyline id="SPC-L01-CARRY-A2-connector-020" points="626,306 649,306" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-021" points="649,306 639.0,311.0 639.0,301.0" fill="#20242B" />
+<polyline id="SPC-L01-CARRY-A2-connector-022" points="899,306 922,306" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-023" points="922,306 912.0,311.0 912.0,301.0" fill="#20242B" />
+<polyline id="SPC-L01-CARRY-A2-connector-024" points="1049,381 1049,445" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A2-arrowhead-025" points="1049,445 1044.0,435.0 1054.0,435.0" fill="#20242B" />
+<rect id="SPC-L01-CARRY-A2-shape-026" x="852" y="445" width="320" height="119" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-027" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="872" y="487.0">Possible effects</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-028" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="872" y="517.28">AMR movement, workers</tspan><tspan x="872" y="540.8399999999999">and operations</tspan></text>
+<rect id="SPC-L01-CARRY-A2-shape-029" x="108" y="445" width="663" height="119" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A2-text-030" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="487.0">Review processes are undefined</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-031" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="517.28">Engineering change control, machinery safety, AMR integration,</tspan><tspan x="128" y="540.8399999999999">controls and OT cybersecurity.</tspan></text>
+<text id="SPC-L01-CARRY-A2-text-032" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Where does authority change? Where must the proposed workflow stop?</tspan></text>
 </svg>

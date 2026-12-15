@@ -2,30 +2,36 @@
 <title id="SPC-L01-CARRY-A3-figure-title">Separate governance routing and consequence classification</title>
 <desc id="SPC-L01-CARRY-A3-figure-desc">GTL identifies review and stopping requirements. A separate Low to Critical consequence judgement contributes an initial Risk Lane Map input. The Governance Triage Record supplies evidence. Full company artifact completion and review remain pending.</desc>
 <rect id="SPC-L01-CARRY-A3-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-002" fill="#24252A" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Keep the two judgements distinct</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-003" fill="#5A626D" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">8 minutes: 3 shareback, 3 consequence bridge, 2 independent exit.</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#F4DDE8" stroke="none" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-005" x="108" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-006" x="109" y="208" width="455" height="9" rx="5" fill="#F4DDE8" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-007" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="251.0">GTL routing</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-008" fill="#5A626D" font-family="Inter, sans-serif" font-size="21" font-weight="400" text-anchor="start"><tspan x="128" y="283.76">Required information, review and</tspan><tspan x="128" y="309.8">stopping action</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-009" x="715" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-010" x="716" y="208" width="455" height="9" rx="5" fill="#F4DDE8" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-011" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="251.0">Consequence judgement</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-012" fill="#5A626D" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="282.76">Low · Medium · High · Critical</tspan><tspan x="735" y="307.56">One lane with a causal rationale</tspan></text>
-<polyline id="SPC-L01-CARRY-A3-connector-013" points="336,344 336,402" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-014" points="336,402 331.0,392.0 341.0,392.0" fill="#24252A" />
-<polyline id="SPC-L01-CARRY-A3-connector-015" points="943,344 943,402" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-016" points="943,402 938.0,392.0 948.0,392.0" fill="#24252A" />
-<rect id="SPC-L01-CARRY-A3-shape-017" x="108" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-018" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="446.0">Governance Triage Record</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-019" fill="#5A626D" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="128" y="477.76">Initial and revised reasoning stay visible</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-020" x="715" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#24252A" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-021" fill="#24252A" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="446.0">Initial Risk Lane Map input</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-022" fill="#5A626D" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="477.76">Company completion and review remain</tspan><tspan x="735" y="502.56">pending</tspan></text>
-<polyline id="SPC-L01-CARRY-A3-connector-023" points="565,467 709,467" fill="none" stroke="#24252A" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-024" points="709,467 699.0,472.0 699.0,462.0" fill="#24252A" />
-<text id="SPC-L01-CARRY-A3-text-025" fill="#24252A" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="636.5" y="450.0">feeds</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-026" fill="#24252A" font-family="Inter, sans-serif" font-size="20" font-weight="700" text-anchor="start"><tspan x="108" y="593.0">Independent exit</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-027" fill="#5A626D" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">The AI may ___, but it must stop before ___ because ___.</tspan></text>
+<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
+  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
+  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
+  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
+  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
+</g>
+<text id="SPC-L01-CARRY-A3-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Keep the two judgements distinct</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">8 minutes: 3 shareback, 3 consequence bridge, 2 independent exit.</tspan></text>
+<rect id="SPC-L01-CARRY-A3-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#F8DCE8" stroke="none" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-005" x="108" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-006" x="109" y="208" width="455" height="9" rx="5" fill="#F8DCE8" stroke="none" stroke-width="2" />
+<text id="SPC-L01-CARRY-A3-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="251.0">GTL routing</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-008" fill="#525D6B" font-family="Inter, sans-serif" font-size="21" font-weight="400" text-anchor="start"><tspan x="128" y="283.76">Required information, review and</tspan><tspan x="128" y="309.8">stopping action</tspan></text>
+<rect id="SPC-L01-CARRY-A3-shape-009" x="715" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<rect id="SPC-L01-CARRY-A3-shape-010" x="716" y="208" width="455" height="9" rx="5" fill="#F8DCE8" stroke="none" stroke-width="2" />
+<text id="SPC-L01-CARRY-A3-text-011" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="251.0">Consequence judgement</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-012" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="282.76">Low · Medium · High · Critical</tspan><tspan x="735" y="307.56">One lane with a causal rationale</tspan></text>
+<polyline id="SPC-L01-CARRY-A3-connector-013" points="336,344 336,402" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A3-arrowhead-014" points="336,402 331.0,392.0 341.0,392.0" fill="#20242B" />
+<polyline id="SPC-L01-CARRY-A3-connector-015" points="943,344 943,402" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A3-arrowhead-016" points="943,402 938.0,392.0 948.0,392.0" fill="#20242B" />
+<rect id="SPC-L01-CARRY-A3-shape-017" x="108" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A3-text-018" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="446.0">Governance Triage Record</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-019" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="128" y="477.76">Initial and revised reasoning stay visible</tspan></text>
+<rect id="SPC-L01-CARRY-A3-shape-020" x="715" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
+<text id="SPC-L01-CARRY-A3-text-021" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="446.0">Initial Risk Lane Map input</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-022" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="477.76">Company completion and review remain</tspan><tspan x="735" y="502.56">pending</tspan></text>
+<polyline id="SPC-L01-CARRY-A3-connector-023" points="565,467 709,467" fill="none" stroke="#20242B" stroke-width="2.4" />
+<polygon id="SPC-L01-CARRY-A3-arrowhead-024" points="709,467 699.0,472.0 699.0,462.0" fill="#20242B" />
+<text id="SPC-L01-CARRY-A3-text-025" fill="#20242B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="636.5" y="450.0">feeds</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-026" fill="#20242B" font-family="Inter, sans-serif" font-size="20" font-weight="700" text-anchor="start"><tspan x="108" y="593.0">Independent exit</tspan></text>
+<text id="SPC-L01-CARRY-A3-text-027" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">The AI may ___, but it must stop before ___ because ___.</tspan></text>
 </svg>
