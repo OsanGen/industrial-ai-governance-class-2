@@ -22,7 +22,9 @@ Use **Next** and **Previous** to present the entire class. The cover and agenda 
 
 The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
 
-The cover’s inspection cell moves into the agenda’s third station in 340 ms. The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The three illustrations, editable diagrams, sample artwork and fonts load from the checkout.
+The cover asks **What would you let leave this factory?** A camera frames a worker, then the raw video and a proposed occupancy alert stop at the same boundary. The sequence plays once in about 4.5 seconds and holds for discussion. **Next** pulls back in 1.16 seconds to reveal the inspection cell at station 03 of the agenda. An outline follows the four station numbers in order and returns to the first one. With reduced motion, both opening pages appear complete immediately. Neither page advances automatically.
+
+The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The four OSAN factory miniatures, three lesson illustrations, editable diagrams, sample artwork and fonts load from the checkout.
 
 ## Speaker Notes
 
@@ -66,7 +68,7 @@ A checkout contains the full editable lesson. Start with the stable slide ID fro
 
 | To change | Edit |
 | --- | --- |
-| Cover or agenda wording, layout and visual details | [Opening sources](lesson/opening) and [opening styles](opening.css) |
+| Cover or agenda wording, layout and visual details | [Opening sources](lesson/opening), [factory artwork](assets/opening) and [opening styles](opening.css) |
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |

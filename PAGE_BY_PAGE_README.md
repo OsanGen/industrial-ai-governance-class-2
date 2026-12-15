@@ -98,22 +98,23 @@ Untimed.
 
 ### Text shown
 
-> INDUSTRIAL AI GOVERNANCE · CLASS 2
+> INDUSTRIAL AI GOVERNANCE CLASS 02
 >
-> Data Boundaries
-> in Industrial AI
+> Data Boundaries in Industrial AI
 >
-> What stays local, what can leave, and what evidence the decision needs.
+> What would you let leave this factory?
 >
-> Local capture
-> Transfer gate
-> Evidence
+> Raw video
+>
+> Zone B occupied
+>
+> Transfer held
 
 ### Visual shown
 
-The white title area uses Sora type and short pastel bars. The right panel shows the Meridian inspection cell on a navy blueprint grid with a raised platform and three traced callouts.
+A camera overlooks a technician at the Meridian inspection cell. Blue brackets frame the technician. The video and the proposed occupancy alert reach the same yellow boundary. A closed lock shows that both transfers are on hold.
 
-A one-time light sweep passes over the blueprint. Next moves the inspection cell into the smaller third station on the agenda through the shared 340 ms transition. Reduced motion opens the completed static views.
+The camera, scan and transfer sequence plays once over about 4.5 seconds. The title and question are visible throughout. The final view holds for discussion.
 
 <a id="page-02"></a>
 
@@ -125,37 +126,31 @@ Untimed.
 
 ### Text shown
 
+> INDUSTRIAL AI GOVERNANCE CLASS 02
+>
 > Agenda
-> 01
-> Stop the Line
 >
-> Revisit the AMR case when the workflow gains a path to action.
+> 01 Stop the Line
 >
-> 02
-> Draw the data boundary
+> Where must AI stop when it can change a robot’s route?
 >
-> Decide what industrial systems can capture, move, and retain.
+> 02 Draw the data boundary
 >
-> 03
-> What Leaves the Factory?
+> What can the factory capture, move and keep?
 >
-> Follow five streams through the interactive demo.
+> 03 What Leaves the Factory?
 >
-> 04
-> Defend the minimum data path
+> Trace five data streams in the factory demo.
 >
-> Propose a route and carry the decision and missing evidence into the assignment.
+> 04 Defend the minimum data path
 >
-> 01
-> 02
-> 03
-> 04
+> Propose a route and name the evidence you still need.
 
 ### Visual shown
 
-Four numbered agenda entries sit on the white panel. A connected blueprint route on the right shows an AMR, a transfer gate, the inspection cell and a decision record in the four matching stations.
+A 1.16-second pullback brings the inspection cell into station 03. The factory floor also shows a mobile robot at a pedestrian crossing, local servers and a review station. The outline moves through the four pastel station numbers, then returns to the first decision. On phones, the stations stack in reading order.
 
-The inspection cell arrives from the cover. Previous reverses the same shared transition. Next opens the A1 case and releases its handout. Reduced motion opens the completed static views.
+Previous returns to the cover. Next opens A1 and releases its handout. Reduced motion, print and script-free reading give the complete static views.
 
 <a id="page-03"></a>
 

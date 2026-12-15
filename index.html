@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="deck.css?v=61fcdb94a6b4">
   <link rel="stylesheet" href="factory-demo.css?v=85a56548fdd9">
   <link rel="stylesheet" href="story.css?v=761c0fbb0e67">
-  <link rel="stylesheet" href="opening.css?v=01fb9c105a9e">
+  <link rel="stylesheet" href="opening.css?v=6d4e00337697">
   <script defer src="factory-demo.js?v=d9f1f22b4b48"></script>
   <script defer src="spc-speaker-bridge.js?v=e5e980eee264"></script>
   <script defer src="presenter.js?v=bd8c467935cb"></script>
@@ -286,79 +286,92 @@
   <main id="workspace" aria-label="Class 2 presentation">
     <div id="deck">
 <article data-learner-phase="0" id="welcome" class="slide opening-slide opening-cover" data-short="Welcome" aria-labelledby="welcome-title">
+  <header class="opening-masthead">
+    <span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <p class="opening-eyebrow">Industrial AI Governance <span>Class 02</span></p>
+  </header>
   <div class="opening-copy">
-    <div class="opening-accent" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="opening-eyebrow">Industrial AI Governance · Class 2</p>
-    <h1 id="welcome-title" tabindex="-1"><span>Data Boundaries</span> <span>in Industrial AI</span></h1>
-    <p class="opening-subtitle">What stays local, what can leave, and what evidence the decision needs.</p>
+    <h1 id="welcome-title" tabindex="-1">Data <span>Boundaries</span> <small>in Industrial AI</small></h1>
+    <p class="opening-subtitle">What would you let<br> leave this factory?</p>
   </div>
-  <figure class="opening-stage" aria-label="The Meridian inspection cell with local capture, a transfer gate, and evidence callouts">
-    <svg class="opening-grid" viewBox="0 0 640 720" preserveAspectRatio="none" aria-hidden="true"><use href="#opening-grid"></use></svg>
-    <svg class="opening-plinth" viewBox="0 0 640 720" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M93 521L356 462L570 514L304 596L93 544Z" fill="#0D1B26" fill-opacity=".78"/>
-      <path d="M93 521L356 462L570 514L305 579Z" fill="#284657" stroke="#A4C4CF" stroke-opacity=".45"/>
-      <path d="M93 521L305 579L570 514V532L305 598L93 540Z" fill="#182C3C" stroke="#49687A"/>
-      <path d="M126 525L305 572L536 515M108 542L296 593M314 589L554 530" fill="none" stroke="#A4C4CF" stroke-opacity=".29"/>
-    </svg>
-    <img class="opening-machine" data-shared="opening-inspection" src="assets/spc_l02_20261208_r001__stk_002_l02_inspection.png" width="1536" height="1024" alt="An illustrative enclosed inspection machine with a component, camera, and compact sensors.">
-    <svg class="opening-traces" viewBox="0 0 640 720" preserveAspectRatio="none" aria-hidden="true">
-      <g class="trace-capture">
-        <path d="M63 178H164L219 233H249L294 309"/>
-        <circle cx="63" cy="178" r="3"/><circle cx="219" cy="233" r="2.2"/><circle cx="294" cy="309" r="3"/>
-      </g>
-      <g class="trace-gate">
-        <path d="M566 177H542L506 222V250L547 285V317"/>
-        <path d="M547 317V375M555 324V368" class="gate-mark"/>
-        <circle cx="566" cy="177" r="3"/><circle cx="506" cy="250" r="2.2"/><circle cx="547" cy="317" r="3"/>
-      </g>
-      <g class="trace-evidence">
-        <path d="M569 600H468L428 555H374L350 531"/>
-        <circle cx="569" cy="600" r="3"/><circle cx="428" cy="555" r="2.2"/><circle cx="350" cy="531" r="3"/>
-      </g>
-    </svg>
-    <span class="opening-callout trace-capture">Local capture</span>
-    <span class="opening-callout trace-gate">Transfer gate</span>
-    <span class="opening-callout trace-evidence">Evidence</span>
-    <span class="opening-sweep" aria-hidden="true"></span>
+  <figure class="opening-stage" aria-label="A camera sees a worker at the Meridian inspection cell. Both the raw video and a proposed occupancy alert stop at the factory boundary.">
+    <div class="inspection-bay">
+      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="A technician at a robotic inspection cell under a camera">
+      <svg class="camera-view" viewBox="0 0 1536 1024" aria-hidden="true">
+        <defs>
+          <path id="op-brackets" d="M1246 219H1188V277M1352 219H1410V277M1188 803V861H1246M1352 861H1410V803"/>
+          <clipPath id="op-glass"><path d="M538 166L973 129V546L538 588Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#op-glass)">
+          <path class="glass-sweep" d="M418 615L593 110H703L528 615ZM547 615L722 110H746L571 615Z" fill="#fff"/>
+        </g>
+        <g class="camera-beam">
+          <path d="M1262 110L1188 219H1410Z" fill="#DCEFFD" fill-opacity=".8"/>
+          <path d="M1188 219L1262 110L1410 219" fill="none" stroke="#235C7A" stroke-width="3" stroke-dasharray="10 9"/>
+          <circle cx="1262" cy="110" r="12" fill="#DCEFFD" stroke="#235C7A" stroke-width="4"/>
+        </g>
+        <g class="camera-focus" stroke-linejoin="round" fill="none">
+          <use href="#op-brackets" stroke="#fff" stroke-width="15"/>
+          <use href="#op-brackets" stroke="#235C7A" stroke-width="7"/>
+          <g class="camera-scan">
+            <path d="M1188 224H1410" stroke="#fff" stroke-width="11"/>
+            <path d="M1188 224H1410" stroke="#235C7A" stroke-width="5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="transfer">
+      <div class="transfer-records">
+        <div class="transfer-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="2"/><path d="M15.5 10L22 6.5V17.5L15.5 14"/></svg>
+          <span class="opening-callout">Raw video</span><i aria-hidden="true"></i>
+        </div>
+        <div class="transfer-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M7 17C7 12 17 12 17 17"/><circle cx="12" cy="9" r="2.8"/></svg>
+          <span class="opening-callout">Zone B occupied</span><i aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="transfer-stop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5M12 15v2"/></svg>
+        <span class="opening-callout">Transfer held</span>
+      </div>
+    </figcaption>
   </figure>
 <nav class="reading-nav" aria-label="Presentation controls"><span aria-disabled="true">Previous</span><a href="#agenda">Next</a></nav></article>
 <article data-learner-phase="0" id="agenda" class="slide opening-slide opening-agenda" data-short="Agenda" aria-labelledby="agenda-title">
+  <header class="opening-masthead">
+    <span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <p class="opening-eyebrow">Industrial AI Governance <span>Class 02</span></p>
+  </header>
   <div class="opening-copy">
-    <div class="opening-accent" aria-hidden="true"><i></i><i></i><i></i></div>
     <h1 id="agenda-title" tabindex="-1">Agenda</h1>
-    <ol class="agenda-list">
-      <li><span class="agenda-index" aria-hidden="true">01</span><div><strong>Stop the Line</strong><p>Revisit the AMR case when the workflow gains a path to action.</p></div></li>
-      <li><span class="agenda-index" aria-hidden="true">02</span><div><strong>Draw the data boundary</strong><p>Decide what industrial systems can capture, move, and retain.</p></div></li>
-      <li><span class="agenda-index" aria-hidden="true">03</span><div><strong>What Leaves the Factory?</strong><p>Follow five streams through the interactive demo.</p></div></li>
-      <li><span class="agenda-index" aria-hidden="true">04</span><div><strong>Defend the minimum data path</strong><p>Propose a route and carry the decision and missing evidence into the assignment.</p></div></li>
-    </ol>
   </div>
-  <figure class="opening-stage" aria-hidden="true">
-    <svg class="opening-grid" viewBox="0 0 640 720" preserveAspectRatio="none"><use href="#opening-grid"></use></svg>
-    <svg class="agenda-track" viewBox="0 0 640 720" preserveAspectRatio="none">
-      <path d="M197 200H427L460 233V461L427 498H197"/>
-      <path d="M197 210H423L450 237V457L423 488H197" class="agenda-track-echo"/>
-      <path d="M323 194L331 200L323 206M454 342L460 350L466 342M327 492L319 498L327 504" class="agenda-track-direction"/>
-    </svg>
-    <ol class="agenda-stations">
-      <li class="agenda-station">
-        <div class="agenda-specimen"><svg viewBox="0 0 144 88"><use href="#art-opening-amr"></use></svg></div>
-        <span>01</span>
-      </li>
-      <li class="agenda-station">
-        <div class="agenda-specimen"><svg viewBox="0 0 144 88"><use href="#art-gate"></use></svg></div>
-        <span>02</span>
-      </li>
-      <li class="agenda-station">
-        <div class="agenda-specimen"><img class="opening-machine" data-shared="opening-inspection" src="assets/spc_l02_20261208_r001__stk_002_l02_inspection.png" width="1536" height="1024" alt="An illustrative enclosed inspection machine with a component, camera, and compact sensors."></div>
-        <span>03</span>
-      </li>
-      <li class="agenda-station">
-        <div class="agenda-specimen"><svg viewBox="0 0 144 88"><use href="#art-record"></use></svg></div>
-        <span>04</span>
-      </li>
-    </ol>
-  </figure>
+  <ol class="opening-stage agenda-list">
+    <li class="agenda-station">
+      <img src="assets/opening/osan-crossing.webp" width="1536" height="1024" alt="A mobile robot approaches a pedestrian crossing">
+      <span class="agenda-index" aria-hidden="true">01</span>
+      <strong>Stop the Line</strong>
+      <p>Where must AI stop when it can change a robot’s route?</p>
+    </li>
+    <li class="agenda-station">
+      <img src="assets/opening/osan-edge.webp" width="1536" height="1024" alt="Local servers connected to a camera">
+      <span class="agenda-index" aria-hidden="true">02</span>
+      <strong>Draw the data boundary</strong>
+      <p>What can the factory capture, move and keep?</p>
+    </li>
+    <li class="agenda-station">
+      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="The same inspection cell and technician">
+      <span class="agenda-index" aria-hidden="true">03</span>
+      <strong>What Leaves the Factory?</strong>
+      <p>Trace five data streams in the factory demo.</p>
+    </li>
+    <li class="agenda-station">
+      <img src="assets/opening/osan-review.webp" width="1536" height="1024" alt="Two engineers review an inspection plan">
+      <span class="agenda-index" aria-hidden="true">04</span>
+      <strong>Defend the minimum data path</strong>
+      <p>Propose a route and name the evidence you still need.</p>
+    </li>
+  </ol>
 <nav class="reading-nav" aria-label="Presentation controls"><a href="#welcome">Previous</a><a href="#SPC-L01-CARRY-A1">Next</a></nav></article>
 <article data-learner-phase="1" id="SPC-L01-CARRY-A1" class="slide story-slide opening-scene" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 1/5" data-part="1" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1__heading" style="--accent:#F9E8AA" data-visual="panel" data-minutes="3" data-cues="[[&quot;SPC-L01-CARRY-A1__block_01&quot;, &quot;SPC-L01-CARRY-A1__block_02&quot;, &quot;SPC-L01-CARRY-A1__block_04&quot;]]"><header class="story-header"><p id="SPC-L01-CARRY-A1__eyebrow" class="copy story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1__heading" class="copy heading" tabindex="-1">Start where we left off</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A1__block_01" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_01">
 <p id="SPC-L01-CARRY-A1__block_01__text" class="copy">Stop the Line: The AI Safety Gate Sprint</p>
