@@ -1,4 +1,4 @@
-"""Build the four learner releases from their exact, separately supplied Markdown."""
+"""Build the learner releases from their exact, separately supplied Markdown."""
 
 import hashlib
 import json

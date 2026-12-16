@@ -189,19 +189,19 @@ def load_handoff(source):
         assets = json.loads(read(prefix + "ASSET_MANIFEST.json"))
         images = checked_images(assets, read)
         by_name = {asset["path"]: asset for asset in assets["assets"]}
-        fragments = {s["slide_id"]: (slide_html(s, by_name), diagram_svg(s, read, by_name)) for s in screens}
+        fragments = {s["slide_id"]: (slide_html(s, by_name), diagram_svg(s, read, by_name)) for s in screens[3:]}
         demo = contract["handoffs"]["visual_demo"]
         activity = contract["handoffs"]["activity"]
         manifest = {
-            "sections": [{"name": "Lesson 1 carryover", "slides": ids[:3]}, {"name": "Lesson 2", "slides": ids[3:]}],
+            "sections": [{"name": "Lesson 2", "slides": ids[3:]}],
             "player": {
                 "demoFrom": demo["from_slide"], "demoReturn": demo["return_slide"],
                 "activityScreens": activity["from_slides"], "rounds": activity["round_minutes"],
                 "closingTarget": activity["closing_target"], "run": contract["run_id"],
-                "carryoverMinutes": dict(zip(ids, contract["timing"]["l01_screen_minutes"])),
             },
         }
         if contract.get("revision_scope"):
-            manifest["player"]["aliases"] = {"SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"}
-            manifest["player"]["emphasisOnlySources"] = contract["revision_scope"]["changed_screen_ids"]
+            manifest["player"]["emphasisOnlySources"] = [
+                sid for sid in contract["revision_scope"]["changed_screen_ids"] if sid in fragments
+            ]
         return make_lesson(manifest, fragments, images)

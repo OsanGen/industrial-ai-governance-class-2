@@ -1,8 +1,41 @@
 # Class 2 build verification
 
+## Lesson 2 · December 15, 2026
+
+[From action boundaries to data boundaries](index.html) opens at **1 / 51**. The [previous build](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6) began with 12 earlier stops. The [overview](qa/slide-overview.jpg) and [page guide](PAGE_BY_PAGE_README.md) follow the new numbering.
+
+| Check | Result |
+| --- | --- |
+| First page | The retained slide matched the former page 13 pixel for pixel in desktop Chromium and phone WebKit. Previous is disabled. The menu and keyboard navigation start with Lesson 2. |
+| Content | The 44 teaching pages and five factory steps match the previous articles apart from the first page’s backward link. The two closing stops reuse the assignment pages. All 292 teaching text IDs, 18 chapter diagrams and 53 presenter cues remain. |
+| Navigation | Both browsers reached all 51 stops in order. Five retired URLs opened the new first page. The assignment handout is available from the start. |
+| Speaker notes | All 51 links point to the corresponding page and navigation ID. Tests used slide cues and a synthetic encrypted fixture. The encrypted instructor file is unchanged. |
+| Print | Chromium printed 49 distinct pages. All five factory tables fit their pages in both engines. |
+| Regression tests | Seven authoring tests passed. [Chromium](qa/results-chromium.json) and [WebKit](qa/results-webkit.json) each passed 220 layouts and 110 interaction checks, including the demo, activity clock, closing sequence, reduced motion and script-free links. |
+
+## Repeat the checks
+
+Use Node.js 20 or newer and the Playwright version pinned in `qa/`.
+
+```sh
+npm ci --prefix qa
+npm exec --prefix qa -- playwright install chromium webkit
+python3 -B build.py --check
+python3 -B qa/test_authoring.py
+node qa/verify.cjs --local /tmp/class2-chromium chromium
+node qa/verify.cjs --local /tmp/class2-webkit webkit
+```
+
+Set `RENDER=1` to capture desktop and phone screenshots.
+
+Current index.html SHA-256 is `f5b93eda98f6da60ab3e72512ad1c2371b4f08d88b96d7fdc7971c09c8e6ea0a`.
+
+<details>
+<summary>Historical checks for earlier releases and their original page numbers</summary>
+
 ## December 15, 2026 · OSAN teaching pages and interactive demo
 
-The comparison baseline is [the published OSAN opening](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/ddc1ea328ad4baa376bc98579d5628880c357b31). The results below cover the local release build. [All 63 stops](qa/slide-overview.jpg) · [Chromium](qa/results-chromium.json) · [WebKit](qa/results-webkit.json)
+The comparison baseline is [the published OSAN opening](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/ddc1ea328ad4baa376bc98579d5628880c357b31). The results below cover the local release build. [All 63 stops](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/slide-overview.jpg) · [Chromium](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/results-chromium.json) · [WebKit](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/results-webkit.json)
 
 | Check | Result |
 | --- | --- |
@@ -14,7 +47,7 @@ The comparison baseline is [the published OSAN opening](https://github.com/OsanG
 
 ## Earlier opening and carryover checks
 
-The two opening pages build on the published r004 deck at `492ef1951d373ab74236020941c236551852f312`. On December 9, 2026, the local browser suite passed in Chromium 158.0.8127.18 and WebKit 27.2. [Local presentation](index.html) · [Overview of all 63 stops](qa/slide-overview.jpg) · [Published r004 baseline](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/492ef1951d373ab74236020941c236551852f312)
+The two opening pages build on the published r004 deck at `492ef1951d373ab74236020941c236551852f312`. On December 9, 2026, the local browser suite passed in Chromium 158.0.8127.18 and WebKit 27.2. [Local presentation](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/index.html) · [Overview of all 63 stops](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/slide-overview.jpg) · [Published r004 baseline](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/492ef1951d373ab74236020941c236551852f312)
 
 ## Cover and agenda
 
@@ -72,20 +105,7 @@ Switching to a minimum event clears the route. If selected again, Controlled clo
 | Offline and print | PASS | Direct file navigation, script-free controls, all five factory fallbacks and phase-appropriate printing passed. The retained three PNGs load with contain placement. |
 | Authoring | PASS | The generated build is current. Five authoring regressions passed, including clean rebuilds, case updates and rejection of incomplete inputs. |
 
-Each engine passed **127 interaction checks** and **280 layouts** with zero errors. [Chromium results](qa/results-chromium.json) · [WebKit results](qa/results-webkit.json) · [Page guide](PAGE_BY_PAGE_README.md)
-
-## Repeat the checks
-
-Use Node.js 20 or newer and the Playwright version pinned in `qa/`.
-
-```sh
-npm ci --prefix qa
-npm exec --prefix qa -- playwright install chromium webkit
-python3 -B build.py --check
-python3 -B qa/test_authoring.py
-node qa/verify.cjs --local /tmp/class2-chromium chromium
-node qa/verify.cjs --local /tmp/class2-webkit webkit
-```
+Each engine passed **127 interaction checks** and **280 layouts** with zero errors. [Chromium results](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/results-chromium.json) · [WebKit results](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/qa/results-webkit.json) · [Page guide](https://github.com/OsanGen/industrial-ai-governance-class-2/blob/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6/PAGE_BY_PAGE_README.md)
 
 Set `RENDER=1` to capture desktop and phone screenshots. The original r003 package records the source baseline. Compare this revision with the editable local sources and the single specified copy replacement.
 
@@ -94,3 +114,5 @@ Set `RENDER=1` to capture desktop and phone screenshots. The original r003 packa
 | r004 correction handoff | `c390f655bd3cc7a2d51d703a9eee98056c31b65db64b87104529fa666aa60570` |
 | Earlier opening build | `fc0cf07f9ae5b8d2481bd44f2fc2011ef0977f80584d3e4de1e3ecb71f9a956a` |
 | December 15 OSAN index.html | `7e6d7df6de315a6579f20d79f4f3f5144e06ae696a8913e30deb48ebafde88ba` |
+
+</details>

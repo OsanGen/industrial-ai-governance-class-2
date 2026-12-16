@@ -13,7 +13,6 @@ const root = path.resolve(__dirname, "..");
 const entry = pathToFileURL(path.join(root, "index.html")).href;
 const errors = [];
 const report = {engine, entry:"index.html", screens:[], interactionChecks:[], errors};
-const opening = ["welcome", "agenda"];
 const render = process.env.RENDER === "1";
 fs.mkdirSync(evidence, {recursive:true});
 function check(pass, label) { if (!pass) errors.push(label); }
@@ -27,9 +26,7 @@ function layoutCheck(id) {
   const problems = [];
   const labels = [...slide.querySelectorAll([
     "h1", ".copy", ".story-source", ".story-eyebrow", ".story-art strong", ".story-art li span", ".story-art figcaption",
-    ".story-art .scope-stop", ".story-art svg text", ".record-sheet span", ".clock-face > span",
-    ".opening-eyebrow", ".opening-subtitle", ".opening-callout", ".agenda-list strong",
-    ".agenda-list p", ".agenda-index", ".agenda-station > span"
+    ".story-art .scope-stop", ".story-art svg text", ".record-sheet span", ".clock-face > span"
   ].join(", "))];
   const glyphs = [];
   for (const el of labels) {
@@ -72,21 +69,27 @@ async function main() {
   page.on("request",r=>{if (/^https?:/.test(r.url())) errors.push("External request " + r.url());});
   const shot = async (name, locator=page) => {if(render)await locator.screenshot({path:path.join(evidence,name+".png"),animations:"disabled"});};
   try {
-    let expected = await expectations(page,root,source);
-    if (!expected.pages) {
-      const local = await expectations(page,root,"--local");
-      expected.pages = local.pages;
-    }
+    const expected = await expectations(page,root,source);
     await page.goto(entry);
     await page.evaluate(()=>document.fonts.ready);
     const config = await page.locator("#deck-config").evaluate(el=>JSON.parse(el.textContent));
     const ids = expected.pages.map(p=>p.id);
-    const teachingOrder = [...opening, ...ids];
     const factory = JSON.parse(fs.readFileSync(path.join(root,"factory-case.json"),"utf8"));
-    const stopCount = teachingOrder.length + factory.steps.length + config.closingPages.length;
-    behavioral(await page.locator("#welcome").isVisible() && await page.locator("#previous").isDisabled() &&
-      await page.locator("#position-count").innerText() === "1 / 63" && stopCount === 63,
-      "The cover opens first with 63 total stops");
+    const demoFrom = expected.pages.filter(p=>p.source===expected.player.demoFrom).at(-1).id;
+    const articles = ids.flatMap(id=>id===demoFrom ? [id,...factory.steps.map(step=>step.id)] : [id]);
+    const closing = expected.pages.filter(p=>p.source===expected.player.closingTarget).map(p=>p.id);
+    const stopCount = articles.length + closing.length;
+    behavioral(expected.screens.length===18 && ids.length===44 && factory.steps.length===5 &&
+      closing.length===2 && stopCount===51 && config.demoFrom===demoFrom &&
+      JSON.stringify(config.closingPages)===JSON.stringify(closing),
+      "18 Lesson 2 chapters supply 44 teaching pages, five factory steps and two closing stops");
+    behavioral(ids[0]==="SLD-L02-01" && await page.locator("#deck > article:visible").count()===1 &&
+      await page.locator("#SLD-L02-01").isVisible() && await page.locator("#previous").isDisabled() &&
+      await page.locator("#position-count").innerText()==="1 / "+stopCount,
+      "Only the first Lesson 2 teaching page opens at the bare URL");
+    behavioral(JSON.stringify(await page.locator("#deck > article").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(articles) &&
+      JSON.stringify(await page.locator("#jump option").evaluateAll(els=>els.map(el=>el.value)))===JSON.stringify([...articles,"closing"]),
+      "The presentation and slide menu begin at Lesson 2 and include only the retained stops");
     const sourceTexts = expected.screens.flatMap(s=>s.text_elements);
     const actual = await page.locator(".story-slide .copy").evaluateAll(els=>els.map(el=>({element_id:el.id,text:el.textContent})));
     const actualIds = actual.map(x=>x.element_id);
@@ -96,7 +99,7 @@ async function main() {
     behavioral(JSON.stringify(await page.locator(".story-slide").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(ids),
       "Teaching pages follow the checked-in storyboard order");
     behavioral(expected.screens.every(s=>ids.includes(s.slide_id)), "Every original slide URL opens its first teaching page");
-    behavioral(expected.screens.reduce((n,s)=>n+s.animation.cues.length,0)===43, "All 43 revised presenter cue definitions are present in the lesson source");
+    behavioral(expected.screens.reduce((n,s)=>n+s.animation.cues.length,0)===36, "All 36 Lesson 2 presenter cue definitions are present in the lesson source");
     const fonts=await page.evaluate(()=>[...document.fonts].map(f=>[f.family,f.status]));
     check(fonts.length===2&&fonts.every(f=>f[1]==="loaded"),"Embedded fonts load offline");
     for(const asset of expected.assets)check(hash(fs.readFileSync(path.join(root,"assets",asset.path)))===asset.sha256,"Artwork hash "+asset.path);
@@ -111,7 +114,7 @@ async function main() {
         await page.keyboard.press("f");
         await page.locator("html.presenting").waitFor();
       }
-      for(const id of teachingOrder) {
+      for(const id of ids) {
         if(native) await page.evaluate(id=>{location.hash=id;},id);
         else await page.locator("#jump").selectOption(id);
         await page.locator("#"+id+":visible").waitFor();
@@ -121,8 +124,7 @@ async function main() {
         if(native || width===390)await shot((native?"desktop-":"phone-")+id);
         if(width<761) {
           await page.locator("#workspace").evaluate(el=>{el.scrollTop=el.scrollHeight;});
-          const lastContent = opening.includes(id) ? ".opening-stage" : ".story-source";
-          check(await page.locator("#"+id+" "+lastContent).evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable page content "+id);
+          check(await page.locator("#"+id+" .story-source").evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable page content "+id);
         }
       }
       if(native) await page.keyboard.press("f");
@@ -131,7 +133,15 @@ async function main() {
     let emphasis=0;
     for(const id of ids) {
       await page.locator("#jump").selectOption(id);
-      const cues=await page.locator("#"+id).evaluate(el=>JSON.parse(el.dataset.cues));
+      const source=expected.pages.find(p=>p.id===id).source;
+      const screenIndex=expected.screens.findIndex(s=>s.slide_id===source);
+      const {cues,rendered}=await page.locator("#"+id).evaluate((el,sourceCues)=>{
+        const groups=[...el.querySelectorAll("[data-group]")];
+        const cues=sourceCues.map(cue=>groups.filter(g=>cue.target_ids.includes(g.dataset.originGroup||g.id)).map(g=>g.id))
+          .filter(targets=>targets.length);
+        return {cues,rendered:JSON.parse(el.dataset.cues)};
+      },expected.screens[screenIndex].animation.cues);
+      check(JSON.stringify(cues)===JSON.stringify(rendered),"Rendered cue groups match the source on "+id);
       for(const targetIds of cues) {
         await page.keyboard.press("c");
         const actual=await page.locator("#"+id+" .emphasis").evaluateAll(els=>els.map(el=>el.id).sort());
@@ -143,20 +153,20 @@ async function main() {
       await page.keyboard.press("d");
       const svg=page.locator("#figure svg");
       await svg.waitFor();
-      const source=expected.pages.find(p=>p.id===id).source;
-      const panel=expected.panels[expected.screens.findIndex(s=>s.slide_id===source)];
+      const panel=expected.panels[screenIndex];
       const missing=await svg.evaluate((el,ids)=>ids.filter(id=>!el.querySelector("#"+id)),
         [...panel.native_elements,...panel.raster_references].map(el=>el.element_id));
       check(!missing.length,"Original diagram objects for "+id);
       await page.keyboard.press("Escape");
     }
     report.cuesChecked=emphasis;
+    behavioral(emphasis===53,"All 53 page-specific Lesson 2 emphasis steps are checked");
     const factoryPage = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
     factoryPage.setDefaultTimeout(12000);
     factoryPage.on("pageerror",e=>errors.push(e.message));
     try {
       await factoryPage.goto(entry);
-      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids:teachingOrder,behavioral,shot});
+      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids,behavioral,shot});
     } finally { await factoryPage.close(); }
 
     const animationPage = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"no-preference"});
@@ -175,27 +185,29 @@ async function main() {
             const after = to.getBoundingClientRect();
             move.matches = move.name === getComputedStyle(to).viewTransitionName;
             move.changed = ["x","y","width","height"].some(key=>Math.abs(move.before[key]-after[key])>5);
-            move.shrunk = after.width < before.width * .65;
           });
           transition.finished.then(()=>{move.finished=true;});
           return transition;
         };
       });
-      await animationPage.goto(entry+"#SPC-L01-CARRY-A1");
-      await animationPage.locator("#jump").selectOption("SPC-L01-CARRY-A2");
-      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .copy").evaluateAll(els=>els.every(el=>el.getClientRects().length))&&
-        await animationPage.evaluate(()=>window.storyMoves.length===0),"The changed workflow opens fully visible with no simulated actuation");
+      await animationPage.goto(entry);
+      const first=animationPage.locator("#"+ids[0]);
+      const initialCue=await first.evaluate(el=>JSON.parse(el.dataset.cues)[0]);
+      behavioral(await first.locator(".copy").evaluateAll(els=>els.length>0&&els.every(el=>el.getClientRects().length))&&
+        await animationPage.evaluate(()=>window.storyMoves.length===0),"Lesson 2 opens fully visible with no preceding transition");
       await animationPage.keyboard.press("c");
-      const emphasisStyle=await animationPage.locator("#SPC-L01-CARRY-A2__block_01").evaluate(el=>{
+      const firstTarget=first.locator("#"+initialCue[0]);
+      const emphasisStyle=await firstTarget.evaluate(el=>{
         const css=getComputedStyle(el,"::after");return [css.transitionDuration,css.transitionTimingFunction,css.borderTopWidth,css.borderTopColor];
       });
       behavioral(JSON.stringify(emphasisStyle)===JSON.stringify(["0.18s","ease-out","2px","rgb(36, 37, 42)"]),
         "Optional emphasis uses the specified 180ms ease-out charcoal border");
-      await animationPage.locator("#previous").click();await animationPage.locator("#next").click();
-      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .emphasis").count()===0,
-        "Returning to a revised page restores its complete static state");
+      await animationPage.locator("#next").click();await animationPage.locator("#previous").click();
+      behavioral(await first.isVisible()&&await first.locator(".emphasis").count()===0,
+        "Returning to the first page restores its complete static state");
       await animationPage.keyboard.press("r");
-      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2 .emphasis").count()===4,"Explicit replay starts the first revised emphasis group");
+      behavioral(JSON.stringify(await first.locator(".emphasis").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(initialCue),
+        "Explicit replay starts the first Lesson 2 emphasis group");
       await animationPage.locator("#jump").selectOption("SLD-L02-13");
       await animationPage.locator("#next").click();
       await animationPage.waitForFunction(()=>window.storyMoves.at(-1)?.finished);
@@ -206,77 +218,43 @@ async function main() {
       await animationPage.locator("#next").click();
       behavioral(await animationPage.evaluate(before=>window.storyMoves.length===before,before),
         "Reduced motion makes the new shared-illustration transitions instantaneous");
-      await animationPage.locator("#jump").selectOption("SPC-L01-CARRY-A2");
+      await animationPage.locator("#jump").selectOption(ids[0]);
       await animationPage.keyboard.press("c");
-      behavioral(await animationPage.locator("#SPC-L01-CARRY-A2__block_01").evaluate(el=>getComputedStyle(el,"::after").transitionDuration)==="0s",
-        "Reduced motion makes the revised emphasis instantaneous");
-      await animationPage.emulateMedia({reducedMotion:"no-preference"});
-      await animationPage.locator("#jump").selectOption("welcome");
-      const openingBefore = await animationPage.evaluate(()=>window.storyMoves.length);
-      await animationPage.locator("#next").click();
-      await animationPage.waitForFunction(previous=>window.storyMoves.length===previous+1 && window.storyMoves.at(-1).finished,openingBefore);
-      behavioral(await animationPage.locator("#agenda").isVisible() &&
-        await animationPage.evaluate(()=>window.storyMoves.at(-1).matches && window.storyMoves.at(-1).shrunk),
-        "The cover's inspection cell travels into a smaller agenda station");
-      await animationPage.emulateMedia({reducedMotion:"reduce"});
-      await animationPage.locator("#previous").click();
-      behavioral(await animationPage.locator("#welcome").isVisible() &&
-        await animationPage.evaluate(previous=>window.storyMoves.length===previous+1 &&
-          document.getElementById("welcome").getAnimations({subtree:true}).length===0,openingBefore),
-        "Reduced motion cuts back to the fully visible cover");
+      behavioral(await firstTarget.evaluate(el=>getComputedStyle(el,"::after").transitionDuration)==="0s",
+        "Reduced motion makes Lesson 2 emphasis instantaneous");
     } finally {await animationPage.close();}
 
     const handoutManifest=JSON.parse(fs.readFileSync(path.join(root,"lesson","manifest.json"),"utf8")).handouts;
     const releasePage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
     try {
       await releasePage.goto(entry);
-      await releasePage.locator("#next").click();
-      await releasePage.keyboard.press("d");
-      behavioral(await releasePage.locator("#agenda").isVisible() &&
-        await releasePage.locator("#learner-handout").evaluate(el=>el.hidden) &&
-        await releasePage.locator("#pacing").isHidden() && await releasePage.locator("#figure-dialog").isHidden(),
-        "The cover and agenda run before the first release or activity clock");
+      const assignment="handouts/assignment.html";
+      const learnerLink=releasePage.locator("#learner-handout");
+      behavioral(handoutManifest.length===1 && handoutManifest[0].id==="assignment" && handoutManifest[0].phase===4 &&
+        config.handouts.length===1 && config.handouts[0].phase===4 && config.handouts[0].href===assignment &&
+        await releasePage.locator("#deck > article").evaluateAll(els=>els.every(el=>el.dataset.learnerPhase==="4")),
+        "Only the phase 4 assignment is released throughout Lesson 2");
+      behavioral(await learnerLink.evaluate(el=>!el.hidden) && await learnerLink.getAttribute("href")===assignment &&
+        await learnerLink.textContent()==="Learner handout" && await releasePage.locator("#pacing").isHidden(),
+        "The assignment is available on the first page before the group activity clock");
       await releasePage.emulateMedia({media:"print"});
-      behavioral(JSON.stringify(await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(opening),
-        "Printing the opening includes the two opening pages");
+      const printed=await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>el.id));
+      behavioral(JSON.stringify(printed)===JSON.stringify(articles),
+        "Printing from the first page includes the complete lesson and factory walkthrough in order");
       await releasePage.emulateMedia({media:"screen"});
-      await releasePage.locator("#next").click();
-      behavioral(await releasePage.locator("#SPC-L01-CARRY-A1").isVisible() &&
-        await releasePage.locator("#learner-handout").getAttribute("href") === config.carryoverActivity.href,
-        "Next from the agenda exposes the shared r005 activity download");
-      for(const [id,phase] of [["SPC-L01-CARRY-A1",1],["SPC-L01-CARRY-A2",2],["SPC-L01-CARRY-A3",3],["SLD-L02-01",4]]) {
-        await releasePage.locator("#jump").selectOption(id);
-        const learnerLink = releasePage.locator("#learner-handout");
-        const expected = phase < 4 ? config.carryoverActivity : {href:"handouts/assignment.html", label:"Learner handout"};
-        behavioral((await learnerLink.getAttribute("href")).endsWith(expected.href) &&
-          await learnerLink.textContent() === expected.label &&
-          (phase === 4 || await releasePage.locator("#pacing").isHidden()),
-          "The activity link and pacing match phase " + phase);
-        await releasePage.emulateMedia({media:"print"});
-        const visible=await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>Number(el.dataset.learnerPhase)));
-        behavioral(visible.length>0&&visible.every(value=>value<=phase),"Print excludes later unreleased material in phase "+phase);
-        await releasePage.emulateMedia({media:"screen"});
-      }
-      for(const item of handoutManifest) {
-        behavioral(hash(fs.readFileSync(path.join(root,"lesson","handouts",item.source)))===item.sha256,"Exact reviewed learner release "+item.id);
-        await releasePage.goto(new URL("handouts/"+item.id+".html",entry).href);
-        await releasePage.evaluate(()=>document.fonts.ready);
-        const text=await releasePage.locator("main").innerText();
-        behavioral(!/instructor reasoning key|10-point triage rubric|an acceptable executive summary is/i.test(text),"Learner export excludes the instructor key "+item.id);
-        behavioral(await releasePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Learner handout fits a phone "+item.id);
-        if(item.id==="A1")behavioral(!/supervisor|live fleet manager|one.click/i.test(text)&&[1,2,3,4,5,6].every(n=>text.includes("Block "+n+".")),
-          "The initial learner release contains all six record blocks and preserves the A2 reveal");
-      }
-      await releasePage.goto(entry+"#SPC-L01-CARRY-A2-p03");
-      behavioral(await releasePage.locator("#SPC-L01-CARRY-A2-p02").isVisible(),"The retired A2 continuation URL opens the revised-record page");
-      await releasePage.locator("#next").click();
-      const phases=[];
-      for(let n=0;n<3;n++) {
-        phases.push(await releasePage.locator("#deck > article:visible").getAttribute("id"));
-        await releasePage.locator("#next").click();
-      }
-      behavioral(JSON.stringify(phases)===JSON.stringify(["SPC-L01-CARRY-A3","SPC-L01-CARRY-A3-p02","SPC-L01-CARRY-A3-p03"]),
-        "A3 keeps its report preview, consequence assessment and final lock pages in order");
+      const item=handoutManifest[0];
+      behavioral(hash(fs.readFileSync(path.join(root,"lesson","handouts",item.source)))===item.sha256,
+        "The assignment matches its reviewed Markdown hash");
+      await releasePage.goto(new URL(assignment,entry).href);
+      await releasePage.evaluate(()=>document.fonts.ready);
+      const text=await releasePage.locator("main").innerText();
+      behavioral(!/instructor reasoning key|10-point triage rubric|an acceptable executive summary is/i.test(text),
+        "The assignment excludes the instructor key");
+      behavioral(await releasePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"The assignment fits a phone");
+      await releasePage.getByRole("link",{name:"Presentation"}).click();
+      behavioral(await releasePage.locator("#"+closing[0]).isVisible() &&
+        await releasePage.locator("#position-count").innerText()===(articles.indexOf(closing[0])+1)+" / "+stopCount,
+        "The assignment returns to its original teaching page");
     } finally {await releasePage.close();}
 
     await page.setViewportSize({width:1280,height:800});
@@ -331,14 +309,18 @@ async function main() {
     try {
       await staticPage.goto(entry);
       behavioral(await staticPage.locator(".copy:visible").count()===sourceTexts.length,"Script-free reading includes every teaching text");
-      for(const nextId of ["agenda","SPC-L01-CARRY-A1"]) {
-        await staticPage.locator(".reading-nav:visible").getByRole("link",{name:"Next"}).click();
-        check(staticPage.url().endsWith("#"+nextId),"Script-free opening link reaches "+nextId);
-      }
-      for(let n=0;n<5;n++)await staticPage.locator(".reading-nav:visible").getByRole("link",{name:"Next"}).click();
-      behavioral(staticPage.url().endsWith("#SPC-L01-CARRY-A2"),"Ordinary HTML links traverse the opener, agenda, and five A1 pages");
-      await staticPage.goto(entry+"#"+ids.at(-1));
       const nav=()=>staticPage.locator(".reading-nav:visible");
+      behavioral(await nav().count()===1 && await nav().evaluate(el=>el.closest("article").id)===ids[0] &&
+        await nav().getByRole("link",{name:"Previous"}).count()===0,
+        "Script-free reading begins on the first Lesson 2 page without a previous stop");
+      behavioral(await staticPage.locator(".reading-nav").evaluateAll(els=>els.every(el=>
+        el.querySelector(".reading-handout")?.getAttribute("href")==="handouts/assignment.html")),
+        "All script-free navigation bars offer the assignment handout");
+      for(const nextId of ids.slice(1,3)) {
+        await nav().getByRole("link",{name:"Next"}).click();
+        check(staticPage.url().endsWith("#"+nextId),"Script-free Lesson 2 link reaches "+nextId);
+      }
+      await staticPage.goto(entry+"#"+ids.at(-1));
       await nav().getByRole("link",{name:"Next"}).click();await nav().getByRole("link",{name:"Next"}).click();
       await nav().getByRole("link",{name:"Previous"}).click();await nav().getByRole("link",{name:"Previous"}).click();
       behavioral(staticPage.url().endsWith("#"+ids.at(-1)),"Script-free controls traverse both closing pages in both directions");

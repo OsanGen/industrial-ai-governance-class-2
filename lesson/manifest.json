@@ -1,14 +1,6 @@
 {
   "sections": [
     {
-      "name": "Lesson 1 carryover",
-      "slides": [
-        "SPC-L01-CARRY-A1",
-        "SPC-L01-CARRY-A2",
-        "SPC-L01-CARRY-A3"
-      ]
-    },
-    {
       "name": "Lesson 2",
       "slides": [
         "SLD-L02-01",
@@ -49,23 +41,7 @@
     ],
     "closingTarget": "SLD-L02-06",
     "run": "spc_l02_20261209_r003",
-    "carryoverMinutes": {
-      "SPC-L01-CARRY-A1": 10,
-      "SPC-L01-CARRY-A2": 12,
-      "SPC-L01-CARRY-A3": 8
-    },
-    "carryoverActivity": {
-      "label": "Activity download",
-      "title": "Stop the Line · r005 student activity",
-      "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/"
-    },
-    "aliases": {
-      "SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"
-    },
     "emphasisOnlySources": [
-      "SPC-L01-CARRY-A1",
-      "SPC-L01-CARRY-A2",
-      "SPC-L01-CARRY-A3",
       "SLD-L02-01",
       "SLD-L02-02",
       "SLD-L02-06",
@@ -94,30 +70,6 @@
     }
   ],
   "handouts": [
-    {
-      "id": "A1",
-      "title": "A1 · Initial record",
-      "source": "A1.md",
-      "sha256": "98621125eab20f73d60211cd26b919c6ea9a552d0b09dda444e30b5d32b762e1",
-      "release": "start",
-      "phase": 1
-    },
-    {
-      "id": "A2",
-      "title": "A2 · Workflow change",
-      "source": "A2.md",
-      "sha256": "de2a6b071e268a7996fd70b89a013a34fb1460b5a35a7598aa7ae1655a2dbf3f",
-      "release": "after_initial_record",
-      "phase": 2
-    },
-    {
-      "id": "A3",
-      "title": "A3 · Bridge and exit",
-      "source": "A3.md",
-      "sha256": "6d13943b2923c95792e38a76b24157353e0bf5e51e7c8ed38a9296891b36e8c8",
-      "release": "after_revised_record",
-      "phase": 3
-    },
     {
       "id": "assignment",
       "title": "Assignment handoff",

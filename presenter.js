@@ -62,10 +62,7 @@
     clearInterval(clockInterval);
     const source = current.dataset.source || current.id;
     const isActivity = config.activityScreens.includes(source);
-    const phase = Number(current.dataset.learnerPhase);
-    const useChatPacing = config.carryoverActivity && phase >= 1 && phase <= 3;
-    const minutesOnSlide = useChatPacing ? 0
-      : Number(current.dataset.minutes) || config.carryoverMinutes[source] || config.carryoverMinutes[index];
+    const minutesOnSlide = Number(current.dataset.minutes);
     byId("pacing").hidden = !minutesOnSlide && !isActivity;
     byId("remaining").hidden = !isActivity;
     byId("restart-clock").hidden = true;
@@ -139,14 +136,13 @@
       handoutLink.textContent = handout.label || "Learner handout";
     }
     const demo = current.classList.contains("factory-step");
-    const opening = current.classList.contains("opening-slide");
     const closing = index >= pages.length;
     root.classList.toggle("in-factory", demo);
     for (const page of pages) page.hidden = page !== current;
     cues = JSON.parse(current.dataset.cues || "[]");
     clearCues();
     if (demo) factory?.setStep(current);
-    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo || opening;
+    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo;
     const title = current.querySelector("h1");
     document.title = title.textContent + " · Class 2";
     byId("jump").value = closing ? "closing" : current.id;

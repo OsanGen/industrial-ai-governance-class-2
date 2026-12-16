@@ -4,6 +4,13 @@ const path = require("node:path");
 
 module.exports = async function lessonExpectations(page, root, source) {
   const read = file => fs.readFileSync(file, "utf8");
+  const lesson = path.join(root, "lesson");
+  const manifest = JSON.parse(read(path.join(lesson, "manifest.json")));
+  const storyboard = JSON.parse(read(path.join(lesson, "storyboard.json")));
+  const chapters = manifest.sections.flatMap(section => section.slides);
+  const pages = chapters.flatMap(id => storyboard[id].map((spec, i) => ({
+    id: i ? id + "-p" + String(i + 1).padStart(2, "0") : id, source: id
+  })));
   if (source !== "--local") {
     const folder = fs.existsSync(path.join(source,"builder","prezi")) ? path.join(source,"builder","prezi") : source;
     const filename = fs.readdirSync(folder).find(name=>name.endsWith("__SLIDE_CONTRACTS.json"));
@@ -11,17 +18,23 @@ module.exports = async function lessonExpectations(page, root, source) {
     const handoff = name => JSON.parse(read(path.join(folder, prefix + name)));
     const contract = handoff("SLIDE_CONTRACTS.json");
     const {visual_demo, activity} = contract.handoffs;
+    // Older handoffs also contain Lesson 1. Keep each retained chapter paired with its diagram.
+    const panels = handoff("PANEL_GEOMETRY.json").panels;
+    const indices = chapters.map(id => {
+      const index = contract.screens.findIndex(screen => screen.slide_id === id);
+      if (index < 0 || !panels[index]) throw Error("Missing handoff slide or diagram for " + id);
+      return index;
+    });
     return {
-      screens: contract.screens,
+      pages,
+      screens: indices.map(index => contract.screens[index]),
       player: {demoFrom: visual_demo.from_slide, demoReturn: visual_demo.return_slide, closingTarget: activity.closing_target},
       assets: handoff("ASSET_MANIFEST.json").assets,
-      panels: handoff("PANEL_GEOMETRY.json").panels
+      panels: indices.map(index => panels[index])
     };
   }
-  const folder = path.join(root, "lesson");
-  const manifest = JSON.parse(read(path.join(folder, "manifest.json")));
-  const fragments = manifest.sections.flatMap(section => section.slides).map(id => ({
-    id, html: read(path.join(folder, "slides", id + ".html")), svg: read(path.join(folder, "diagrams", id + ".svg"))
+  const fragments = chapters.map(id => ({
+    id, html: read(path.join(lesson, "slides", id + ".html")), svg: read(path.join(lesson, "diagrams", id + ".svg"))
   }));
   const expected = await page.evaluate(sources => {
     const parser = new DOMParser();
@@ -42,8 +55,5 @@ module.exports = async function lessonExpectations(page, root, source) {
     }
     return {screens, panels};
   }, fragments);
-  const storyboard = JSON.parse(read(path.join(folder, "storyboard.json")));
-  const pages = manifest.sections.flatMap(section => section.slides).flatMap(id =>
-    storyboard[id].map((spec, i) => ({id: i ? id + "-p" + String(i + 1).padStart(2, "0") : id, source: id})));
   return {...expected, pages, assets: manifest.assets, player: manifest.player};
 };

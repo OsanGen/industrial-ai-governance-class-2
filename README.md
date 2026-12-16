@@ -1,12 +1,12 @@
 # Class 2 · Industrial AI Governance
 
-The deck opens with **Data Boundaries in Industrial AI** and an illustrated agenda, followed by a guided tour of Meridian Precision Works. Open the rebuilt presentation in a browser with the folder contents together. [Local presentation](index.html) · [Published course site](https://osangen.github.io/industrial-ai-governance-class-2/)
+Class 2 starts with [From action boundaries to data boundaries](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01). Open the [published course site](https://osangen.github.io/industrial-ai-governance-class-2/) or keep the checkout together and open the [local presentation](index.html).
 
-The page-by-page guide records the displayed text, visuals, timing and motion for all 63 stops, including the interactive factory variants. [Page-by-page README](PAGE_BY_PAGE_README.md)
+The [page-by-page guide](PAGE_BY_PAGE_README.md) records the displayed text, visuals, timing and motion for all 51 stops, including the interactive factory variants.
 
 ## Present the lesson
 
-Use **Next** and **Previous** to present the entire class. The cover and agenda lead into 54 teaching pages from 21 source chapters, five factory screens and two closing assignment pages. Press **Next** on the agenda to enter the A1 carryover and release its learner handout.
+Use **Next** and **Previous** to move through 44 teaching pages from 18 chapters, five factory screens and two closing assignment pages. **Tools → Learner handout** opens the [assignment handoff](handouts/assignment.html) from the first page onward.
 
 **Slides** opens the index, and **Tools** contains presenter controls. Original slide links open the first page of their chapter. A continuation such as `#SLD-L02-13-p02` opens that page directly. On phones, scroll within a page to reach its source note. The two navigation buttons stay anchored below the reading area.
 
@@ -20,27 +20,15 @@ Use **Next** and **Previous** to present the entire class. The cover and agenda 
 | Close the diagram or clear emphasis | Escape |
 | Enter or exit presentation view | F |
 
-The 43 source cue sets supply 64 page-specific emphasis steps. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
+The 36 source cue sets supply 53 emphasis steps across the 44 teaching pages. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
 
-The cover asks **What would you let leave this factory?** A camera frames a worker, then the raw video and a proposed occupancy alert stop at the same boundary. The sequence plays once in about 4.5 seconds and holds for discussion. **Next** pulls back in 1.16 seconds to reveal the inspection cell at station 03 of the agenda. An outline follows the four station numbers in order and returns to the first one. With reduced motion, both opening pages appear complete immediately. Neither page advances automatically.
-
-The eight revised teaching chapters open in a complete static state and offer presenter-controlled emphasis. Other page changes use a short directional glide. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The four agenda scenes and 18 additional OSAN illustrations load from the checkout along with the original lesson artwork, diagrams and fonts. The factory demo uses the same physical objects as the teaching pages. Record samples, control states, numbers and evidence prompts remain editable.
+Slides 1, 2, 6, 14 and 17 open in a complete static state with presenter-controlled emphasis. Other pages use a short directional glide or a shared illustration transition. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The factory demo uses the same illustrations as the teaching pages. Record samples, control states, numbers and evidence prompts remain editable.
 
 ## Speaker Notes
 
-Open the private instructor link, then click **Speaker Notes**. On a phone, open **Tools → Speaker Notes**. The hosted viewer opens at the current slide in a second tab and follows Next, Previous, slide jumps and the closing reminders. Its slide menu is available in manual mode. The supplied scripts begin with the first A1 page, after the cover and agenda. Use the ordinary presentation URL for the class.
+Open the private instructor link, then click **Speaker Notes**. On a phone, open **Tools → Speaker Notes**. The hosted viewer opens at the current slide in a second tab and follows Next, Previous, slide jumps and the closing reminders. Its slide menu is available in manual mode. Use the ordinary presentation URL for the class.
 
 The instructor link carries the key in its URL fragment. The browser removes the key from the address bar and keeps it for that tab. The hosted notes are encrypted and the tabs share only the current slide key and position. To publish revised scripts, run `node authoring/pack_speaker_notes.cjs <private-notes.json> <private-key-file>` with both inputs stored outside the checkout. Reuse the same key file to keep existing instructor links working.
-
-## Finish the Lesson 1 activity
-
-The ten carryover pages support the 30-minute **Stop the Line** r005 activity. Start with one Markdown file in one shared AI chat. The team uses the first ten minutes to start, answer the initial questions and freeze its record. Follow the chat stages for the reveal, revision, consequence judgement and final lock. Feedback and selected sharebacks come after the lock, followed by individual exits.
-
-The instructor advances to A2 with **Next** after the chat accepts **REVEAL THE TWIST**. The chat keeps the initial reasoning beside the revisions. GTL routing identifies required information, review or stopping action. The separate A2 consequence judgement records potential effects, a rationale and a reassessment trigger.
-
-**Tools → Activity download** opens the [student download site](https://stop-the-line-activity.oscarsangenai.chatgpt.site/) throughout the carryover. The assignment handoff becomes available through **Tools → Learner handout** on entering Lesson 2. The complete presentation is instructor material.
-
-Before A1, printing includes the cover and agenda. During the carryover, printing includes the current and preceding phases. On entering Lesson 2, the complete teaching series is printable. The instructor master, reasoning key, source PDFs and rollback archive stay outside this checkout. Original chapter links still work. The former `#SPC-L01-CARRY-A2-p03` continuation opens the revised-record page.
 
 ## What Leaves the Factory?
 
@@ -64,18 +52,17 @@ After expiry, return to the first page of slide 17 and select **Restart clock** 
 
 ## Edit and rebuild
 
-A checkout contains the full editable lesson. Start with the stable slide ID from the live URL. For example, slide 15 uses `SLD-L02-15` for both its HTML and its diagram.
+The [lesson manifest](lesson/manifest.json) defines which chapters the build assembles and in what order. Earlier source files remain in the checkout for reference. Only the listed chapters appear in the presentation. Start with the stable slide ID from the live URL. For example, slide 15 uses `SLD-L02-15` for both its HTML and its diagram.
 
 | To change | Edit |
 | --- | --- |
-| Cover or agenda wording, layout and visual details | [Opening sources](lesson/opening), [factory artwork](assets/opening) and [opening styles](opening.css) |
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |
-| Factory scenes and 3D objects | [Meridian illustrations](assets/meridian), [image registry](authoring/miniatures.py) and [teaching visuals](authoring/visuals.py). The layer diagram frames each plate independently. Keep the five plates aligned with their labels when replacing its artwork. |
+| Factory scenes and 3D objects | [Factory stations](assets/opening), [Meridian illustrations](assets/meridian), [image registry](authoring/miniatures.py) and [teaching visuals](authoring/visuals.py). The layer diagram frames each plate independently. Keep the five plates aligned with their labels when replacing its artwork. |
 | Shared specimen and workflow illustrations | [Artwork](lesson/artwork.svg). The build embeds the editable symbols for the teaching pages and factory demo. |
 | Slide order, sections, pacing, or the closing destination | [Lesson manifest](lesson/manifest.json) |
-| Learner handout content and release identity | The four Markdown sources in [lesson/handouts](lesson/handouts) and their reviewed hashes in the lesson manifest. Rebuild to generate [handouts](handouts). |
+| Learner handout content and release identity | The [assignment source](lesson/handouts/assignment.md) and its reviewed hash in the lesson manifest. Rebuild to generate the [assignment handoff](handouts/assignment.html). |
 | The factory walkthrough order, narratives, streams, or worked examples | [Factory case](factory-case.json). Each step’s `view` selects its controls and printable table. |
 | Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), [deck styles](deck.css), and [teaching-page styles](story.css) |
 | Factory controls and layout | [Demo script](factory-demo.js) and [demo styles](factory-demo.css) |
@@ -87,9 +74,9 @@ python3 build.py
 python3 build.py --check
 ```
 
-The build uses the Python standard library. It checks that every source text appears exactly once across the teaching pages, including every table row and decision prompt. It verifies the exact learner-release hashes before generating their HTML. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection description. The observation page and the factory workbench share the opening’s inspection cell. Its diagram and the slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
+The build uses the Python standard library. It checks that each selected chapter’s source text appears exactly once across its teaching pages, including every table row and decision prompt. It verifies the assignment handout’s hash before generating its HTML. It generates the slide menu, screen counts, and script-free navigation from the presentation order. Slide 15 supplies the demo’s observation list and inspection description. The observation page and factory workbench share the same inspection cell. The slide 15 diagram and slide 16 comparison each feed both the presenter tool and the walkthrough. Stylesheet and script URLs update automatically when their contents change.
 
-GitHub Pages serves the files committed and pushed to `main`. Include the source edits, rebuilt [index.html](index.html) and generated handouts in an authorized release. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken source references. [Browser checks](QA.md#repeat-the-browser-checks)
+GitHub Pages serves the files committed and pushed to `main`. Include the source edits, rebuilt [index.html](index.html) and generated assignment handout in an authorized release. The `--check` command reports a stale build without writing any files. Run `python3 qa/test_authoring.py` to exercise a clean rebuild, content edits, demo reordering, and broken source references. [Browser checks](QA.md)
 
 Use the local editable lesson for rebuilds of this revision. The original r003 ZIP remains the source reference for the published baseline, with the F08 sentence and r004 diagrams applied in this checkout. The builder also accepts a compatible handoff ZIP, its extracted root or its `builder/prezi` directory.
 
@@ -97,6 +84,6 @@ Headings use Sora and body copy uses Inter. The bundled Latin font files are emb
 
 ## Instructor inputs
 
-The handoff leaves the exact individual assignment workload, due date and live LMS destination open. The two activities each allocate 30 minutes. The total class duration, including teaching and transitions, still needs instructor confirmation.
+The handoff leaves the exact individual assignment workload, due date and live LMS destination open. The group activity on slides 17–18 takes 30 minutes. The total class duration, including teaching and transitions, still needs instructor confirmation.
 
 See the [build verification](QA.md) for the tested browsers, layouts and classroom sequence.

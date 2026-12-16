@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("lesson", "assets", "fonts", "authoring", "build.py", "factory-case.json",
           "player.template.html", "presenter.js", "spc-speaker-bridge.js", "factory-demo.js",
-          "deck.css", "factory-demo.css", "story.css", "opening.css")
+          "deck.css", "factory-demo.css", "story.css")
 
 
 class AuthoringTest(unittest.TestCase):
@@ -55,6 +55,17 @@ class AuthoringTest(unittest.TestCase):
         self.assertEqual(before.keys(), after.keys())
         self.assertEqual([name for name in before if before[name] != after[name]], [b"deck.css"])
 
+    def test_presentation_starts_with_lesson_two(self):
+        self.run_build()
+        html = self.index.read_text()
+        slides = re.findall(r'<article\b[^>]*?\bid="([^"]+)"', html)
+        self.assertEqual(slides[0], "SLD-L02-01")
+        self.assertEqual(len(slides), 49)
+        self.assertIn('id="position-count">1 / 51</span>', html)
+        self.assertNotRegex(html, r'SPC-L01-CARRY|id="(?:welcome|agenda)"|stop-the-line-activity')
+        self.assertIn('href="handouts/assignment.html"', html)
+        self.assertIn('<span aria-disabled="true">Previous</span><a href="#SLD-L02-01-p02">Next</a>', html)
+
     def test_factory_artwork_required_before_build(self):
         (self.root / "assets/meridian/layers.webp").unlink()
         self.assertIn("Missing factory artwork: assets/meridian/layers.webp", self.run_build(expected=1))
@@ -91,7 +102,7 @@ class AuthoringTest(unittest.TestCase):
         published = self.index.read_bytes()
         path = self.root / "lesson/storyboard.json"
         storyboard = json.loads(path.read_text())
-        storyboard["SPC-L01-CARRY-A1"][0]["blocks"].remove(2)
+        storyboard["SLD-L02-01"][0]["blocks"].remove(2)
         path.write_text(json.dumps(storyboard))
         self.assertIn("coverage failed", self.run_build(expected=1))
         self.assertEqual(published, self.index.read_bytes())
@@ -107,10 +118,10 @@ class AuthoringTest(unittest.TestCase):
     def test_altered_learner_release_keeps_existing_outputs(self):
         self.run_build()
         published = self.index.read_bytes()
-        handout = self.root / "handouts/A1.html"
+        handout = self.root / "handouts/assignment.html"
         exported = handout.read_bytes()
-        self.assertIn(b'<strong>Team identifier:</strong> ______<br>', exported)
-        source = self.root / "lesson/handouts/A1.md"
+        self.assertIn(b'<h3>Carry the boundary forward</h3>', exported)
+        source = self.root / "lesson/handouts/assignment.md"
         source.write_text(source.read_text() + "\nUnreviewed additional content.\n")
         self.assertIn("differs from its reviewed source", self.run_build(expected=1))
         self.assertEqual(published, self.index.read_bytes())

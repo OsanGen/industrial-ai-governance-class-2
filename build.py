@@ -30,21 +30,6 @@ class Page:
     phase: int = 4
 
 
-def opening_pages(root, machine):
-    inspection = (
-        f'<img class="opening-machine" data-shared="opening-inspection" src="assets/{escape(machine["path"])}" '
-        f'width="{machine["width_px"]}" height="{machine["height_px"]}" alt="{escape(machine["alt"])}">'
-    )
-    pages = []
-    for page_id, label in (("welcome", "Welcome"), ("agenda", "Agenda")):
-        template = root / "lesson" / "opening" / f"{page_id}.html"
-        html = template.read_text(encoding="utf-8").strip()
-        if not re.match(rf'<article\b[^>]*\sid="{page_id}"', html) or not html.endswith("</article>"):
-            raise ValueError(f"{template.name} must contain the {page_id} article")
-        pages.append(Page(page_id, label, html.replace("@@INSPECTION@@", inspection), phase=0))
-    return pages
-
-
 def ordered_sections(lesson, case, machine, chapters):
     config = lesson.player
     intro = lesson.slides[config["demoFrom"]]
@@ -59,15 +44,13 @@ def ordered_sections(lesson, case, machine, chapters):
     for section in lesson.sections:
         pages = []
         for sid in section["slides"]:
-            slide = lesson.slides[sid]
-            phase = list(config["carryoverMinutes"]).index(sid) + 1 if sid in config["carryoverMinutes"] else 4
             for page in chapters[sid]:
                 html = page.html
                 if sid == config["demoFrom"] and page is chapters[sid][-1]:
                     html = html.replace("<article ", "<article data-machine-source ", 1)
-                label = page.label.removeprefix("Slide ").removeprefix("Carryover ")
+                label = page.label.removeprefix("Slide ")
                 title = unescape(re.sub(r"</?mark>", "", re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]))
-                pages.append(Page(page.id, f"{label} · {title}", html, phase))
+                pages.append(Page(page.id, f"{label} · {title}", html))
             if sid == config["demoFrom"]:
                 for step in case["steps"]:
                     pages.append(Page(step["id"], "Factory · " + step["tab"], demo[step["id"]]))
@@ -141,11 +124,8 @@ def render(root, lesson, handouts):
     machine = {"path": scene["src"].removeprefix("assets/"), "width_px": int(scene["width"]),
                "height_px": int(scene["height"]), "alt": scene["alt"]}
     chapters = teaching_pages(root, lesson)
-    sections = [("Opening", opening_pages(root, machine)), *ordered_sections(lesson, case, machine, chapters)]
+    sections = ordered_sections(lesson, case, machine, chapters)
     config = dict(lesson.player)
-    activity = config.get("carryoverActivity")
-    if activity:
-        handouts = [dict(activity, phase=item["phase"]) if 1 <= item["phase"] <= 3 else item for item in handouts]
     config["handouts"] = handouts
     config["demoFrom"] = chapters[config["demoFrom"]][-1].id
     config["closingPages"] = [page.id for page in chapters[config["closingTarget"]]]

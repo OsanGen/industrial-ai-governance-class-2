@@ -28,7 +28,18 @@
       else if (remembered) localStorage.removeItem(browserAccessStorage);
     } catch { /* The presentation link still works with storage disabled. */ }
   }
-  const opening = new Map([["welcome", "Data Boundaries in Industrial AI"], ["agenda", "Agenda"]]);
+  const lessonLength = 51;
+  // The original encrypted bundle also contains ten carryover scripts.
+  // Use stable navigation IDs, including the two separate closing visits.
+  function lessonPages(pages) {
+    const lesson = pages.filter(({navigation_key: key}) =>
+      /^(?:SLD-L02-\d{2}(?:-p\d+)?|VDM-L02-S\d{2}|closing-assignment(?:-2)?)$/.test(key));
+    if (lesson.length !== lessonLength || lesson[0].navigation_key !== "SLD-L02-01" ||
+        new Set(lesson.map(page => page.navigation_key)).size !== lessonLength) {
+      throw Error("Incomplete Lesson 2 navigation");
+    }
+    return lesson;
+  }
   let notesByKey = null;
   let usingSlideCues = false;
   let expectedKeys = [];
@@ -36,7 +47,7 @@
   let lastRendered = "";
   let lastRejected = "";
   let lastSignal = 0;
-  let currentIndex = opening.size;
+  let currentIndex = 0;
   const jump = byId("notes-slide");
 
   const setText = (id, value) => { byId(id).textContent = value || ""; };
@@ -97,11 +108,6 @@
     setText("sync-state", usingSlideCues ? (synced ? "Synced · slide cues" : "Manual slide cues")
       : (synced ? "Synced to presentation" : "Manual notes"));
     const entry = notesByKey.get(state.navigation_key);
-    if (!entry) {
-      setText("page-kind", "Opening");
-      showMessage(opening.get(state.navigation_key), "The supplied notes begin on Start where we left off, the first A1 page.");
-      return;
-    }
     setText("page-kind", entry.kind);
     setText("page-title", entry.title);
     byId("page-message").hidden = true;
@@ -159,9 +165,8 @@
   }
 
   function showLinkedSlide() {
-    const index = Number(connection.get("page")) - 1;
-    if (expectedKeys[index] === connection.get("key")) manual(index);
-    else manual();
+    const index = expectedKeys.indexOf(connection.get("key"));
+    manual(index < 0 ? currentIndex : index);
   }
 
   jump.addEventListener("change", () => manual(Number(jump.value)));
@@ -200,9 +205,9 @@
 
   function start(pages) {
     notesByKey = new Map(pages.map(page => [page.navigation_key, page]));
-    expectedKeys = [...opening.keys(), ...notesByKey.keys()];
+    expectedKeys = [...notesByKey.keys()];
     for (const [index, key] of expectedKeys.entries()) {
-      const title = opening.get(key) || notesByKey.get(key).title;
+      const title = notesByKey.get(key).title;
       jump.append(new Option(`${index + 1} · ${title}`, String(index)));
     }
     if (latest) render(latest);
@@ -217,8 +222,7 @@
     if (!response.ok) throw Error("Slides unavailable");
     const presentation = new DOMParser().parseFromString(await response.text(), "text/html");
     const stops = [...presentation.querySelectorAll("#deck > article"), ...presentation.querySelectorAll("#deck .closing-anchor")];
-    if (stops.length <= opening.size) throw Error("Slides unavailable");
-    return stops.slice(opening.size).map(stop => {
+    return stops.map(stop => {
       const slide = stop.closest("article");
       const body = slide.querySelector(".story-body") || slide;
       const copied = Array.from(body.querySelectorAll("p, li, td"), node => node.textContent.trim());
@@ -231,11 +235,12 @@
     try {
       if (!/^[\da-f]{64}$/i.test(access)) throw Error("No script access in this browser");
       const data = await unlock();
-      if (!Array.isArray(data.pages) || data.pages.length !== 61 ||
+      if (!Array.isArray(data.pages) || ![61, lessonLength].includes(data.pages.length) ||
           data.pages.some((p, i) => p.page !== i + 1 || !p.navigation_key || typeof p.say !== "string" || !p.say.trim()) ||
-          new Set(data.pages.map(page => page.navigation_key)).size !== 61) {
-        throw Error("Invalid or incomplete 61-page notes data");
+          new Set(data.pages.map(page => page.navigation_key)).size !== data.pages.length) {
+        throw Error("Invalid or incomplete notes data");
       }
+      const pages = lessonPages(data.pages);
       try { sessionStorage.setItem(accessStorage, access); }
       catch { /* This tab can still display the notes. */ }
       if (incoming) {
@@ -244,10 +249,10 @@
           localStorage.setItem(browserAccessStorage, JSON.stringify({key: access, until: Date.now() + 8 * 60 * 60_000}));
         } catch { /* The session can still use the presentation link. */ }
       }
-      start(data.pages);
+      start(pages);
     } catch {
       try {
-        const cues = await loadSlideCues();
+        const cues = lessonPages(await loadSlideCues());
         usingSlideCues = true;
         setText("say-head", "Slide cues");
         start(cues);

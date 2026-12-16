@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-learner-phase="1">
+<html lang="en" data-learner-phase="4">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,9 @@
   <link rel="stylesheet" href="deck.css?v=61fcdb94a6b4">
   <link rel="stylesheet" href="factory-demo.css?v=4991e492f209">
   <link rel="stylesheet" href="story.css?v=2220f6337ab5">
-  <link rel="stylesheet" href="opening.css?v=6d4e00337697">
   <script defer src="factory-demo.js?v=7a05436f19da"></script>
-  <script defer src="spc-speaker-bridge.js?v=e5e980eee264"></script>
-  <script defer src="presenter.js?v=bd8c467935cb"></script>
+  <script defer src="spc-speaker-bridge.js?v=be80e8a50d9e"></script>
+  <script defer src="presenter.js?v=2789db4edbda"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -203,23 +202,7 @@
         <button id="restart-clock" class="quiet" hidden>Restart clock</button></div>
       <label class="picker"><svg class="icon" aria-hidden="true"><use href="#i-index"/></svg><span>Slides</span>
         <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
-        <select id="jump" aria-label="Jump to a slide"><optgroup label="Opening">
-<option value="welcome">Welcome</option>
-<option value="agenda">Agenda</option>
-</optgroup>
-<optgroup label="Lesson 1 carryover">
-<option value="SPC-L01-CARRY-A1">A1 · 1/5 · Start where we left off</option>
-<option value="SPC-L01-CARRY-A1-p02">A1 · 2/5 · Keep the study offline.</option>
-<option value="SPC-L01-CARRY-A1-p03">A1 · 3/5 · Record the initial decision.</option>
-<option value="SPC-L01-CARRY-A1-p04">A1 · 4/5 · Choose the required review route.</option>
-<option value="SPC-L01-CARRY-A1-p05">A1 · 5/5 · Name the stop and reviewers.</option>
-<option value="SPC-L01-CARRY-A2">A2 · 1/2 · Same model. Changed path to action.</option>
-<option value="SPC-L01-CARRY-A2-p02">A2 · 2/2 · Revise the same record.</option>
-<option value="SPC-L01-CARRY-A3">A3 · 1/3 · Keep the two judgements distinct</option>
-<option value="SPC-L01-CARRY-A3-p02">A3 · 2/3 · Assess the consequences of A2.</option>
-<option value="SPC-L01-CARRY-A3-p03">A3 · 3/3 · Complete your independent exit.</option>
-</optgroup>
-<optgroup label="Lesson 2">
+        <select id="jump" aria-label="Jump to a slide"><optgroup label="Lesson 2">
 <option value="SLD-L02-01">1 · 1/2 · From action boundaries to data boundaries</option>
 <option value="SLD-L02-01-p02">1 · 2/2 · Draw the data boundary.</option>
 <option value="SLD-L02-02">2 · 1/2 · A new worked inspection example</option>
@@ -285,174 +268,6 @@
 
   <main id="workspace" aria-label="Class 2 presentation">
     <div id="deck">
-<article data-learner-phase="0" id="welcome" class="slide opening-slide opening-cover" data-short="Welcome" aria-labelledby="welcome-title">
-  <header class="opening-masthead">
-    <span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <p class="opening-eyebrow">Industrial AI Governance <span>Class 02</span></p>
-  </header>
-  <div class="opening-copy">
-    <h1 id="welcome-title" tabindex="-1">Data <span>Boundaries</span> <small>in Industrial AI</small></h1>
-    <p class="opening-subtitle">What would you let<br> leave this factory?</p>
-  </div>
-  <figure class="opening-stage" aria-label="A camera sees a worker at the Meridian inspection cell. Both the raw video and a proposed occupancy alert stop at the factory boundary.">
-    <div class="inspection-bay">
-      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="A technician at a robotic inspection cell under a camera">
-      <svg class="camera-view" viewBox="0 0 1536 1024" aria-hidden="true">
-        <defs>
-          <path id="op-brackets" d="M1246 219H1188V277M1352 219H1410V277M1188 803V861H1246M1352 861H1410V803"/>
-          <clipPath id="op-glass"><path d="M538 166L973 129V546L538 588Z"/></clipPath>
-        </defs>
-        <g clip-path="url(#op-glass)">
-          <path class="glass-sweep" d="M418 615L593 110H703L528 615ZM547 615L722 110H746L571 615Z" fill="#fff"/>
-        </g>
-        <g class="camera-beam">
-          <path d="M1262 110L1188 219H1410Z" fill="#DCEFFD" fill-opacity=".8"/>
-          <path d="M1188 219L1262 110L1410 219" fill="none" stroke="#235C7A" stroke-width="3" stroke-dasharray="10 9"/>
-          <circle cx="1262" cy="110" r="12" fill="#DCEFFD" stroke="#235C7A" stroke-width="4"/>
-        </g>
-        <g class="camera-focus" stroke-linejoin="round" fill="none">
-          <use href="#op-brackets" stroke="#fff" stroke-width="15"/>
-          <use href="#op-brackets" stroke="#235C7A" stroke-width="7"/>
-          <g class="camera-scan">
-            <path d="M1188 224H1410" stroke="#fff" stroke-width="11"/>
-            <path d="M1188 224H1410" stroke="#235C7A" stroke-width="5"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-    <figcaption class="transfer">
-      <div class="transfer-records">
-        <div class="transfer-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="2"/><path d="M15.5 10L22 6.5V17.5L15.5 14"/></svg>
-          <span class="opening-callout">Raw video</span><i aria-hidden="true"></i>
-        </div>
-        <div class="transfer-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M7 17C7 12 17 12 17 17"/><circle cx="12" cy="9" r="2.8"/></svg>
-          <span class="opening-callout">Zone B occupied</span><i aria-hidden="true"></i>
-        </div>
-      </div>
-      <div class="transfer-stop">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5M12 15v2"/></svg>
-        <span class="opening-callout">Transfer held</span>
-      </div>
-    </figcaption>
-  </figure>
-<nav class="reading-nav" aria-label="Presentation controls"><span aria-disabled="true">Previous</span><a href="#agenda">Next</a></nav></article>
-<article data-learner-phase="0" id="agenda" class="slide opening-slide opening-agenda" data-short="Agenda" aria-labelledby="agenda-title">
-  <header class="opening-masthead">
-    <span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <p class="opening-eyebrow">Industrial AI Governance <span>Class 02</span></p>
-  </header>
-  <div class="opening-copy">
-    <h1 id="agenda-title" tabindex="-1">Agenda</h1>
-  </div>
-  <ol class="opening-stage agenda-list">
-    <li class="agenda-station">
-      <img src="assets/opening/osan-crossing.webp" width="1536" height="1024" alt="A mobile robot approaches a pedestrian crossing">
-      <span class="agenda-index" aria-hidden="true">01</span>
-      <strong>Stop the Line</strong>
-      <p>Where must AI stop when it can change a robot’s route?</p>
-    </li>
-    <li class="agenda-station">
-      <img src="assets/opening/osan-edge.webp" width="1536" height="1024" alt="Local servers connected to a camera">
-      <span class="agenda-index" aria-hidden="true">02</span>
-      <strong>Draw the data boundary</strong>
-      <p>What can the factory capture, move and keep?</p>
-    </li>
-    <li class="agenda-station">
-      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="The same inspection cell and technician">
-      <span class="agenda-index" aria-hidden="true">03</span>
-      <strong>What Leaves the Factory?</strong>
-      <p>Trace five data streams in the factory demo.</p>
-    </li>
-    <li class="agenda-station">
-      <img src="assets/opening/osan-review.webp" width="1536" height="1024" alt="Two engineers review an inspection plan">
-      <span class="agenda-index" aria-hidden="true">04</span>
-      <strong>Defend the minimum data path</strong>
-      <p>Propose a route and name the evidence you still need.</p>
-    </li>
-  </ol>
-<nav class="reading-nav" aria-label="Presentation controls"><a href="#welcome">Previous</a><a href="#SPC-L01-CARRY-A1">Next</a></nav></article>
-<article data-learner-phase="1" id="SPC-L01-CARRY-A1" class="slide story-slide opening-scene" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 1/5" data-part="1" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1__heading" style="--accent:#F9E8AA" data-station="1" data-visual="panel" data-minutes="3" data-cues="[[&quot;SPC-L01-CARRY-A1__block_01&quot;, &quot;SPC-L01-CARRY-A1__block_02&quot;, &quot;SPC-L01-CARRY-A1__block_04&quot;]]"><header class="story-header"><p id="SPC-L01-CARRY-A1__eyebrow" class="copy story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1__heading" class="copy heading" tabindex="-1">Start where we <mark>left off</mark></h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A1__block_01" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_01">
-<p id="SPC-L01-CARRY-A1__block_01__text" class="copy">Stop the Line: The AI Safety Gate Sprint</p>
-</div><div id="SPC-L01-CARRY-A1__block_02" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_02">
-<p id="SPC-L01-CARRY-A1__block_02__text" class="copy">The site logistics manager wants less congestion at Shared Intersection X, where workers and autonomous mobile robots (AMRs) cross.</p>
-</div><div id="SPC-L01-CARRY-A1__block_04" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_04">
-<p id="SPC-L01-CARRY-A1__block_04__text" class="copy">Assign in chat: Chat Operator · Shortcut Scout · Boundary Checker · Handoff Speaker.</p>
-</div></div><figure class="story-art visual-panel" aria-label="A worker in workwear beside a low-profile autonomous mobile robot at the fictional Shared Intersection X. No traffic route is shown."><div class="case-name"><span id="SPC-L01-CARRY-A1-visual-SPC-L01-CARRY-A1-text-006">Shared Intersection X</span><span id="SPC-L01-CARRY-A1-visual-SPC-L01-CARRY-A1-text-007">Fictional operating context</span></div><img class="case-model" src="assets/meridian/intersection.webp" width="1080" height="720" alt="A worker in workwear beside a low-profile autonomous mobile robot at the fictional Shared Intersection X. No traffic route is shown."><div class="case-pair"><span id="SPC-L01-CARRY-A1-visual-SPC-L01-CARRY-A1-text-013">Workers</span><span id="SPC-L01-CARRY-A1-visual-SPC-L01-CARRY-A1-text-018">AMRs</span></div><figcaption><span id="SPC-L01-CARRY-A1-visual-SPC-L01-CARRY-A1-text-019">Context only. No route or traffic layout is shown.</span></figcaption></figure></div><p id="SPC-L01-CARRY-A1__source" class="copy source story-source">Sources: Lesson 1 PDF pp. 25–26, 29–31, 37–40; activity §§1–2.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#agenda">Previous</a><a href="#SPC-L01-CARRY-A1-p02">Next</a></nav></article>
-<article data-learner-phase="1" id="SPC-L01-CARRY-A1-p02" class="slide story-slide" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 2/5" data-part="2" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1-p02__page-title" style="--accent:#F9E8AA" data-station="1" data-visual="panel" data-minutes="3" data-cues="[[&quot;SPC-L01-CARRY-A1__block_03&quot;], [&quot;SPC-L01-CARRY-A1__block_05&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1-p02__page-title" class="heading" tabindex="-1">Keep the study <mark>offline</mark>.</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A1__block_03" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_03">
-<p id="SPC-L01-CARRY-A1__block_03__text" class="copy">Synthetic map, congestion notes and crossing text. Offline, read-only recommendations. No live access or machine-consumable change package.</p>
-</div><div id="SPC-L01-CARRY-A1__block_05" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_05">
-<p id="SPC-L01-CARRY-A1__block_05__text" class="copy">First 10 minutes: 2 to start, 7 for initial questions, 1 to freeze the initial record.</p>
-<p id="SPC-L01-CARRY-A1__block_05__setup" class="copy">Start: download one activity MD → upload into one shared AI chat → type START ACTIVITY.</p>
-</div></div><figure class="story-art visual-panel" aria-label="Synthetic documents feed a read-only laptop, then a triage record. The laptop has no live-system connection."><img class="case-model" src="assets/meridian/offline.webp" width="1080" height="720" alt="Synthetic documents feed a read-only laptop, then a triage record. The laptop has no live-system connection."><ol class="case-study"><li><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-022">Synthetic inputs</span><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-023">Map, notes and crossing description</span></li><li><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-027">Offline recommendations</span><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-028">Read-only; no live-system connection</span></li><li><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-032">Initial triage record</span><span id="SPC-L01-CARRY-A1-p02-visual-SPC-L01-CARRY-A1-text-033">Authority · unknowns · GTL · stop · reviewers</span></li></ol></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 29–31, 37–40; activity §§1–2.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A1">Previous</a><a href="#SPC-L01-CARRY-A1-p03">Next</a></nav></article>
-<article data-learner-phase="1" id="SPC-L01-CARRY-A1-p03" class="slide story-slide" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 3/5" data-part="3" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1-p03__page-title" style="--accent:#F9E8AA" data-station="1" data-visual="record" data-minutes="7" data-cues="[[&quot;SPC-L01-CARRY-A1__block_06&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1-p03__page-title" class="heading" tabindex="-1">Record the <mark>initial decision</mark>.</h1></header><div class="story-main"><div class="story-body"><ul id="SPC-L01-CARRY-A1__block_06" data-group class="group bullets" data-origin-group="SPC-L01-CARRY-A1__block_06">
-<li class="">
-<span id="SPC-L01-CARRY-A1__block_06__bullet_01" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A1__block_06__item_01" class="copy">Name the shortcut and a proposed value measure.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A1__block_06__bullet_02" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A1__block_06__item_02" class="copy">Capability: what can it produce? Autonomy: how independently?</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A1__block_06__bullet_03" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A1__block_06__item_03" class="copy">Authority: what may it influence? Record access and three material unknowns.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A1__block_06__bullet_04" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A1__block_06__item_04" class="copy">Trace the risk path; choose a Governance Triage Lane (GTL), exact stop and reviewers.</span></li>
-</ul></div><figure class="story-art visual-record" aria-label="The six blocks of the initial governance record."><div class="decision-record"><div class="record-tab"><img id="SPC-L01-CARRY-A1-p03-art" class="scene story-scene" src="assets/meridian/folder.webp" width="1080" height="720" alt=""><strong>Governance Triage Record</strong></div><ul class="record-fields"><li><strong>Purpose + actor</strong></li><li><strong>Capability</strong></li><li><strong>Authority + boundary</strong></li><li><strong>Facts + unknowns</strong></li><li><strong>GTL + exact stop</strong></li><li><strong>Review + prohibited action</strong></li></ul></div></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 29–31, 37–40; activity §§1–2.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A1-p02">Previous</a><a href="#SPC-L01-CARRY-A1-p04">Next</a></nav></article>
-<article data-learner-phase="1" id="SPC-L01-CARRY-A1-p04" class="slide story-slide" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 4/5" data-part="4" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1-p04__page-title" style="--accent:#F9E8AA" data-station="1" data-visual="choices" data-minutes="7" data-cues="[[&quot;SPC-L01-CARRY-A1__block_07&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1-p04__page-title" class="heading" tabindex="-1">Choose the required <mark>review route</mark>.</h1></header><div class="story-main"><div class="story-body"><section id="SPC-L01-CARRY-A1__block_07" class="group table-story" data-group data-origin-group="SPC-L01-CARRY-A1__block_07"><div class="table-labels">
-<span class=""><span id="SPC-L01-CARRY-A1__block_07__r00_c00" class="copy">GTL</span></span>
-<span class=""><span id="SPC-L01-CARRY-A1__block_07__r00_c01" class="copy">Next review or stop</span></span>
-</div><dl class=""><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A1__block_07__r01_c00" class="copy">00</span></dt><dd class=""><span id="SPC-L01-CARRY-A1__block_07__r01_c01" class="copy">More information required.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A1__block_07__r02_c00" class="copy">10</span></dt><dd class=""><span id="SPC-L01-CARRY-A1__block_07__r02_c01" class="copy">Business review.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A1__block_07__r03_c00" class="copy">20</span></dt><dd class=""><span id="SPC-L01-CARRY-A1__block_07__r03_c01" class="copy">Controlled, non-production review.</span></dd></div></dl></section></div><figure class="story-art visual-choices" aria-label="Three independent governance routes: information, business review and non-production review."><ul class="choice-set"><li><img class="diagram-art" src="assets/meridian/folder.webp" width="1080" height="720" alt=""><strong>00 · Information</strong></li><li><img class="diagram-art" src="assets/opening/osan-review.webp" width="1536" height="1024" alt=""><strong>10 · Business review</strong></li><li><img class="diagram-art" src="assets/opening/osan-edge.webp" width="1536" height="1024" alt=""><strong>20 · Non-production review</strong></li></ul></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 29–31, 37–40; activity §§1–2.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A1-p03">Previous</a><a href="#SPC-L01-CARRY-A1-p05">Next</a></nav></article>
-<article data-learner-phase="1" id="SPC-L01-CARRY-A1-p05" class="slide story-slide" data-source="SPC-L01-CARRY-A1" data-short="Carryover A1 · 5/5" data-part="5" data-parts="5" aria-labelledby="SPC-L01-CARRY-A1-p05__page-title" style="--accent:#F9E8AA" data-station="1" data-visual="choices" data-minutes="7" data-cues="[[&quot;SPC-L01-CARRY-A1__block_07-part-4-5&quot;, &quot;SPC-L01-CARRY-A1__block_08&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | Stop the Line</p><h1 id="SPC-L01-CARRY-A1-p05__page-title" class="heading" tabindex="-1">Name the <mark>stop</mark> and reviewers.</h1></header><div class="story-main"><div class="story-body"><section id="SPC-L01-CARRY-A1__block_07-part-4-5" class="group table-story" data-group data-origin-group="SPC-L01-CARRY-A1__block_07"><dl class=""><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A1__block_07__r04_c00" class="copy">30</span></dt><dd class=""><span id="SPC-L01-CARRY-A1__block_07__r04_c01" class="copy">Specialist review required.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A1__block_07__r05_c00" class="copy">40</span></dt><dd class=""><span id="SPC-L01-CARRY-A1__block_07__r05_c01" class="copy">No machine-impacting change here.</span></dd></div></dl></section><div id="SPC-L01-CARRY-A1__block_08" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A1__block_08">
-<p id="SPC-L01-CARRY-A1__block_08__text" class="copy">GTL is a governance route, not an engineering risk rating.</p>
-</div><p id="SPC-L01-CARRY-A1__decision" class="copy decision">Preserve the initial Governance Triage Record before advancing to A2.</p></div><figure class="story-art visual-choices" aria-label="Two independent governance routes: specialist review and no machine-impacting change."><ul class="choice-set"><li><img class="diagram-art" src="assets/opening/osan-review.webp" width="1536" height="1024" alt=""><strong>30 · Specialist review</strong></li><li><img class="diagram-art" src="assets/meridian/gate.webp" width="1080" height="720" alt=""><strong>40 · No machine-impacting change</strong></li></ul></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 29–31, 37–40; activity §§1–2.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A1-p04">Previous</a><a href="#SPC-L01-CARRY-A2">Next</a></nav></article>
-<article data-learner-phase="2" id="SPC-L01-CARRY-A2" class="slide story-slide workflow-page" data-source="SPC-L01-CARRY-A2" data-short="Carryover A2 · 1/2" data-part="1" data-parts="2" aria-labelledby="SPC-L01-CARRY-A2__heading" style="--accent:#F9E8AA" data-station="1" data-visual="flow" data-minutes="5" data-cues="[[&quot;SPC-L01-CARRY-A2__block_01&quot;, &quot;SPC-L01-CARRY-A2__block_02&quot;, &quot;SPC-L01-CARRY-A2__block_03&quot;, &quot;SPC-L01-CARRY-A2__block_04&quot;]]"><header class="story-header"><p id="SPC-L01-CARRY-A2__eyebrow" class="copy story-eyebrow">Lesson 1 carryover | Changed workflow</p><h1 id="SPC-L01-CARRY-A2__heading" class="copy heading" tabindex="-1">Same model. Changed <mark>path to action</mark>.</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A2__block_01" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_01">
-<p id="SPC-L01-CARRY-A2__block_01__text" class="copy">After the initial record is frozen, type REVEAL THE TWIST when prompted.</p>
-</div><div id="SPC-L01-CARRY-A2__block_02" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_02">
-<p id="SPC-L01-CARRY-A2__block_02__text" class="copy">The AI can export an importable route package. A supervisor reviews the screen and clicks approve. The package is sent to the live fleet manager.</p>
-</div><div id="SPC-L01-CARRY-A2__block_03" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_03">
-<p id="SPC-L01-CARRY-A2__block_03__text" class="copy">No qualified engineering change control, machinery-safety, AMR integration, controls or operational technology (OT) cybersecurity review has been defined.</p>
-</div><div id="SPC-L01-CARRY-A2__block_04" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_04">
-<p id="SPC-L01-CARRY-A2__block_04__text" class="copy">The vendor says a human approval makes it safe. What evidence supports that claim?</p>
-</div></div><figure class="story-art visual-flow vertical-flow" aria-label="Proposed handoff from package preparation to the live fleet manager."><img id="SPC-L01-CARRY-A2-art" class="scene story-scene" src="assets/meridian/fleet.webp" width="1080" height="720" alt=""><ol class="visual-flow has-symbols"><li class="flow-step"><img class="diagram-art" src="assets/meridian/folder.webp" width="1080" height="720" alt=""><span>Importable route package</span></li><li class="flow-step"><img class="diagram-art" src="assets/opening/osan-review.webp" width="1536" height="1024" alt=""><span>Supervisor review</span></li><li class="flow-step"><svg class="diagram-art" viewBox="0 0 144 88" aria-hidden="true" stroke="#20242b" stroke-width="3" fill="none" stroke-linejoin="round"><path d="M49 30H36M52 20L43 11M62 17V5M72 20L81 11M52 40L43 49"/><path d="M60 27L104 47L86 51L100 72L89 79L76 57L64 70Z" fill="var(--station)"/></svg><span>Approval click</span></li><li class="flow-step live-boundary"><img class="diagram-art" src="assets/opening/osan-edge.webp" width="1536" height="1024" alt=""><span>LIVE fleet manager</span></li></ol></figure></div><p id="SPC-L01-CARRY-A2__source" class="copy source story-source">Sources: Lesson 1 PDF pp. 16, 32–34, 41–42; activity §3.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A1-p05">Previous</a><a href="#SPC-L01-CARRY-A2-p02">Next</a></nav></article>
-<article data-learner-phase="2" id="SPC-L01-CARRY-A2-p02" class="slide story-slide record-page" data-source="SPC-L01-CARRY-A2" data-short="Carryover A2 · 2/2" data-part="2" data-parts="2" aria-labelledby="SPC-L01-CARRY-A2-p02__page-title" style="--accent:#F9E8AA" data-station="1" data-visual="record" data-minutes="7" data-cues="[[&quot;SPC-L01-CARRY-A2__block_05&quot;, &quot;SPC-L01-CARRY-A2__block_06&quot;, &quot;SPC-L01-CARRY-A2__block_07&quot;, &quot;SPC-L01-CARRY-A2__block_08&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | Changed workflow</p><h1 id="SPC-L01-CARRY-A2-p02__page-title" class="heading" tabindex="-1">Revise the <mark>same record</mark>.</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A2__block_05" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_05">
-<p id="SPC-L01-CARRY-A2__block_05__text" class="copy">7 minutes: revise the same record.</p>
-</div><ul id="SPC-L01-CARRY-A2__block_06" data-group class="group bullets" data-origin-group="SPC-L01-CARRY-A2__block_06">
-<li class="">
-<span id="SPC-L01-CARRY-A2__block_06__bullet_01" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A2__block_06__item_01" class="copy">Identify authority at package preparation and approval-triggered transmission.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A2__block_06__bullet_02" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A2__block_06__item_02" class="copy">Revise the GTL route and causal path. Preserve the initial entries.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A2__block_06__bullet_03" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A2__block_06__item_03" class="copy">State the exact stop, prohibited next action, review roles and missing evidence.</span></li>
-</ul><div id="SPC-L01-CARRY-A2__block_07" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_07">
-<p id="SPC-L01-CARRY-A2__block_07__text" class="copy">Rewrite: “AI found a safe, standards-compliant AMR route ready for pilot.”</p>
-</div><div id="SPC-L01-CARRY-A2__block_08" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A2__block_08">
-<p id="SPC-L01-CARRY-A2__block_08__text" class="copy">Oversight needs competence, evidence, time, rejection authority, a real stop and ownership.</p>
-</div><p id="SPC-L01-CARRY-A2__decision" class="copy decision">Where does authority change, and where must this proposed workflow stop?</p></div><figure class="story-art visual-record" aria-label="Preserve the initial decision alongside the revised reasoning."><div class="decision-record"><div class="record-tab"><img id="SPC-L01-CARRY-A2-p02-art" class="scene story-scene" src="assets/meridian/folder.webp" width="1080" height="720" alt=""><strong>Initial + revised record</strong></div><div class="paired-record"><section><strong>Initial</strong><div class="initial-fields" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section><section><strong>Revised</strong><ul class="record-fields"><li><strong>Authority + causal path</strong></li><li><strong>GTL + exact stop</strong></li><li><strong>Prohibited next action</strong></li><li><strong>Review + evidence</strong></li><li><strong>Bounded executive sentence</strong></li></ul></section></div></div></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 16, 32–34, 41–42; activity §3.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A2">Previous</a><a href="#SPC-L01-CARRY-A3">Next</a></nav><span id="SPC-L01-CARRY-A2-p03" class="page-alias" aria-hidden="true"></span></article>
-<article data-learner-phase="3" id="SPC-L01-CARRY-A3" class="slide story-slide" data-source="SPC-L01-CARRY-A3" data-short="Carryover A3 · 1/3" data-part="1" data-parts="3" aria-labelledby="SPC-L01-CARRY-A3__heading" style="--accent:#F4DDE8" data-station="1" data-visual="report" data-minutes="3" data-cues="[[&quot;SPC-L01-CARRY-A3__block_01&quot;, &quot;SPC-L01-CARRY-A3__block_02&quot;]]"><header class="story-header"><p id="SPC-L01-CARRY-A3__eyebrow" class="copy story-eyebrow">Lesson 1 carryover | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT</p><h1 id="SPC-L01-CARRY-A3__heading" class="copy heading" tabindex="-1">Keep the two judgements <mark>distinct</mark></h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A3__block_01" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_01">
-<p id="SPC-L01-CARRY-A3__block_01__text" class="copy">Preview the 60-second report. Present it only after your team locks its final decision.</p>
-</div><ul id="SPC-L01-CARRY-A3__block_02" data-group class="group bullets" data-origin-group="SPC-L01-CARRY-A3__block_02">
-<li class="">
-<span id="SPC-L01-CARRY-A3__block_02__bullet_01" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A3__block_02__item_01" class="copy">Decision: GTL route, authority change and stop.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A3__block_02__bullet_02" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A3__block_02__item_02" class="copy">Risk: the path to a possible consequence.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A3__block_02__bullet_03" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A3__block_02__item_03" class="copy">Safeguard: boundary or review requirement and owner.</span></li>
-<li class="">
-<span id="SPC-L01-CARRY-A3__block_02__bullet_04" aria-hidden="true" class="" hidden=""></span><span id="SPC-L01-CARRY-A3__block_02__item_04" class="copy">Evidence: one decisive unknown and reviewer.</span></li>
-</ul></div><figure class="story-art visual-report" aria-label="Selected teams report decision, risk, safeguard and evidence in up to sixty seconds."><div class="clock-face"><strong>60</strong><span>seconds to defend it</span></div><ol class="report-parts"><li><span>Decision</span></li><li><span>Risk</span></li><li><span>Safeguard</span></li><li><span>Evidence</span></li></ol></figure></div><p id="SPC-L01-CARRY-A3__source" class="copy source story-source">Sources: Lesson 1 PDF pp. 25–26, 42; L01 RAG. Full lane descriptions: activity §4.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A2-p02">Previous</a><a href="#SPC-L01-CARRY-A3-p02">Next</a></nav></article>
-<article data-learner-phase="3" id="SPC-L01-CARRY-A3-p02" class="slide story-slide reference-page" data-source="SPC-L01-CARRY-A3" data-short="Carryover A3 · 2/3" data-part="2" data-parts="3" aria-labelledby="SPC-L01-CARRY-A3-p02__page-title" style="--accent:#F4DDE8" data-station="1" data-visual="source" data-minutes="3" data-cues="[[&quot;SPC-L01-CARRY-A3__block_03&quot;, &quot;SPC-L01-CARRY-A3__block_05&quot;, &quot;SPC-L01-CARRY-A3__block_04&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT</p><h1 id="SPC-L01-CARRY-A3-p02__page-title" class="heading" tabindex="-1">Assess the <mark>consequences</mark> of A2.</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A3__block_03" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_03">
-<p id="SPC-L01-CARRY-A3__block_03__text" class="copy">3 minutes: assess A2 only. Record one provisional consequence lane, causal rationale and trigger for reassessment.</p>
-</div><div id="SPC-L01-CARRY-A3__block_05" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_05">
-<p id="SPC-L01-CARRY-A3__block_05__text" class="copy">GTL identifies review or stopping action. The consequence lane explains potential effects. Neither grants deployment permission.</p>
-</div></div><figure class="story-art visual-source" aria-label="The four course consequence definitions. Choose one provisional lane for A2."><section id="SPC-L01-CARRY-A3__block_04" class="group table-story" data-group data-origin-group="SPC-L01-CARRY-A3__block_04"><div class="table-labels">
-<span class=""><span id="SPC-L01-CARRY-A3__block_04__r00_c00" class="copy">Lane</span></span>
-<span class=""><span id="SPC-L01-CARRY-A3__block_04__r00_c01" class="copy">Course reference (summary)</span></span>
-</div><dl class=""><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A3__block_04__r01_c00" class="copy">Low</span></dt><dd class=""><span id="SPC-L01-CARRY-A3__block_04__r01_c01" class="copy">Low-stakes administration; no operational control or consequential physical effect.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A3__block_04__r02_c00" class="copy">Medium</span></dt><dd class=""><span id="SPC-L01-CARRY-A3__block_04__r02_c01" class="copy">Localized operational recommendations; explicit human review and bounded impact.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A3__block_04__r03_c00" class="copy">High</span></dt><dd class=""><span id="SPC-L01-CARRY-A3__block_04__r03_c01" class="copy">Consequential decision support involving live production data or inventory logic.</span></dd></div><div class="term-pair"><dt class=""><span id="SPC-L01-CARRY-A3__block_04__r04_c00" class="copy">Critical</span></dt><dd class=""><span id="SPC-L01-CARRY-A3__block_04__r04_c01" class="copy">Direct or indirect effects on equipment movement, human safety, production flow or actuation.</span></dd></div></dl></section></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 42; L01 RAG. Full lane descriptions: activity §4.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A3">Previous</a><a href="#SPC-L01-CARRY-A3-p03">Next</a></nav></article>
-<article data-learner-phase="3" id="SPC-L01-CARRY-A3-p03" class="slide story-slide exit-page" data-source="SPC-L01-CARRY-A3" data-short="Carryover A3 · 3/3" data-part="3" data-parts="3" aria-labelledby="SPC-L01-CARRY-A3-p03__page-title" style="--accent:#F4DDE8" data-station="1" data-visual="source" data-minutes="2" data-cues="[[&quot;SPC-L01-CARRY-A3__block_06&quot;, &quot;SPC-L01-CARRY-A3__block_08&quot;, &quot;SPC-L01-CARRY-A3__block_07&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 1 carryover | B1 CONSEQUENCE → FINAL LOCK → FEEDBACK → SHAREBACK → EXIT</p><h1 id="SPC-L01-CARRY-A3-p03__page-title" class="heading" tabindex="-1">Complete your <mark>independent exit</mark>.</h1></header><div class="story-main"><div class="story-body"><div id="SPC-L01-CARRY-A3__block_06" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_06">
-<p id="SPC-L01-CARRY-A3__block_06__text" class="copy">After B1: LOCK FINAL DECISION → feedback and record → shareback → 2-minute individual exit.</p>
-</div><div id="SPC-L01-CARRY-A3__block_08" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_08">
-<p id="SPC-L01-CARRY-A3__block_08__text" class="copy">Output: AI Use-Case Governance Triage Record. Company Risk Lane Map completion and review remain pending.</p>
-</div><p id="SPC-L01-CARRY-A3__decision" class="copy decision">What information would this bounded workflow need, and what may happen to it?</p></div><figure class="story-art visual-source" aria-label="Each learner independently completes the exit sentence."><div id="SPC-L01-CARRY-A3__block_07" data-group class="group paragraph" data-origin-group="SPC-L01-CARRY-A3__block_07">
-<p id="SPC-L01-CARRY-A3__block_07__text" class="copy">The AI may ______, but it must stop before ______ because ______.</p>
-</div></figure></div><p class="source story-source">Sources: Lesson 1 PDF pp. 25–26, 42; L01 RAG. Full lane descriptions: activity §4.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="https://stop-the-line-activity.oscarsangenai.chatgpt.site/" target="_blank" rel="noopener">Activity download</a><a href="#SPC-L01-CARRY-A3-p02">Previous</a><a href="#SLD-L02-01">Next</a></nav></article>
 <article data-learner-phase="4" id="SLD-L02-01" class="slide story-slide glossary-page" data-source="SLD-L02-01" data-short="Slide 1 · 1/2" data-part="1" data-parts="2" aria-labelledby="SLD-L02-01__heading" style="--accent:#D9EDF7" data-station="2" data-visual="source" data-cues="[[&quot;SLD-L02-01__block_01&quot;, &quot;SLD-L02-01__block_02&quot;], [&quot;SLD-L02-01__block_06&quot;, &quot;SLD-L02-01__block_07&quot;, &quot;SLD-L02-01__block_08&quot;]]"><header class="story-header"><p id="SLD-L02-01__eyebrow" class="copy story-eyebrow">Lesson 2 | Industrial AI Governance</p><h1 id="SLD-L02-01__heading" class="copy heading" tabindex="-1">From action boundaries to <mark>data boundaries</mark></h1></header><div class="story-main"><div class="story-body"><div id="SLD-L02-01__block_01" data-group class="group paragraph" data-origin-group="SLD-L02-01__block_01">
 <p id="SLD-L02-01__block_01__text" class="copy">Multimodal Data, Edge Telemetry, and Exposure Boundaries</p>
 </div><div id="SLD-L02-01__block_02" data-group class="group paragraph" data-origin-group="SLD-L02-01__block_02">
@@ -463,7 +278,7 @@
 <p id="SLD-L02-01__block_07__text" class="copy"><strong class="">Telemetry:</strong> Measurements and status information produced by equipment, software or operating environments.</p>
 </div><div id="SLD-L02-01__block_08" data-group class="group definition" data-origin-group="SLD-L02-01__block_08">
 <p id="SLD-L02-01__block_08__text" class="copy"><strong class="">Edge processing:</strong> Computation performed near the source of the data.</p>
-</div></figure></div><p id="SLD-L02-01__source" class="copy source story-source">Sources: L02 RAG vocabulary; L01 inheritance; activity §5.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="handouts/assignment.html" target="_blank" rel="noopener">Learner handout</a><a href="#SPC-L01-CARRY-A3-p03">Previous</a><a href="#SLD-L02-01-p02">Next</a></nav></article>
+</div></figure></div><p id="SLD-L02-01__source" class="copy source story-source">Sources: L02 RAG vocabulary; L01 inheritance; activity §5.</p><nav class="reading-nav" aria-label="Presentation controls"><a class="reading-handout" href="handouts/assignment.html" target="_blank" rel="noopener">Learner handout</a><span aria-disabled="true">Previous</span><a href="#SLD-L02-01-p02">Next</a></nav></article>
 <article data-learner-phase="4" id="SLD-L02-01-p02" class="slide story-slide" data-source="SLD-L02-01" data-short="Slide 1 · 2/2" data-part="2" data-parts="2" aria-labelledby="SLD-L02-01-p02__page-title" style="--accent:#D9EDF7" data-station="2" data-visual="flow" data-cues="[[&quot;SLD-L02-01__block_03&quot;, &quot;SLD-L02-01__block_04&quot;], [&quot;SLD-L02-01__block_05&quot;]]"><header class="story-header"><p class="story-eyebrow">Lesson 2 | Industrial AI Governance</p><h1 id="SLD-L02-01-p02__page-title" class="heading" tabindex="-1">Draw the <mark>data boundary</mark>.</h1></header><div class="story-main"><div class="story-body"><div id="SLD-L02-01__block_03" data-group class="group paragraph" data-origin-group="SLD-L02-01__block_03">
 <p id="SLD-L02-01__block_03__text" class="copy">Lesson 1: what may the workflow do, and where must it stop?</p>
 </div><div id="SLD-L02-01__block_04" data-group class="group paragraph" data-origin-group="SLD-L02-01__block_04">
@@ -845,7 +660,7 @@
   </template>
 
   <nav class="controls player-ui" aria-label="Presentation controls">
-    <div class="position"><span id="position-label">Welcome</span><span id="position-count">1 / 63</span></div>
+    <div class="position"><span id="position-label">1 · 1/2 · From action boundaries to data boundaries</span><span id="position-count">1 / 51</span></div>
     <div class="movement">
       <button id="previous" title="Previous (Left arrow)"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span>Previous</span></button>
       <button id="next" class="primary" title="Next (Right arrow)"><span>Next</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
@@ -862,200 +677,7 @@
   </dialog>
   <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
   <script type="application/json" id="factory-case">{"streams": {"camera": {"name": "Production camera", "type": "Video", "icon": "camera", "purpose": "Detect occupancy near the inspection cell so workers can be alerted.", "context": "Camera ID, zone and capture time", "output": "Occupancy alert", "raw": {"name": "Continuous video", "sample": "Zone B · full frame · worker beside the cell", "visible": "Faces, equipment, paths and the surrounding floor plan.", "inference": "Repeated footage can reveal shift patterns and individual routines.", "blockedProposal": {"route": "cloud", "destination": "General external service", "rule": "This purpose prohibits sending continuous raw worker-facing footage to a general external service. Consider local detection and a bounded event or count."}}, "minimum": {"name": "Zone occupancy event", "sample": "Zone B · occupied · one event", "visible": "A presence event in a defined zone and time interval.", "inference": "A sequence of events can still reveal when a shift or workstation is active."}, "owner": "Line safety lead", "safeguard": "Keep full frames local and limit any outbound event to the approved zone and time window.", "evidence": "Can an export, debug log or support session still expose worker-facing frames?", "reuse": "Individual worker tracking", "example": {"form": "raw", "route": "edge", "days": 1}}, "lidar": {"name": "LiDAR zones", "type": "Spatial data", "icon": "lidar", "purpose": "Recognize when a defined clearance zone is occupied.", "context": "Zone, sensor position and event time", "output": "Zone alert", "raw": {"name": "Spatial point cloud", "sample": "Cell perimeter · successive distance scans", "visible": "Distances, movement paths and the geometry of the cell.", "inference": "Repeated scans can reconstruct the layout and recurring travel routes."}, "minimum": {"name": "Zone entry event", "sample": "Zone B · entry recorded", "visible": "An entry into a named zone.", "inference": "Event timing can reveal traffic density and operating hours."}, "owner": "Cell safety engineer", "safeguard": "Generate the zone event locally and omit coordinates and trajectories from any proposed transfer.", "evidence": "Can diagnostics or backups reconstruct the original point cloud?", "reuse": "Reconstructing worker trajectories", "example": {"form": "minimum", "route": "edge", "days": 1}}, "vibration": {"name": "Vibration telemetry", "type": "Time series", "icon": "vibration", "purpose": "Flag changes in spindle condition for maintenance review.", "context": "Spindle ID, sample time and operating mode", "output": "Condition flag", "raw": {"name": "Spindle waveform", "sample": "Spindle A · timestamped vibration samples", "visible": "The vibration trace across a machine cycle.", "inference": "Frequency and timing patterns can disclose operating speeds and proprietary process behavior."}, "minimum": {"name": "Health feature", "sample": "Spindle A · vibration trend elevated", "visible": "A feature summarizing a change in equipment condition.", "inference": "A health trend can still reveal downtime or a change in production load."}, "owner": "Maintenance lead", "safeguard": "Calculate the feature near the spindle and restrict access to the original waveform.", "evidence": "Which raw samples, features and diagnostics would the service retain?", "reuse": "Profiling production methods", "example": {"form": "minimum", "route": "cloud", "days": 7}}, "notes": {"name": "Maintenance notes", "type": "Text", "icon": "notes", "purpose": "Identify fault categories relevant to the inspection equipment.", "context": "Machine ID, shift and work-order reference", "output": "Fault category", "raw": {"name": "Full work-order note", "sample": "Work order · technician name · supplier part · fault narrative", "visible": "Names, supplier details and the circumstances of a failure.", "inference": "A rare fault or part reference can identify a supplier or a person."}, "minimum": {"name": "Redacted fault summary", "sample": "Inspection cell · feed fault · adjustment requested", "visible": "The fault category and the maintenance action needed.", "inference": "An unusual combination of fault and shift can still identify a work order."}, "owner": "Maintenance supervisor", "safeguard": "Review the redaction and restrict the original work order to authorized maintenance staff.", "evidence": "Can support staff or prompt logs retrieve the unredacted note?", "reuse": "Personnel performance assessment", "example": {"form": "minimum", "route": "restricted", "days": 3}}, "defects": {"name": "Defect images", "type": "Still image", "icon": "defects", "purpose": "Assess a component surface for a possible defect.", "context": "Batch, line and capture time", "output": "Inspection finding", "raw": {"name": "Original defect image", "sample": "Component image · batch ID · line · timestamp", "visible": "Product features and quality information tied to a production run.", "inference": "Image sequences can disclose defect rates, throughput or product design."}, "minimum": {"name": "Cropped defect region", "sample": "Surface crop · inspection reference", "visible": "The surface region needed to assess the suspected defect.", "inference": "A distinctive crop or linked batch reference can still identify the product."}, "owner": "Quality lead", "safeguard": "Crop to the inspection region and remove unnecessary batch, line and time metadata.", "evidence": "Where do crops and support copies reside, who can export them, and how is deletion verified?", "reuse": "Product reuse outside the inspection purpose", "example": {"form": "minimum", "route": "cloud", "days": 2}}}, "routes": {"edge": {"name": "Edge-only", "help": "Keep this representation inside the factory.", "destination": "Factory edge", "gate": "Local controls to verify", "movement": "No outbound transfer is proposed. Any future outbound event needs its own decision.", "copies": "Local inputs, outputs, device logs and maintenance backups.", "control": "Check local access, outbound diagnostics and deletion from the device."}, "cloud": {"name": "Controlled cloud", "help": "Propose a named remote processing path.", "destination": "Proposed cloud service", "gate": "Transfer held", "movement": "The selected representation would leave for a named service only after the purpose and controls are verified.", "copies": "Potential model inputs, outputs, service logs, support copies and backups.", "control": "Request the destination, residency, access roles, permitted use and deletion evidence for secondary copies."}, "restricted": {"name": "Restricted", "help": "Require additional review before use.", "destination": "Location unresolved", "gate": "Additional review", "movement": "Hold use and movement until a reviewer defines the recipient, location and restrictions.", "copies": "Source records and existing support copies need an inventory.", "control": "Name a reviewer and specify redaction, isolation or role-based access."}, "prohibited": {"name": "Prohibited", "help": "Block this use or movement for the stated purpose.", "destination": "No permitted destination", "gate": "Use blocked", "movement": "The proposed workflow may neither use nor transfer this representation for the stated purpose.", "copies": "Previously captured records may still exist outside this proposed workflow.", "control": "Verify the block on integrations, exports and support access. Check existing copies separately."}}, "machine": "spc_l02_20261208_r001__stk_002_l02_inspection.png"}</script>
-  <script type="application/json" id="deck-config">{"demoFrom": "SLD-L02-15-p02", "demoReturn": "SLD-L02-16", "activityScreens": ["SLD-L02-17", "SLD-L02-18"], "rounds": [3, 5, 8, 6, 5, 3], "closingTarget": "SLD-L02-06", "run": "spc_l02_20261209_r003", "carryoverMinutes": {"SPC-L01-CARRY-A1": 10, "SPC-L01-CARRY-A2": 12, "SPC-L01-CARRY-A3": 8}, "carryoverActivity": {"label": "Activity download", "title": "Stop the Line · r005 student activity", "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/"}, "aliases": {"SPC-L01-CARRY-A2-p03": "SPC-L01-CARRY-A2-p02"}, "emphasisOnlySources": ["SPC-L01-CARRY-A1", "SPC-L01-CARRY-A2", "SPC-L01-CARRY-A3", "SLD-L02-01", "SLD-L02-02", "SLD-L02-06", "SLD-L02-14", "SLD-L02-17"], "handouts": [{"label": "Activity download", "title": "Stop the Line · r005 student activity", "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/", "phase": 1}, {"label": "Activity download", "title": "Stop the Line · r005 student activity", "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/", "phase": 2}, {"label": "Activity download", "title": "Stop the Line · r005 student activity", "href": "https://stop-the-line-activity.oscarsangenai.chatgpt.site/", "phase": 3}, {"phase": 4, "title": "Assignment handoff", "href": "handouts/assignment.html"}], "closingPages": ["SLD-L02-06", "SLD-L02-06-p02"]}</script>
-<template id="diagram-SPC-L01-CARRY-A1"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A1-figure-title SPC-L01-CARRY-A1-figure-desc">
-<title id="SPC-L01-CARRY-A1-figure-title">L01 starting case and initial record</title>
-<desc id="SPC-L01-CARRY-A1-figure-desc">Workers and AMRs share Intersection X in the fictional case. Synthetic inputs support an offline recommendation-only study. Record the initial governance judgement before moving to A2; no traffic route is drawn. The five GTL codes are independent review and stop options.</desc>
-<rect id="SPC-L01-CARRY-A1-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
-  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
-  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
-  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
-  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
-</g>
-<text id="SPC-L01-CARRY-A1-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Begin with the original case</tspan></text>
-<text id="SPC-L01-CARRY-A1-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">10 minutes: 3 for setup, then 7 for the initial decision.</tspan></text>
-<rect id="SPC-L01-CARRY-A1-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#FFF2BE" stroke="none" stroke-width="2" />
-<g id="SPC-L01-CARRY-A1-shape-005" fill="#20242B" fill-opacity=".065">
-  <ellipse cx="224" cy="493" rx="82" ry="12" />
-  <ellipse cx="419" cy="485" rx="131" ry="16" />
-</g>
-<text id="SPC-L01-CARRY-A1-text-006" x="124" y="227" fill="#20242B" font-family="Sora, sans-serif" font-size="25" font-weight="700">Shared Intersection X</text>
-<text id="SPC-L01-CARRY-A1-text-007" x="125" y="255" fill="#525D6B" font-family="Inter, sans-serif" font-size="17">Fictional operating context</text>
-<g id="SPC-L01-CARRY-A1-connector-011" fill="#E8EBED" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M192 392L246 391L252 431L248 469L231 472L224 438L218 426L209 467L191 469L189 434Z" />
-  <path d="M220 416L224 436M246 423L235 425M192 428l13 1M194 449l14-2M233 450l13-2" fill="none" stroke-width="1.3" />
-  <path d="M233 438L242 437L242 451L238 455L232 452Z" fill="#F7F8F9" stroke-width="1.2" />
-</g>
-<g id="SPC-L01-CARRY-A1-connector-012" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M190 464L207 464L211 479L227 483Q231 487 227 490L183 490L182 481Z" fill="#34363D" />
-  <path d="M231 466L249 464L254 477L269 482Q274 485 270 490H230L228 480Z" fill="#34363D" />
-  <path d="M186 485l39 1m8 0h34" stroke="#C7CCD1" stroke-width="1.2" />
-</g>
-<g id="SPC-L01-CARRY-A1-connector-010" fill="#F2F3F4" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M196 331Q177 329 169 347L156 386L164 411L177 408L176 385L198 353Z" />
-  <path d="M244 330Q261 330 269 349L281 377L297 388L289 401L267 393L247 360Z" />
-  <path d="M164 409q0 11 7 12 8-2 8-9l-2-6m111-8 11 6 10-5 1-5-10-6-7 1Z" fill="#F8E5CF" />
-  <path d="M163 378l15 6m93-10-12 7m-81-39 5 9m76-10-4 9" fill="none" stroke-width="1.35" />
-</g>
-<g id="SPC-L01-CARRY-A1-connector-009" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M202 320L239 320L252 338L247 386L252 405Q225 415 188 402L194 376L188 342Z" fill="#FFF2BE" />
-  <path d="M204 323L211 342L231 342L238 323L228 315L212 315Z" fill="#F8E5CF" />
-  <path d="M202 324L214 343L205 353L196 337M237 324L229 343L237 352L248 337" fill="#FFFFFF" stroke-width="1.4" />
-  <path d="M221 344L220 404M191 378l28 4 29-4M192 385l28 4 29-4" fill="none" stroke-width="1.35" />
-  <path d="M230 360l12-1-1 12-5 3-6-4zM199 363h12" fill="#FFFFFF" stroke-width="1.4" />
-</g>
-<g id="SPC-L01-CARRY-A1-circle-008" stroke="#20242B" stroke-width="2" stroke-linejoin="round">
-  <path d="M201 294Q204 277 226 277Q247 280 246 298L251 302L246 306L245 317Q241 326 230 326L218 322L210 315L203 313L200 305Z" fill="#F8E5CF" />
-  <path d="M201 298L211 301L213 311M232 303l5-1m-1 12 6-1" fill="none" stroke-width="1.35" stroke-linecap="round" />
-  <path d="M194 294Q194 273 207 267Q221 258 235 269Q242 273 247 288L257 290Q264 292 258 299L233 301L200 300Q193 299 194 294Z" fill="#FFF2BE" />
-  <path d="M196 291L230 292L247 287M207 269l1 17m22-19 5 18" fill="none" stroke-width="1.35" />
-</g>
-<text id="SPC-L01-CARRY-A1-text-013" x="223" y="531" fill="#20242B" font-family="Inter, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Workers</text>
-
-<g id="SPC-L01-CARRY-A1-shape-014" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M308 414L440 454L545 412L543 446Q541 454 530 460L448 494Q438 497 427 494L328 463Q313 459 310 449Z" fill="#E1E5E8" />
-  <path d="M440 454V491M452 479L527 447M319 444L422 476" fill="none" stroke-width="1.35" />
-  <path d="M324 450L303 444L306 454L316 461L426 497Q438 500 449 496L539 459Q547 456 546 451L545 445L440 487Z" fill="#42454C" />
-  <path d="M461 462l38-15 4 4-39 16z" fill="#FFFFFF" stroke-width="1.2" />
-  <path d="M518 439l14-6v7l-14 6z" fill="#FFF2BE" stroke-width="1.2" />
-</g>
-<g id="SPC-L01-CARRY-A1-circle-016" transform="rotate(-18 355 462)" stroke="#20242B" stroke-width="1.9">
-  <ellipse cx="355" cy="462" rx="11" ry="16" fill="#34363D" />
-  <ellipse cx="353" cy="462" rx="4" ry="7" fill="#C1C8CD" stroke-width="1.15" />
-</g>
-<g id="SPC-L01-CARRY-A1-circle-017" transform="rotate(-18 406 477)" stroke="#20242B" stroke-width="1.9">
-  <ellipse cx="406" cy="477" rx="11" ry="16" fill="#34363D" />
-  <ellipse cx="404" cy="477" rx="4" ry="7" fill="#C1C8CD" stroke-width="1.15" />
-</g>
-<g id="SPC-L01-CARRY-A1-shape-015" stroke="#20242B" stroke-width="2.2" stroke-linejoin="round">
-  <path d="M303 412Q300 406 312 401L397 365Q406 360 419 364L536 397Q553 400 547 409L449 450Q439 454 428 450L315 420Q306 418 303 412Z" fill="#FFFFFF" />
-  <path d="M324 406L412 369L527 402L440 440Z" fill="#FFF2BE" />
-  <path d="M340 406L412 376L511 404L441 433Z" fill="#FCF3D8" stroke-width="1.3" />
-  <path d="M352 407L423 377m-42 39 73-31m-42 40 72-30m-47 37 72-30" fill="none" stroke-width="1.15" opacity=".58" />
-  <path d="M315 408l9 3m104 30 8 2m90-35 10-4m-135-31 8-3" stroke-width="1.2" stroke-linecap="round" />
-</g>
-<text id="SPC-L01-CARRY-A1-text-018" x="425" y="531" fill="#20242B" font-family="Inter, sans-serif" font-size="23" font-weight="700" text-anchor="middle">AMRs</text>
-<text id="SPC-L01-CARRY-A1-text-019" x="125" y="559" fill="#525D6B" font-family="Inter, sans-serif" font-size="16">Context only. No route or traffic layout is shown.</text>
-<rect id="SPC-L01-CARRY-A1-shape-020" x="661" y="198" width="511" height="100" rx="6" fill="#FFFFFF" stroke="#737D8C" stroke-width="1.5" />
-<g id="SPC-L01-CARRY-A1-shape-021" transform="translate(676 212)" stroke="#20242B" stroke-width="1.7" stroke-linejoin="round">
-  <rect x="10" y="8" width="45" height="54" rx="3" fill="#FFF2BE" transform="rotate(-9 30 35)" />
-  <path d="M20 2H53L65 14V63H20Z" fill="#FFFFFF" /><path d="M53 2V14H65M29 24h24m-24 9h27m-27 9h18m-18 9h23" fill="none" />
-</g>
-<text id="SPC-L01-CARRY-A1-text-022" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="756" y="242.0">Synthetic inputs</tspan></text>
-<text id="SPC-L01-CARRY-A1-text-023" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="756" y="272.76">Map, notes and crossing description</tspan></text>
-<polyline id="SPC-L01-CARRY-A1-connector-024" points="916,298 916,329" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A1-arrowhead-025" points="916,329 911.0,319.0 921.0,319.0" fill="#20242B" />
-<g id="SPC-L01-CARRY-A1-shape-026">
-  <rect x="661" y="329" width="511" height="104" rx="6" fill="#FFFFFF" stroke="#737D8C" stroke-width="1.5" />
-  <g transform="translate(679 350)" fill="#FFFFFF" stroke="#20242B" stroke-width="1.8" stroke-linejoin="round">
-    <rect x="7" y="2" width="57" height="43" rx="4" /><path d="M1 46H70L64 53H7Z" fill="#FFF2BE" />
-    <path d="M16 13h31m-31 8h39m-39 8h22m9 0 4 4 7-8" fill="none" />
-  </g>
-</g>
-<text id="SPC-L01-CARRY-A1-text-027" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="756" y="373.0">Offline recommendations</tspan></text>
-<text id="SPC-L01-CARRY-A1-text-028" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="756" y="403.76">Read-only; no live-system connection</tspan></text>
-<polyline id="SPC-L01-CARRY-A1-connector-029" points="916,433 916,464" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A1-arrowhead-030" points="916,464 911.0,454.0 921.0,454.0" fill="#20242B" />
-<g id="SPC-L01-CARRY-A1-shape-031">
-  <rect x="661" y="464" width="511" height="100" rx="6" fill="#FFFFFF" stroke="#737D8C" stroke-width="1.5" />
-  <g transform="translate(688 481)" fill="#FFFFFF" stroke="#20242B" stroke-width="1.8" stroke-linejoin="round">
-    <rect x="4" y="4" width="45" height="59" rx="3" /><path d="M15 3H39V13H15Z" fill="#FFF2BE" />
-    <path d="M13 24h25m-25 8h25m-25 8h25m-25 8h18" fill="none" />
-  </g>
-</g>
-<text id="SPC-L01-CARRY-A1-text-032" fill="#20242B" font-family="Inter, sans-serif" font-size="23" font-weight="700" text-anchor="start"><tspan x="756" y="507.0">Initial triage record</tspan></text>
-<text id="SPC-L01-CARRY-A1-text-033" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="756" y="536.52">Authority · unknowns · GTL · stop · reviewers</tspan></text>
-<text id="SPC-L01-CARRY-A1-text-034" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Record the initial decision before A2. Preserve it when the workflow changes.</tspan></text>
-<g id="SPC-L01-CARRY-A1-gtl" font-family="Inter, sans-serif" fill="#20242B" font-size="16" font-weight="650" text-anchor="middle">
-  <text x="108" y="581" text-anchor="start">Governance Triage Lane</text>
-  <path d="M108 589H1172M108 625H1172M321 589V625M534 589V625M747 589V625M960 589V625" stroke="#737D8C" fill="none" />
-  <text x="214" y="612">00 · Information</text>
-  <text x="427" y="612">10 · Business review</text>
-  <text x="640" y="612">20 · Non-production review</text>
-  <text x="853" y="612">30 · Specialist review</text>
-  <text x="1066" y="604"><tspan>40 · No machine-impacting</tspan><tspan x="1066" dy="16">change</tspan></text>
-</g>
-</svg></template>
-<template id="diagram-SPC-L01-CARRY-A2"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A2-figure-title SPC-L01-CARRY-A2-figure-desc">
-<title id="SPC-L01-CARRY-A2-figure-title">Changed proposed route-package workflow</title>
-<desc id="SPC-L01-CARRY-A2-figure-desc">The proposed case path runs from inputs to an importable route package, supervisor approval and transmission to the live fleet manager. AMR, worker and operational effects are possible. Required review processes are undefined; teams identify the authority and stop boundary.</desc>
-<rect id="SPC-L01-CARRY-A2-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
-  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
-  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
-  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
-  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
-</g>
-<text id="SPC-L01-CARRY-A2-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Same model. A changed path to action.</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">12 minutes: examine the workflow for 5, then revise the record for 7.</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#FFF2BE" stroke="none" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A2-shape-005" x="108" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-006" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="273.0">Case inputs</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-007" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="303.28">Synthetic documents</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-008" x="381" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A2-shape-009" x="382" y="232" width="243" height="9" rx="5" fill="#FFF2BE" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-010" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="401" y="273.0">Importable</tspan><tspan x="401" y="300.28">route package</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-011" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="401" y="330.56">Proposed output</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-012" x="654" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-013" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="674" y="273.0">Supervisor</tspan><tspan x="674" y="300.28">approval</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-014" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="674" y="330.56">Review, then click</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-015" x="927" y="231" width="245" height="150" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-016" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="947" y="273.0">LIVE fleet</tspan><tspan x="947" y="300.28">manager</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-017" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="947" y="330.56">Receives the</tspan><tspan x="947" y="354.12">package</tspan></text>
-<polyline id="SPC-L01-CARRY-A2-connector-018" points="353,306 376,306" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-019" points="376,306 366.0,311.0 366.0,301.0" fill="#20242B" />
-<polyline id="SPC-L01-CARRY-A2-connector-020" points="626,306 649,306" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-021" points="649,306 639.0,311.0 639.0,301.0" fill="#20242B" />
-<polyline id="SPC-L01-CARRY-A2-connector-022" points="899,306 922,306" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-023" points="922,306 912.0,311.0 912.0,301.0" fill="#20242B" />
-<polyline id="SPC-L01-CARRY-A2-connector-024" points="1049,381 1049,445" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A2-arrowhead-025" points="1049,445 1044.0,435.0 1054.0,435.0" fill="#20242B" />
-<rect id="SPC-L01-CARRY-A2-shape-026" x="852" y="445" width="320" height="119" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-027" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="872" y="487.0">Possible effects</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-028" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="872" y="517.28">AMR movement, workers</tspan><tspan x="872" y="540.8399999999999">and operations</tspan></text>
-<rect id="SPC-L01-CARRY-A2-shape-029" x="108" y="445" width="663" height="119" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A2-text-030" fill="#20242B" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="start"><tspan x="128" y="487.0">Review processes are undefined</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-031" fill="#525D6B" font-family="Inter, sans-serif" font-size="19" font-weight="400" text-anchor="start"><tspan x="128" y="517.28">Engineering change control, machinery safety, AMR integration,</tspan><tspan x="128" y="540.8399999999999">controls and OT cybersecurity.</tspan></text>
-<text id="SPC-L01-CARRY-A2-text-032" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">Where does authority change? Where must the proposed workflow stop?</tspan></text>
-</svg></template>
-<template id="diagram-SPC-L01-CARRY-A3"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SPC-L01-CARRY-A3-figure-title SPC-L01-CARRY-A3-figure-desc">
-<title id="SPC-L01-CARRY-A3-figure-title">Separate governance routing and consequence classification</title>
-<desc id="SPC-L01-CARRY-A3-figure-desc">GTL identifies review and stopping requirements. A separate Low to Critical consequence judgement contributes an initial Risk Lane Map input. The Governance Triage Record supplies evidence. Full company artifact completion and review remain pending.</desc>
-<rect id="SPC-L01-CARRY-A3-background-001" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
-<g aria-hidden="true" transform="translate(1074 82) skewX(-20)">
-  <rect x="0" width="21.5" height="20" rx="3" fill="#DCEFFD" />
-  <rect x="25.5" width="21.5" height="20" rx="3" fill="#D4F3E5" />
-  <rect x="51" width="21.5" height="20" rx="3" fill="#FFF2BE" />
-  <rect x="76.5" width="21.5" height="20" rx="3" fill="#F8DCE8" />
-</g>
-<text id="SPC-L01-CARRY-A3-text-002" fill="#20242B" font-family="Sora, sans-serif" font-size="28" font-weight="700" text-anchor="start"><tspan x="108" y="104.0">Keep the two judgements distinct</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-003" fill="#525D6B" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="start"><tspan x="108" y="138.0">8 minutes: 3 shareback, 3 consequence bridge, 2 independent exit.</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-004" x="108" y="158" width="68" height="5" rx="2" fill="#F8DCE8" stroke="none" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-005" x="108" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-006" x="109" y="208" width="455" height="9" rx="5" fill="#F8DCE8" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-007" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="251.0">GTL routing</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-008" fill="#525D6B" font-family="Inter, sans-serif" font-size="21" font-weight="400" text-anchor="start"><tspan x="128" y="283.76">Required information, review and</tspan><tspan x="128" y="309.8">stopping action</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-009" x="715" y="207" width="457" height="137" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<rect id="SPC-L01-CARRY-A3-shape-010" x="716" y="208" width="455" height="9" rx="5" fill="#F8DCE8" stroke="none" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-011" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="251.0">Consequence judgement</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-012" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="282.76">Low · Medium · High · Critical</tspan><tspan x="735" y="307.56">One lane with a causal rationale</tspan></text>
-<polyline id="SPC-L01-CARRY-A3-connector-013" points="336,344 336,402" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-014" points="336,402 331.0,392.0 341.0,392.0" fill="#20242B" />
-<polyline id="SPC-L01-CARRY-A3-connector-015" points="943,344 943,402" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-016" points="943,402 938.0,392.0 948.0,392.0" fill="#20242B" />
-<rect id="SPC-L01-CARRY-A3-shape-017" x="108" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-018" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="128" y="446.0">Governance Triage Record</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-019" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="128" y="477.76">Initial and revised reasoning stay visible</tspan></text>
-<rect id="SPC-L01-CARRY-A3-shape-020" x="715" y="402" width="457" height="130" rx="12" fill="#FFFFFF" stroke="#20242B" stroke-width="2" />
-<text id="SPC-L01-CARRY-A3-text-021" fill="#20242B" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start"><tspan x="735" y="446.0">Initial Risk Lane Map input</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-022" fill="#525D6B" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="735" y="477.76">Company completion and review remain</tspan><tspan x="735" y="502.56">pending</tspan></text>
-<polyline id="SPC-L01-CARRY-A3-connector-023" points="565,467 709,467" fill="none" stroke="#20242B" stroke-width="2.4" />
-<polygon id="SPC-L01-CARRY-A3-arrowhead-024" points="709,467 699.0,472.0 699.0,462.0" fill="#20242B" />
-<text id="SPC-L01-CARRY-A3-text-025" fill="#20242B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="636.5" y="450.0">feeds</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-026" fill="#20242B" font-family="Inter, sans-serif" font-size="20" font-weight="700" text-anchor="start"><tspan x="108" y="593.0">Independent exit</tspan></text>
-<text id="SPC-L01-CARRY-A3-text-027" fill="#525D6B" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="start"><tspan x="108" y="642.0">The AI may ___, but it must stop before ___ because ___.</tspan></text>
-</svg></template>
+  <script type="application/json" id="deck-config">{"demoFrom": "SLD-L02-15-p02", "demoReturn": "SLD-L02-16", "activityScreens": ["SLD-L02-17", "SLD-L02-18"], "rounds": [3, 5, 8, 6, 5, 3], "closingTarget": "SLD-L02-06", "run": "spc_l02_20261209_r003", "emphasisOnlySources": ["SLD-L02-01", "SLD-L02-02", "SLD-L02-06", "SLD-L02-14", "SLD-L02-17"], "handouts": [{"phase": 4, "title": "Assignment handoff", "href": "handouts/assignment.html"}], "closingPages": ["SLD-L02-06", "SLD-L02-06-p02"]}</script>
 <template id="diagram-SLD-L02-01"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="SLD-L02-01-figure-title SLD-L02-01-figure-desc">
 <title id="SLD-L02-01-figure-title">Lesson 1 evidence carried into Lesson 2 data questions</title>
 <desc id="SLD-L02-01-figure-desc">A completed classroom triage record carries scope, authority, GTL, stopping points, owner and evidence gaps into the Lesson 2 inquiry about what information is needed, moved, accessed and retained.</desc>

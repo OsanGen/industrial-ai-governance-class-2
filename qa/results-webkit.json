@@ -3,90 +3,6 @@
   "entry": "index.html",
   "screens": [
     {
-      "id": "welcome",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "agenda",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p02",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p03",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p04",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p05",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2-p02",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p02",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p03",
-      "width": 1280,
-      "scale": 1,
-      "problems": [],
-      "view": "1280x720"
-    },
-    {
       "id": "SLD-L02-01",
       "width": 1280,
       "scale": 1,
@@ -393,90 +309,6 @@
       "scale": 1,
       "problems": [],
       "view": "1280x720"
-    },
-    {
-      "id": "welcome",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "agenda",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p02",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p03",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p04",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p05",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2-p02",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p02",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p03",
-      "width": 1163,
-      "scale": 0.9083333015441895,
-      "problems": [],
-      "view": "1280x800"
     },
     {
       "id": "SLD-L02-01",
@@ -787,90 +619,6 @@
       "view": "1280x800"
     },
     {
-      "id": "welcome",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "agenda",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p02",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p03",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p04",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p05",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2-p02",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p02",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p03",
-      "width": 821,
-      "scale": 0.6416666507720947,
-      "problems": [],
-      "view": "960x600"
-    },
-    {
       "id": "SLD-L02-01",
       "width": 821,
       "scale": 0.6416666507720947,
@@ -1179,90 +927,6 @@
       "view": "960x600"
     },
     {
-      "id": "welcome",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "agenda",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p02",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p03",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p04",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p05",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2-p02",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p02",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p03",
-      "width": 390,
-      "scale": 1,
-      "problems": [],
-      "view": "390x844"
-    },
-    {
       "id": "SLD-L02-01",
       "width": 390,
       "scale": 1,
@@ -1569,90 +1233,6 @@
       "scale": 1,
       "problems": [],
       "view": "390x844"
-    },
-    {
-      "id": "welcome",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "agenda",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p02",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p03",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p04",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A1-p05",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A2-p02",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p02",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
-    },
-    {
-      "id": "SPC-L01-CARRY-A3-p03",
-      "width": 320,
-      "scale": 1,
-      "problems": [],
-      "view": "320x640"
     },
     {
       "id": "SLD-L02-01",
@@ -1965,7 +1545,15 @@
   ],
   "interactionChecks": [
     {
-      "check": "The cover opens first with 63 total stops",
+      "check": "18 Lesson 2 chapters supply 44 teaching pages, five factory steps and two closing stops",
+      "pass": true
+    },
+    {
+      "check": "Only the first Lesson 2 teaching page opens at the bare URL",
+      "pass": true
+    },
+    {
+      "check": "The presentation and slide menu begin at Lesson 2 and include only the retained stops",
       "pass": true
     },
     {
@@ -1981,11 +1569,15 @@
       "pass": true
     },
     {
-      "check": "All 43 revised presenter cue definitions are present in the lesson source",
+      "check": "All 36 Lesson 2 presenter cue definitions are present in the lesson source",
       "pass": true
     },
     {
       "check": "All rendered elements have distinct IDs",
+      "pass": true
+    },
+    {
+      "check": "All 53 page-specific Lesson 2 emphasis steps are checked",
       "pass": true
     },
     {
@@ -2273,7 +1865,7 @@
       "pass": true
     },
     {
-      "check": "The changed workflow opens fully visible with no simulated actuation",
+      "check": "Lesson 2 opens fully visible with no preceding transition",
       "pass": true
     },
     {
@@ -2281,11 +1873,11 @@
       "pass": true
     },
     {
-      "check": "Returning to a revised page restores its complete static state",
+      "check": "Returning to the first page restores its complete static state",
       "pass": true
     },
     {
-      "check": "Explicit replay starts the first revised emphasis group",
+      "check": "Explicit replay starts the first Lesson 2 emphasis group",
       "pass": true
     },
     {
@@ -2297,119 +1889,35 @@
       "pass": true
     },
     {
-      "check": "Reduced motion makes the revised emphasis instantaneous",
+      "check": "Reduced motion makes Lesson 2 emphasis instantaneous",
       "pass": true
     },
     {
-      "check": "The cover's inspection cell travels into a smaller agenda station",
+      "check": "Only the phase 4 assignment is released throughout Lesson 2",
       "pass": true
     },
     {
-      "check": "Reduced motion cuts back to the fully visible cover",
+      "check": "The assignment is available on the first page before the group activity clock",
       "pass": true
     },
     {
-      "check": "The cover and agenda run before the first release or activity clock",
+      "check": "Printing from the first page includes the complete lesson and factory walkthrough in order",
       "pass": true
     },
     {
-      "check": "Printing the opening includes the two opening pages",
+      "check": "The assignment matches its reviewed Markdown hash",
       "pass": true
     },
     {
-      "check": "Next from the agenda exposes the shared r005 activity download",
+      "check": "The assignment excludes the instructor key",
       "pass": true
     },
     {
-      "check": "The activity link and pacing match phase 1",
+      "check": "The assignment fits a phone",
       "pass": true
     },
     {
-      "check": "Print excludes later unreleased material in phase 1",
-      "pass": true
-    },
-    {
-      "check": "The activity link and pacing match phase 2",
-      "pass": true
-    },
-    {
-      "check": "Print excludes later unreleased material in phase 2",
-      "pass": true
-    },
-    {
-      "check": "The activity link and pacing match phase 3",
-      "pass": true
-    },
-    {
-      "check": "Print excludes later unreleased material in phase 3",
-      "pass": true
-    },
-    {
-      "check": "The activity link and pacing match phase 4",
-      "pass": true
-    },
-    {
-      "check": "Print excludes later unreleased material in phase 4",
-      "pass": true
-    },
-    {
-      "check": "Exact reviewed learner release A1",
-      "pass": true
-    },
-    {
-      "check": "Learner export excludes the instructor key A1",
-      "pass": true
-    },
-    {
-      "check": "Learner handout fits a phone A1",
-      "pass": true
-    },
-    {
-      "check": "The initial learner release contains all six record blocks and preserves the A2 reveal",
-      "pass": true
-    },
-    {
-      "check": "Exact reviewed learner release A2",
-      "pass": true
-    },
-    {
-      "check": "Learner export excludes the instructor key A2",
-      "pass": true
-    },
-    {
-      "check": "Learner handout fits a phone A2",
-      "pass": true
-    },
-    {
-      "check": "Exact reviewed learner release A3",
-      "pass": true
-    },
-    {
-      "check": "Learner export excludes the instructor key A3",
-      "pass": true
-    },
-    {
-      "check": "Learner handout fits a phone A3",
-      "pass": true
-    },
-    {
-      "check": "Exact reviewed learner release assignment",
-      "pass": true
-    },
-    {
-      "check": "Learner export excludes the instructor key assignment",
-      "pass": true
-    },
-    {
-      "check": "Learner handout fits a phone assignment",
-      "pass": true
-    },
-    {
-      "check": "The retired A2 continuation URL opens the revised-record page",
-      "pass": true
-    },
-    {
-      "check": "A3 keeps its report preview, consequence assessment and final lock pages in order",
+      "check": "The assignment returns to its original teaching page",
       "pass": true
     },
     {
@@ -2465,7 +1973,11 @@
       "pass": true
     },
     {
-      "check": "Ordinary HTML links traverse the opener, agenda, and five A1 pages",
+      "check": "Script-free reading begins on the first Lesson 2 page without a previous stop",
+      "pass": true
+    },
+    {
+      "check": "All script-free navigation bars offer the assignment handout",
       "pass": true
     },
     {
@@ -2475,6 +1987,6 @@
   ],
   "errors": [],
   "browserVersion": "27.2",
-  "cuesChecked": 64,
+  "cuesChecked": 53,
   "status": "PASS"
 }

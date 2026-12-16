@@ -89,7 +89,7 @@ def slide_ids(manifest):
         raise ValueError("The lesson order must contain distinct slide IDs")
     config = manifest["player"]
     for ref in [config["demoFrom"], config["demoReturn"], config["closingTarget"],
-                *config["activityScreens"], *config["carryoverMinutes"]]:
+                *config["activityScreens"], *config.get("emphasisOnlySources", [])]:
         if ref not in ids:
             raise ValueError(f"Unknown slide in the presentation settings: {ref}")
     return ids

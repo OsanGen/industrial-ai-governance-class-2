@@ -15,7 +15,7 @@
     const compact = /^#present-([\da-f]{64})$/i.exec(url.hash);
     const incoming = compact?.[1] || launch.get("access");
     if (incoming === null) return;
-    url.hash = launch.get("slide") || (compact ? "SPC-L01-CARRY-A1" : "");
+    url.hash = launch.get("slide") || (compact ? "SLD-L02-01" : "");
     history.replaceState(history.state, "", url);
     if (!/^[\da-f]{64}$/i.test(incoming)) return;
     access = incoming;
