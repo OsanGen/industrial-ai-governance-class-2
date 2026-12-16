@@ -347,7 +347,8 @@
     "title": "What Leaves the Factory?",
     "kind": "demo",
     "purpose": "Identify the selected stream, its purpose and the context attached to its captured record.",
-    "say": "Start with the purpose shown for the selected stream. The captured input tells us what the system receives, while the context tells us how that record is located or interpreted. Keep those separate in your inventory. A task can justify some information without justifying every detail that happens to be captured with it. At this stage, we are identifying the record and the task. We have not yet settled which representation should move or where it should be processed.",
+    "path_mode": "read_aloud",
+    "say": "It’s nine o’clock at Meridian. Our worker steps into Zone B, and the camera picks them up. Who needs to know? The people beside the inspection cell, so they can warn the worker.\n\nThe camera also catches the worker’s face, the equipment behind them and everyone else walking past. The camera ID tells us where to look, and the timestamp tells us when.\n\nHow much of that do we actually need to turn on a warning light?",
     "ask": "Which part of this captured record is necessary for the stated task?",
     "do": [
       "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
@@ -416,7 +417,8 @@
     "title": "What can this stream reveal?",
     "kind": "demo",
     "purpose": "Compare direct information and possible inference across raw and minimized representations.",
-    "say": "The two representations answer different exposure questions. First, look at what is directly available in the record. Then consider what a recipient might infer from its timing, context or repeated observations. A smaller record may remove detail while preserving patterns that still matter. We need both parts of that assessment. Changing the representation also means reconsidering the route, because the previous classification was attached to the record we were assessing at that point.",
+    "path_mode": "read_aloud",
+    "say": "Look at everything we’d give someone if we sent them the whole frame. They could see who’s there and how the factory floor is laid out.\n\nNow imagine we sent just three words, “Zone B occupied.” A minute later, we send “Zone B empty.”\n\nThe face is gone. The timing is still there. Save those two messages every time someone walks in and out, and by Friday you might have a pretty good picture of the shift routine.",
     "ask": "What exposure remains in the smaller representation that we still need to account for?",
     "do": [
       "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
@@ -508,7 +510,8 @@
     "title": "Where should each stream go?",
     "kind": "demo",
     "purpose": "Classify the actual selected representation without treating a UI choice as permission.",
-    "say": "Choose the record before choosing the route. A camera frame and a zone event come from the same system, but they carry different information. The boundary belongs to this representation, for this purpose, with this recipient. Changing the record means reopening the decision. In this demo, selecting a cloud option is a proposal. We still have to establish whether that transfer is permitted and what evidence supports it.",
+    "path_mode": "read_aloud",
+    "say": "For the camera, I’d make two separate decisions. The video stays on the computer beside the line. Sending a continuous feed to a general external service is off the table for this job.\n\nWhat about the alert? The people beside the machine can already see the warning light. If a supplier wants the same alert, I’d ask what they can do with it and where it would go.\n\nUntil we can verify who receives it and what they keep, I’d hold that transfer.",
     "ask": "If we replace the full frame with a zone event, what changes in the decision, and what still needs verification?",
     "do": [
       "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
@@ -593,7 +596,8 @@
     "title": "How many records could persist?",
     "kind": "demo",
     "purpose": "Explain modeled accumulation while keeping retention assumptions distinct from evidence.",
-    "say": "This display uses a simple planning assumption: one sample record per hour in each store. That gives us twenty-four records in a day and one hundred sixty-eight in seven days. The point is to see how a longer history changes what can persist and what patterns might be available. These are hypothetical record counts, not a camera frame rate, storage estimate or approved retention period. We still need to identify the actual copies, their access rules and the evidence that governs their removal.",
+    "path_mode": "read_aloud",
+    "say": "Our worker was in Zone B for one minute. How long could the evidence of that visit last?\n\nLook at the one-day example. We’re counting one sample an hour, so that’s twenty-four records in each place we store them. If we kept a week, we’d have a hundred and sixty-eight in each place.\n\nThat’s a planning example. It doesn’t tell us how fast the camera records or how long we’re allowed to keep video. Even if the camera deletes a frame, could a maintenance backup still have it?",
     "ask": "Which additional copy would you need to account for before defending this retention proposal?",
     "do": [
       "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
@@ -722,7 +726,8 @@
     "title": "Review the telemetry triage matrix",
     "kind": "demo",
     "purpose": "Turn a selected demo row into reasoning for the full required artifact.",
-    "say": "This table brings the selected representation, category, modeled window and gate into one view. Read the actual row, including any edits we made. Then explain its decision, risk, safeguard and remaining evidence. The five-column display is a summary for this demonstration. Your full course matrix has sixteen required fields, including purpose, capture and processing locations, access roles, deletion, prohibited use, vendor questions and ownership. Use the demo to develop the reasoning, then complete or explicitly mark the remaining fields in the full artifact.",
+    "path_mode": "read_aloud",
+    "say": "Let’s take the camera row into our discussion. The video stays at the plant, but someone with access could still piece together a worker’s routine.\n\nI’d ask the line safety lead to watch a test. When someone opens a support ticket, can a picture of that worker leave the plant?\n\nThat’s the evidence I’d mark as missing in the full sixteen-field matrix. Now suppose the supplier asks us to skip the ticket and send the entire shift. What would we tell them?",
     "ask": "Which missing field would most affect your ability to defend this row?",
     "do": [
       "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
@@ -837,7 +842,8 @@
     "title": "Propose and defend the minimum data path",
     "kind": "activity",
     "purpose": "Launch the group decision with clear outputs and a reason to examine the examples.",
-    "say": "Your group will classify Meridian's five streams, defend one provisional route, prohibit one unnecessary transfer and identify the evidence still needed. Use the examples we have seen as proposals to examine. Keep a classification if you can justify it, or challenge an assumption and explain how that changes the decision. Record the information and purpose together, so the group can defend the boundary it proposes.",
+    "path_mode": "read_aloud",
+    "say": "You can challenge any of Meridian’s five proposed routes. If you change one, tell us which assumption you challenged and why it matters.\n\nFor each stream, ask yourself, “What decision does this help someone make?” That gives you a reason to defend what you keep and what you leave out.",
     "ask": null,
     "do": [
       "Use the existing 30-minute activity clock; the scenario and roles belong to its first three minutes.",
@@ -868,7 +874,8 @@
     "title": "Assign the four review roles.",
     "kind": "activity",
     "purpose": "Give each review role a distinct contribution to one shared decision.",
-    "say": "The decision lead keeps the group focused on the boundary it must propose. The risk checker traces the possible consequence and uncertainty. The safeguard checker asks whether the control addresses that risk. The evidence reporter records the support, gaps and final explanation. These roles should improve the same decision. When you disagree, identify the missing fact or assumption behind the disagreement and keep it visible in the record.",
+    "path_mode": "read_aloud",
+    "say": "Choose your roles now. Make sure everyone knows who’ll write down the decision and who’ll present it.\n\nIf two people disagree, ask, “What would we need to find out to settle this?” Have your reporter write that question down. It might be the most useful thing your group brings back.",
     "ask": null,
     "do": [
       "Let groups assign roles within the existing scenario-and-roles round.",
@@ -899,7 +906,8 @@
     "title": "Make and defend the decision",
     "kind": "activity",
     "purpose": "Maintain the existing six-round activity rhythm and preserve time for synthesis.",
-    "say": "The full activity is thirty minutes. The first three cover the scenario and roles. Then use five minutes to scan the shortcut and risk path, eight to analyze evidence, six to make the gate decision, and five to prepare your report. The final three minutes are for selected sharebacks and synthesis. Keep the decision visible as you work, including the conditions or missing evidence that could change it.",
+    "path_mode": "read_aloud",
+    "say": "I’ll leave this schedule up while you work. Start with the shortcut. If somebody uploaded everything to save time, what could they expose?\n\nWhen the clock shows twenty-two minutes left, separate what you know from what you’re assuming. What proof would change your mind?\n\nAt fourteen minutes left, settle on your five classifications. Pick one route to defend and one transfer you’d block.\n\nAt eight minutes left, we’ll come back together to prepare your reports. Go ahead and start.",
     "ask": null,
     "do": [
       "Use the existing 3/5/8/6/5/3-minute sequence; do not add these durations to a separate page timer.",
@@ -959,7 +967,8 @@
     "title": "Open with the decision and the risk.",
     "kind": "activity",
     "purpose": "Prepare a concise decision and causal risk statement.",
-    "say": "Open your report with the boundary you propose for a specific record and purpose. Then explain the consequence that makes that boundary matter. A category by itself leaves the listener to guess your reasoning. Connect the decision to what could be exposed, moved or retained, and state the uncertainty that limits your conclusion. These are the first two parts of the same sixty-second report.",
+    "path_mode": "read_aloud",
+    "say": "Here’s how I’d start a sixty-second report for the camera.\n\n“Our shift lead needs to know when somebody enters Zone B. We’d keep the video inside Meridian and send just the current occupancy status to the panel beside the line.\n\n“We’d rule out streaming the whole shift to a supplier. That footage could reveal when individual workers arrive, where they go and when they take breaks.”\n\nThat gives you our decision and the risk behind it. Let’s finish the same report.",
     "ask": "How does the risk you identified support the boundary you are proposing?",
     "do": [
       "Use the prompt during the existing report-preparation round, not as an additional whole-class discussion.",
@@ -989,7 +998,8 @@
     "title": "Name the safeguard. Show the evidence.",
     "kind": "activity",
     "purpose": "Complete the report and guide evidence-focused shareback within the existing synthesis round.",
-    "say": "Finish by naming the safeguard and the role responsible for it. Then state the evidence that supports the proposal, or the specific question that must be resolved next. Keep the status clear: a proposed control still needs verification. Voice or chat is welcome. During the selected reports, listen for the connection between decision, risk, safeguard and evidence, and carry useful questions back into your own record.",
+    "path_mode": "read_aloud",
+    "say": "Here’s how I’d finish.\n\n“We’d ask Meridian’s system owner to make sure the panel shows only the current status. Then we’d run a test shift and check the logs. Could a support technician still reconstruct someone’s movements? Until we see the test results, we’d hold off on approving the alert.”\n\nFinish your own report now. When the clock reaches three minutes remaining, we’ll hear from a few groups by voice or chat. You’ll have up to a minute each.\n\nAs you listen, pick one question worth taking back to your own company.",
     "ask": "What evidence would most change your assessment of the proposed safeguard?",
     "do": [
       "Keep this page available while groups finish report preparation.",
