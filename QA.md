@@ -2,16 +2,16 @@
 
 ## Lesson 2 · December 15, 2026
 
-[From action boundaries to data boundaries](index.html) opens at **1 / 51**. The [previous build](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6) began with 12 earlier stops. The [overview](qa/slide-overview.jpg) and [page guide](PAGE_BY_PAGE_README.md) follow the new numbering.
+The [presentation](index.html) opens with the original cover and the revised three-part agenda. [From action boundaries to data boundaries](index.html#SLD-L02-01) follows at **3 / 53**. The [overview](qa/slide-overview.jpg) and [page guide](PAGE_BY_PAGE_README.md) use this order.
 
 | Check | Result |
 | --- | --- |
-| First page | The retained slide matched the former page 13 pixel for pixel in desktop Chromium and phone WebKit. Previous is disabled. The menu and keyboard navigation start with Lesson 2. |
-| Content | The 44 teaching pages and five factory steps match the previous articles apart from the first page’s backward link. The two closing stops reuse the assignment pages. All 292 teaching text IDs, 18 chapter diagrams and 53 presenter cues remain. |
-| Navigation | Both browsers reached all 51 stops in order. Five retired URLs opened the new first page. The assignment handout is available from the start. |
-| Speaker notes | All 51 links point to the corresponding page and navigation ID. Tests used slide cues and a synthetic encrypted fixture. The encrypted instructor file is unchanged. |
-| Print | Chromium printed 49 distinct pages. All five factory tables fit their pages in both engines. |
-| Regression tests | Seven authoring tests passed. [Chromium](qa/results-chromium.json) and [WebKit](qa/results-webkit.json) each passed 220 layouts and 110 interaction checks, including the demo, activity clock, closing sequence, reduced motion and script-free links. |
+| Opening | The cover matched [the OSAN original](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/f368acd6dc3ebdbe4ea263cccaf0c378795d5de6) pixel for pixel at 1440, 390 and 320 px in Chromium and WebKit. The inspection cell now travels into the center of three stations. Next opens the first teaching page. |
+| Content | The 44 teaching pages and five factory steps match the [previous release](https://github.com/OsanGen/industrial-ai-governance-class-2/commit/46318bbd8a10febdb72915cbb89b54039fa6a7c1) apart from the first teaching page’s backward link. That page also matched the previous screenshots at all three widths. All 292 teaching text IDs, 18 diagrams and 53 emphasis steps remain. |
+| Navigation | Both browsers traversed 53 stops in both directions. The assignment handout is available from the first teaching page. |
+| Speaker notes | All 53 stops matched the correct notes links. Both engines followed slide changes with public slide cues and a synthetic encrypted test file. The private instructor file is unchanged. |
+| Print | Printing from Lesson 2 gave 51 distinct pages in Chromium. Both engines fit the five factory steps within the page height. The final two stops repeat earlier assignment pages. |
+| Regression tests | Seven authoring tests passed. [Chromium](qa/results-chromium.json) and [WebKit](qa/results-webkit.json) each passed 230 layouts and 115 interaction checks, including the demo, clock, closing sequence, reduced motion and script-free links. |
 
 ## Repeat the checks
 
@@ -28,7 +28,7 @@ node qa/verify.cjs --local /tmp/class2-webkit webkit
 
 Set `RENDER=1` to capture desktop and phone screenshots.
 
-Current index.html SHA-256 is `f5b93eda98f6da60ab3e72512ad1c2371b4f08d88b96d7fdc7971c09c8e6ea0a`.
+Current index.html SHA-256 is `79ae424b6eb5088c860bda1439d5783679bbea0c721792aa8a83382be0479b33`.
 
 <details>
 <summary>Historical checks for earlier releases and their original page numbers</summary>

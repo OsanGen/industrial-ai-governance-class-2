@@ -179,20 +179,19 @@
 .opening-agenda h1 { font-size: 74px; }
 .agenda-list {
   position: absolute;
-  inset: 208px 50px auto;
+  inset: 204px 52px auto;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(3,1fr);
 }
 .agenda-station {
   position: relative;
   min-width: 0;
-  padding: 0 11px;
+  padding: 0 16px;
 }
-.agenda-station:first-child { --station: var(--sky); --beat: 1.06s; }
-.agenda-station:nth-child(2) { --station: var(--mint); --beat: 1.28s; }
-.agenda-station:nth-child(3) { --station: var(--butter); --beat: 1.50s; }
-.agenda-station:nth-child(4) { --station: var(--blush); --beat: 1.72s; }
+.agenda-station:first-child { --station: var(--mint); --beat: 1.06s; }
+.agenda-station:nth-child(2) { --station: var(--butter); --beat: 1.36s; }
+.agenda-station:nth-child(3) { --station: var(--blush); --beat: 1.66s; }
 .agenda-index {
   display: grid;
   position: relative;
@@ -216,16 +215,16 @@
 .agenda-station:first-child .agenda-index::before { opacity: 1; }
 .agenda-station strong {
   display: block;
-  max-width: 253px;
+  max-width: 323px;
   min-height: 2.32em;
   text-wrap: balance;
-  font: 650 26px/1.16 Sora, Arial, sans-serif;
+  font: 650 30px/1.16 Sora, Arial, sans-serif;
   letter-spacing: -.032em;
 }
 .agenda-station p {
-  max-width: 258px;
+  max-width: 334px;
   margin-top: 13px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.38;
   letter-spacing: -.015em;
   color: var(--secondary);
@@ -234,7 +233,7 @@
   .agenda-station:not(:last-child) .agenda-index::after {
     content: "";
     position: absolute;
-    width: 209px;
+    width: 301px;
     height: 2px;
     left: 72px;
     background: var(--control);
@@ -243,7 +242,7 @@
   .agenda-station:not(:last-child)::after {
     content: "";
     position: absolute;
-    top: 219px;
+    top: 277px;
     right: 3px;
     width: 11px;
     height: 11px;
@@ -281,7 +280,7 @@
     grid-template-columns: 36% 1fr;
     column-gap: 4vw;
     align-items: center;
-    padding: 16px 0;
+    padding: clamp(16px,2.8svh,28px) 0;
     border-top: 1px solid var(--border);
   }
   .agenda-station img { grid-column: 1; grid-row: 1/4; }
@@ -292,6 +291,12 @@
 }
 
 @media screen and (max-width: 760px) and (max-height: 710px) {
+  .opening-agenda, .enhanced .opening-agenda { padding: 18px 0 12px; }
+  .opening-agenda .opening-copy, .agenda-list { margin-top: 14px; }
+  .agenda-station { grid-template-columns: 31% 1fr; padding: 9px 0; }
+  .agenda-station img { grid-row: 2; }
+  .agenda-index { grid-row: 1; grid-column: 1; justify-self: center; margin: 0; }
+  .agenda-station p { margin-top: 4px; }
   .opening-cover, .enhanced .opening-cover { padding: 19px 0 16px; }
   .opening-cover .opening-copy { margin-top: 16px; }
   .opening-cover h1 { font-size: min(12.7vw, 7.3svh); }
@@ -366,11 +371,9 @@
   }
   .machine-arrival .agenda-station .agenda-index { animation-delay: .7s; }
   @media (min-width: 761px) {
-    /* The 273px bays begin at cover scale (705px) around the 3rd station.
-       The deck clips them to the stage while the labels stay at reading size. */
-    .agenda-station:nth-child(1) { --offset: -832px; }
-    .agenda-station:nth-child(2) { --offset: -365px; }
-    .agenda-station:nth-child(4) { --offset: 569px; }
+    /* The 360px models start at cover scale (705px), centered on the inspection cell. */
+    .agenda-station:first-child { --offset: -126px; }
+    .agenda-station:last-child { --offset: 625px; }
     .machine-arrival .agenda-station img:not(.opening-machine) {
       animation: op-pullback 1.16s cubic-bezier(.67,0,.16,1) backwards, op-return .27s ease-out .22s backwards;
     }
@@ -425,7 +428,7 @@
     45% { color: var(--ink); }
   }
   @keyframes op-depart { to { opacity: 0; } }
-  @keyframes op-pullback { from { transform: translate(var(--offset),9px) scale(2.5824); } }
+  @keyframes op-pullback { from { transform: translate(var(--offset),-16px) scale(1.95833); } }
   @keyframes op-return { from { opacity: 0; } to { opacity: 1; } }
   @keyframes op-trace {
     from { opacity: 0; transform: scale(1.22); }

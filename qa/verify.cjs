@@ -13,6 +13,7 @@ const root = path.resolve(__dirname, "..");
 const entry = pathToFileURL(path.join(root, "index.html")).href;
 const errors = [];
 const report = {engine, entry:"index.html", screens:[], interactionChecks:[], errors};
+const opening = ["welcome", "agenda"];
 const render = process.env.RENDER === "1";
 fs.mkdirSync(evidence, {recursive:true});
 function check(pass, label) { if (!pass) errors.push(label); }
@@ -26,7 +27,9 @@ function layoutCheck(id) {
   const problems = [];
   const labels = [...slide.querySelectorAll([
     "h1", ".copy", ".story-source", ".story-eyebrow", ".story-art strong", ".story-art li span", ".story-art figcaption",
-    ".story-art .scope-stop", ".story-art svg text", ".record-sheet span", ".clock-face > span"
+    ".story-art .scope-stop", ".story-art svg text", ".record-sheet span", ".clock-face > span",
+    ".opening-eyebrow", ".opening-subtitle", ".opening-callout", ".agenda-list strong",
+    ".agenda-list p", ".agenda-index"
   ].join(", "))];
   const glyphs = [];
   for (const el of labels) {
@@ -76,20 +79,31 @@ async function main() {
     const ids = expected.pages.map(p=>p.id);
     const factory = JSON.parse(fs.readFileSync(path.join(root,"factory-case.json"),"utf8"));
     const demoFrom = expected.pages.filter(p=>p.source===expected.player.demoFrom).at(-1).id;
-    const articles = ids.flatMap(id=>id===demoFrom ? [id,...factory.steps.map(step=>step.id)] : [id]);
+    const slideOrder = [...opening, ...ids];
+    const articles = slideOrder.flatMap(id=>id===demoFrom ? [id,...factory.steps.map(step=>step.id)] : [id]);
     const closing = expected.pages.filter(p=>p.source===expected.player.closingTarget).map(p=>p.id);
     const stopCount = articles.length + closing.length;
     behavioral(expected.screens.length===18 && ids.length===44 && factory.steps.length===5 &&
-      closing.length===2 && stopCount===51 && config.demoFrom===demoFrom &&
+      closing.length===2 && stopCount===53 && config.demoFrom===demoFrom &&
       JSON.stringify(config.closingPages)===JSON.stringify(closing),
-      "18 Lesson 2 chapters supply 44 teaching pages, five factory steps and two closing stops");
+      "Two opening pages lead to 44 teaching pages, five factory steps and two closing stops");
     behavioral(ids[0]==="SLD-L02-01" && await page.locator("#deck > article:visible").count()===1 &&
-      await page.locator("#SLD-L02-01").isVisible() && await page.locator("#previous").isDisabled() &&
+      await page.locator("#welcome").isVisible() && await page.locator("#previous").isDisabled() &&
       await page.locator("#position-count").innerText()==="1 / "+stopCount,
-      "Only the first Lesson 2 teaching page opens at the bare URL");
+      "Only the cover opens at the bare URL");
     behavioral(JSON.stringify(await page.locator("#deck > article").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(articles) &&
       JSON.stringify(await page.locator("#jump option").evaluateAll(els=>els.map(el=>el.value)))===JSON.stringify([...articles,"closing"]),
-      "The presentation and slide menu begin at Lesson 2 and include only the retained stops");
+      "The menu and deck go directly from the opening to Lesson 2");
+    await page.locator("#next").click();
+    behavioral(await page.locator("#agenda").isVisible() &&
+      (await page.locator(".agenda-index").allTextContents()).join(",")==="01,02,03" &&
+      await page.locator(".agenda-station:nth-child(2) .opening-machine").isVisible() &&
+      !/stop the line|robot.s route/i.test(await page.locator("#agenda").textContent()),
+      "The agenda has three stations with the inspection cell in the center");
+    await page.locator("#next").click();
+    behavioral(await page.locator("#SLD-L02-01").isVisible() &&
+      await page.locator("#position-count").innerText()==="3 / 53",
+      "The agenda leads directly to the first Lesson 2 slide");
     const sourceTexts = expected.screens.flatMap(s=>s.text_elements);
     const actual = await page.locator(".story-slide .copy").evaluateAll(els=>els.map(el=>({element_id:el.id,text:el.textContent})));
     const actualIds = actual.map(x=>x.element_id);
@@ -114,7 +128,7 @@ async function main() {
         await page.keyboard.press("f");
         await page.locator("html.presenting").waitFor();
       }
-      for(const id of ids) {
+      for(const id of slideOrder) {
         if(native) await page.evaluate(id=>{location.hash=id;},id);
         else await page.locator("#jump").selectOption(id);
         await page.locator("#"+id+":visible").waitFor();
@@ -124,7 +138,8 @@ async function main() {
         if(native || width===390)await shot((native?"desktop-":"phone-")+id);
         if(width<761) {
           await page.locator("#workspace").evaluate(el=>{el.scrollTop=el.scrollHeight;});
-          check(await page.locator("#"+id+" .story-source").evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable page content "+id);
+          const lastContent=opening.includes(id) ? ".opening-stage" : ".story-source";
+          check(await page.locator("#"+id+" "+lastContent).evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById("workspace").getBoundingClientRect().bottom+1), "Unreachable page content "+id);
         }
       }
       if(native) await page.keyboard.press("f");
@@ -166,7 +181,7 @@ async function main() {
     factoryPage.on("pageerror",e=>errors.push(e.message));
     try {
       await factoryPage.goto(entry);
-      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids,behavioral,shot});
+      await verifyFactory({page:factoryPage,browser,entry,root,factory,player:config,ids:slideOrder,behavioral,shot});
     } finally { await factoryPage.close(); }
 
     const animationPage = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"no-preference"});
@@ -190,7 +205,7 @@ async function main() {
           return transition;
         };
       });
-      await animationPage.goto(entry);
+      await animationPage.goto(entry+"#"+ids[0]);
       const first=animationPage.locator("#"+ids[0]);
       const initialCue=await first.evaluate(el=>JSON.parse(el.dataset.cues)[0]);
       behavioral(await first.locator(".copy").evaluateAll(els=>els.length>0&&els.every(el=>el.getClientRects().length))&&
@@ -208,6 +223,15 @@ async function main() {
       await animationPage.keyboard.press("r");
       behavioral(JSON.stringify(await first.locator(".emphasis").evaluateAll(els=>els.map(el=>el.id)))===JSON.stringify(initialCue),
         "Explicit replay starts the first Lesson 2 emphasis group");
+      await animationPage.locator("#jump").selectOption("welcome");
+      await animationPage.locator("#next").click();
+      await animationPage.waitForFunction(()=>window.storyMoves.at(-1)?.finished);
+      behavioral(await animationPage.locator("#agenda").isVisible() &&
+        await animationPage.evaluate(()=>window.storyMoves.at(-1).matches && window.storyMoves.at(-1).changed),
+        "The inspection cell travels from the cover to the center of the agenda");
+      await animationPage.locator("#next").click();
+      behavioral(await first.isVisible() && await first.evaluate(el=>el.getAnimations({subtree:true}).length===0),
+        "The first teaching page opens in its complete static state from the agenda");
       await animationPage.locator("#jump").selectOption("SLD-L02-13");
       await animationPage.locator("#next").click();
       await animationPage.waitForFunction(()=>window.storyMoves.at(-1)?.finished);
@@ -230,17 +254,23 @@ async function main() {
       await releasePage.goto(entry);
       const assignment="handouts/assignment.html";
       const learnerLink=releasePage.locator("#learner-handout");
+      await releasePage.locator("#next").click();
+      behavioral(await releasePage.locator("#agenda").isVisible() &&
+        await learnerLink.evaluate(el=>el.hidden) && await releasePage.locator("#pacing").isHidden() &&
+        await releasePage.locator("#agenda").evaluate(el=>el.getAnimations({subtree:true}).length===0),
+        "The opening has no activity clock, handout or reduced-motion animations");
+      await releasePage.locator("#next").click();
       behavioral(handoutManifest.length===1 && handoutManifest[0].id==="assignment" && handoutManifest[0].phase===4 &&
         config.handouts.length===1 && config.handouts[0].phase===4 && config.handouts[0].href===assignment &&
-        await releasePage.locator("#deck > article").evaluateAll(els=>els.every(el=>el.dataset.learnerPhase==="4")),
+        await releasePage.locator("#deck > article").evaluateAll(els=>els.every(el=>el.dataset.learnerPhase===(el.matches(".opening-slide")?"0":"4"))),
         "Only the phase 4 assignment is released throughout Lesson 2");
       behavioral(await learnerLink.evaluate(el=>!el.hidden) && await learnerLink.getAttribute("href")===assignment &&
         await learnerLink.textContent()==="Learner handout" && await releasePage.locator("#pacing").isHidden(),
-        "The assignment is available on the first page before the group activity clock");
+        "The assignment is available on the first teaching page before the group activity clock");
       await releasePage.emulateMedia({media:"print"});
       const printed=await releasePage.locator("#deck > article:visible").evaluateAll(els=>els.map(el=>el.id));
       behavioral(JSON.stringify(printed)===JSON.stringify(articles),
-        "Printing from the first page includes the complete lesson and factory walkthrough in order");
+        "Printing from Lesson 2 includes the complete lesson and factory walkthrough in order");
       await releasePage.emulateMedia({media:"screen"});
       const item=handoutManifest[0];
       behavioral(hash(fs.readFileSync(path.join(root,"lesson","handouts",item.source)))===item.sha256,
@@ -310,13 +340,13 @@ async function main() {
       await staticPage.goto(entry);
       behavioral(await staticPage.locator(".copy:visible").count()===sourceTexts.length,"Script-free reading includes every teaching text");
       const nav=()=>staticPage.locator(".reading-nav:visible");
-      behavioral(await nav().count()===1 && await nav().evaluate(el=>el.closest("article").id)===ids[0] &&
+      behavioral(await nav().count()===1 && await nav().evaluate(el=>el.closest("article").id)===opening[0] &&
         await nav().getByRole("link",{name:"Previous"}).count()===0,
-        "Script-free reading begins on the first Lesson 2 page without a previous stop");
+        "Script-free reading begins on the cover without a previous stop");
       behavioral(await staticPage.locator(".reading-nav").evaluateAll(els=>els.every(el=>
-        el.querySelector(".reading-handout")?.getAttribute("href")==="handouts/assignment.html")),
-        "All script-free navigation bars offer the assignment handout");
-      for(const nextId of ids.slice(1,3)) {
+        el.closest(".opening-slide") ? !el.querySelector(".reading-handout") : el.querySelector(".reading-handout")?.getAttribute("href")==="handouts/assignment.html")),
+        "All script-free Lesson 2 navigation bars offer the assignment handout");
+      for(const nextId of slideOrder.slice(1,5)) {
         await nav().getByRole("link",{name:"Next"}).click();
         check(staticPage.url().endsWith("#"+nextId),"Script-free Lesson 2 link reaches "+nextId);
       }

@@ -1,12 +1,12 @@
 # Class 2 · Industrial AI Governance
 
-Class 2 starts with [From action boundaries to data boundaries](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01). Open the [published course site](https://osangen.github.io/industrial-ai-governance-class-2/) or keep the checkout together and open the [local presentation](index.html).
+Class 2 opens with the factory introduction and a three-part agenda. The first teaching slide is [From action boundaries to data boundaries](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01). Open the [published course site](https://osangen.github.io/industrial-ai-governance-class-2/) or keep the checkout together and open the [local presentation](index.html).
 
-The [page-by-page guide](PAGE_BY_PAGE_README.md) records the displayed text, visuals, timing and motion for all 51 stops, including the interactive factory variants.
+The [page-by-page guide](PAGE_BY_PAGE_README.md) records the displayed text, visuals, timing and motion for all 53 stops, including the interactive factory variants.
 
 ## Present the lesson
 
-Use **Next** and **Previous** to move through 44 teaching pages from 18 chapters, five factory screens and two closing assignment pages. **Tools → Learner handout** opens the [assignment handoff](handouts/assignment.html) from the first page onward.
+Use **Next** and **Previous** to move through the two opening screens, 44 teaching pages from 18 chapters, five factory screens and two closing assignment pages. **Tools → Learner handout** opens the [assignment handoff](handouts/assignment.html) starting on screen 3.
 
 **Slides** opens the index, and **Tools** contains presenter controls. Original slide links open the first page of their chapter. A continuation such as `#SLD-L02-13-p02` opens that page directly. On phones, scroll within a page to reach its source note. The two navigation buttons stay anchored below the reading area.
 
@@ -56,6 +56,7 @@ The [lesson manifest](lesson/manifest.json) defines which chapters the build ass
 
 | To change | Edit |
 | --- | --- |
+| Intro or agenda | [Opening pages](lesson/opening) and [opening styles](opening.css) |
 | A slide’s heading, teaching copy, table, or emphasis cues | Its HTML article in [lesson/slides](lesson/slides). [Slide 15 source](lesson/slides/SLD-L02-15.html) |
 | A diagram’s labels, shapes, or connectors | Its SVG in [lesson/diagrams](lesson/diagrams). [Slide 15 diagram](lesson/diagrams/SLD-L02-15.svg) |
 | Page splits, continuation headings, table rows, bullet items, or visual choices | [Storyboard](lesson/storyboard.json). Blocks refer to the stable IDs in the source slide. |

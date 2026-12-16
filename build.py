@@ -30,6 +30,17 @@ class Page:
     phase: int = 4
 
 
+def opening_pages(root):
+    pages = []
+    for page_id, label in (("welcome", "Welcome"), ("agenda", "Agenda")):
+        template = root / "lesson" / "opening" / f"{page_id}.html"
+        html = template.read_text(encoding="utf-8").strip()
+        if not html.startswith(f'<article id="{page_id}"') or not html.endswith("</article>"):
+            raise ValueError(f"{template.name} must contain the {page_id} article")
+        pages.append(Page(page_id, label, html, phase=0))
+    return pages
+
+
 def ordered_sections(lesson, case, machine, chapters):
     config = lesson.player
     intro = lesson.slides[config["demoFrom"]]
@@ -124,7 +135,7 @@ def render(root, lesson, handouts):
     machine = {"path": scene["src"].removeprefix("assets/"), "width_px": int(scene["width"]),
                "height_px": int(scene["height"]), "alt": scene["alt"]}
     chapters = teaching_pages(root, lesson)
-    sections = ordered_sections(lesson, case, machine, chapters)
+    sections = [("Opening", opening_pages(root)), *ordered_sections(lesson, case, machine, chapters)]
     config = dict(lesson.player)
     config["handouts"] = handouts
     config["demoFrom"] = chapters[config["demoFrom"]][-1].id

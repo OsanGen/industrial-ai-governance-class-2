@@ -28,6 +28,12 @@
       else if (remembered) localStorage.removeItem(browserAccessStorage);
     } catch { /* The presentation link still works with storage disabled. */ }
   }
+  const opening = [
+    {navigation_key: "welcome", kind: "Opening", title: "Data Boundaries in Industrial AI",
+      say: "What would you let leave this factory? Compare the raw video with the occupancy alert."},
+    {navigation_key: "agenda", kind: "Opening", title: "Agenda",
+      say: "First we’ll draw the data boundary. Then we’ll follow five streams through the factory and defend the minimum data path."}
+  ];
   const lessonLength = 51;
   // The original encrypted bundle also contains ten carryover scripts.
   // Use stable navigation IDs, including the two separate closing visits.
@@ -204,7 +210,7 @@
   }
 
   function start(pages) {
-    notesByKey = new Map(pages.map(page => [page.navigation_key, page]));
+    notesByKey = new Map([...opening, ...pages].map(page => [page.navigation_key, page]));
     expectedKeys = [...notesByKey.keys()];
     for (const [index, key] of expectedKeys.entries()) {
       const title = notesByKey.get(key).title;

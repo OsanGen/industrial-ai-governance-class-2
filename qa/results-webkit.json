@@ -3,6 +3,20 @@
   "entry": "index.html",
   "screens": [
     {
+      "id": "welcome",
+      "width": 1280,
+      "scale": 1,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
+      "id": "agenda",
+      "width": 1280,
+      "scale": 1,
+      "problems": [],
+      "view": "1280x720"
+    },
+    {
       "id": "SLD-L02-01",
       "width": 1280,
       "scale": 1,
@@ -311,6 +325,20 @@
       "view": "1280x720"
     },
     {
+      "id": "welcome",
+      "width": 1163,
+      "scale": 0.9083333015441895,
+      "problems": [],
+      "view": "1280x800"
+    },
+    {
+      "id": "agenda",
+      "width": 1163,
+      "scale": 0.9083333015441895,
+      "problems": [],
+      "view": "1280x800"
+    },
+    {
       "id": "SLD-L02-01",
       "width": 1163,
       "scale": 0.9083333015441895,
@@ -619,6 +647,20 @@
       "view": "1280x800"
     },
     {
+      "id": "welcome",
+      "width": 821,
+      "scale": 0.6416666507720947,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
+      "id": "agenda",
+      "width": 821,
+      "scale": 0.6416666507720947,
+      "problems": [],
+      "view": "960x600"
+    },
+    {
       "id": "SLD-L02-01",
       "width": 821,
       "scale": 0.6416666507720947,
@@ -927,6 +969,20 @@
       "view": "960x600"
     },
     {
+      "id": "welcome",
+      "width": 390,
+      "scale": 1,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
+      "id": "agenda",
+      "width": 390,
+      "scale": 1,
+      "problems": [],
+      "view": "390x844"
+    },
+    {
       "id": "SLD-L02-01",
       "width": 390,
       "scale": 1,
@@ -1233,6 +1289,20 @@
       "scale": 1,
       "problems": [],
       "view": "390x844"
+    },
+    {
+      "id": "welcome",
+      "width": 320,
+      "scale": 1,
+      "problems": [],
+      "view": "320x640"
+    },
+    {
+      "id": "agenda",
+      "width": 320,
+      "scale": 1,
+      "problems": [],
+      "view": "320x640"
     },
     {
       "id": "SLD-L02-01",
@@ -1545,15 +1615,23 @@
   ],
   "interactionChecks": [
     {
-      "check": "18 Lesson 2 chapters supply 44 teaching pages, five factory steps and two closing stops",
+      "check": "Two opening pages lead to 44 teaching pages, five factory steps and two closing stops",
       "pass": true
     },
     {
-      "check": "Only the first Lesson 2 teaching page opens at the bare URL",
+      "check": "Only the cover opens at the bare URL",
       "pass": true
     },
     {
-      "check": "The presentation and slide menu begin at Lesson 2 and include only the retained stops",
+      "check": "The menu and deck go directly from the opening to Lesson 2",
+      "pass": true
+    },
+    {
+      "check": "The agenda has three stations with the inspection cell in the center",
+      "pass": true
+    },
+    {
+      "check": "The agenda leads directly to the first Lesson 2 slide",
       "pass": true
     },
     {
@@ -1881,6 +1959,14 @@
       "pass": true
     },
     {
+      "check": "The inspection cell travels from the cover to the center of the agenda",
+      "pass": true
+    },
+    {
+      "check": "The first teaching page opens in its complete static state from the agenda",
+      "pass": true
+    },
+    {
       "check": "The defect image moves from its crop into the proposed transfer gate",
       "pass": true
     },
@@ -1893,15 +1979,19 @@
       "pass": true
     },
     {
+      "check": "The opening has no activity clock, handout or reduced-motion animations",
+      "pass": true
+    },
+    {
       "check": "Only the phase 4 assignment is released throughout Lesson 2",
       "pass": true
     },
     {
-      "check": "The assignment is available on the first page before the group activity clock",
+      "check": "The assignment is available on the first teaching page before the group activity clock",
       "pass": true
     },
     {
-      "check": "Printing from the first page includes the complete lesson and factory walkthrough in order",
+      "check": "Printing from Lesson 2 includes the complete lesson and factory walkthrough in order",
       "pass": true
     },
     {
@@ -1973,11 +2063,11 @@
       "pass": true
     },
     {
-      "check": "Script-free reading begins on the first Lesson 2 page without a previous stop",
+      "check": "Script-free reading begins on the cover without a previous stop",
       "pass": true
     },
     {
-      "check": "All script-free navigation bars offer the assignment handout",
+      "check": "All script-free Lesson 2 navigation bars offer the assignment handout",
       "pass": true
     },
     {

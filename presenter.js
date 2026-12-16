@@ -142,7 +142,7 @@
     cues = JSON.parse(current.dataset.cues || "[]");
     clearCues();
     if (demo) factory?.setStep(current);
-    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo;
+    for (const id of ["diagram", "cue", "replay"]) byId(id).hidden = demo || current.classList.contains("opening-slide");
     const title = current.querySelector("h1");
     document.title = title.textContent + " · Class 2";
     byId("jump").value = closing ? "closing" : current.id;
@@ -282,16 +282,16 @@
     }
     if (event.target.matches("select, input, textarea, [contenteditable=true]")) return;
     if (key === " " && event.target.closest("button, summary, a")) return;
-    const demo = current.classList.contains("factory-step");
+    const teaching = current.classList.contains("story-slide");
     switch (key) {
       case "arrowright": case "pagedown": go(position + 1); break;
       case "arrowleft": case "pageup": go(position - 1); break;
       case "home": go(0); break;
       case "end": go(last); break;
       case "f": toggleFull(); break;
-      case "c": case " ": if (demo) return; advanceCue(); break;
-      case "r": if (demo) return; replay(); break;
-      case "d": if (demo) return; openFigure(); break;
+      case "c": case " ": if (!teaching) return; advanceCue(); break;
+      case "r": if (!teaching) return; replay(); break;
+      case "d": if (!teaching) return; openFigure(); break;
       case "escape":
         if (root.classList.contains("presenting") && !document.fullscreenElement) presentationMode(false);
         else clearCues();

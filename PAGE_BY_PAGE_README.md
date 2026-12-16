@@ -1,10 +1,10 @@
 # Class 2 page-by-page README
 
-Class 2 begins with [From action boundaries to data boundaries](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01). The 51 stops include 44 teaching pages from 18 chapters, five factory demo pages and two closing assignment pages.
+The cover and three-part agenda lead directly to [From action boundaries to data boundaries](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01). The 53 stops include two opening screens, 44 teaching pages from 18 chapters, five factory demo pages and two closing assignment pages.
 
 Each page entry gives its exact visible text, its main visual, its motion and any timing label. The factory entries also include the alternate text exposed by the stream, representation, route and retention controls. Their initial views assume a fresh browser session with the camera selected and all five example rows intact.
 
-Desktop teaching pages use a white canvas, charcoal text, Sora headings, Inter body text and the four OSAN station colors. Blue marks the carryover, mint the data boundary, yellow the factory walkthrough and pink the group challenge and closing return. Teaching text usually sits on the left and the explanatory visual on the right. On phones these areas stack vertically, and Next/Previous stay below the scrolling content. [Teaching-page overview](qa/slide-overview.jpg)
+Desktop teaching pages use a white canvas, charcoal text, Sora headings, Inter body text and the four OSAN station colors. The four colors appear in each masthead. Mint marks the data boundary, yellow the factory walkthrough and pink the group challenge and closing return. Teaching text usually sits on the left and the explanatory visual on the right. On phones these areas stack vertically, and Next/Previous stay below the scrolling content. [Teaching-page overview](qa/slide-overview.jpg)
 
 The common header reads “Industrial AI Governance” and “Class 2”, with Slides and Tools. Speaker Notes opens the instructor’s separate hosted viewer from the desktop header or the phone’s Tools menu. On teaching pages, Tools contains Learner handout, Diagram, the current cue label, Replay cues and Presentation view. During the factory demo, Tools offers Learner handout and Presentation view. The footer shows the chapter or factory-stage label, the presentation-stop counter, Previous and Next. Diagram opens the complete editable diagram for the current source chapter. Each page link opens the corresponding stop on the live presentation.
 
@@ -12,67 +12,129 @@ The common header reads “Industrial AI Governance” and “Class 2”, with S
 
 | Page | Visible heading | Section |
 | --- | --- | --- |
-| [01](#page-01) | From action boundaries to data boundaries | Slide 1 · 1/2 |
-| [02](#page-02) | Draw the data boundary. | Slide 1 · 2/2 |
-| [03](#page-03) | A new worked inspection example | Slide 2 · 1/2 |
-| [04](#page-04) | Continue your company use case. | Slide 2 · 2/2 |
-| [05](#page-05) | Five streams, several forms of information | Slide 3 · 1/3 |
-| [06](#page-06) | A waveform. A note. A defect image. | Slide 3 · 2/3 |
-| [07](#page-07) | What counts as telemetry? | Slide 3 · 3/3 |
-| [08](#page-08) | Follow all five data layers | Slide 4 · 1/3 |
-| [09](#page-09) | The record keeps growing. | Slide 4 · 2/3 |
-| [10](#page-10) | A count can still reveal the line. | Slide 4 · 3/3 |
-| [11](#page-11) | Choose a boundary for the stated purpose | Slide 5 · 1/3 |
-| [12](#page-12) | Additional review. Or a hard stop. | Slide 5 · 2/3 |
-| [13](#page-13) | Category and location each need a decision. | Slide 5 · 3/3 |
-| [14](#page-14) | Carry the record into the telemetry matrix | Slide 6 · 1/2 |
-| [15](#page-15) | Carry the evidence forward. | Slide 6 · 2/2 |
-| [16](#page-16) | The convenient shortcut | Slide 7 · 1/2 |
-| [17](#page-17) | Capacity does not establish permission. | Slide 7 · 2/2 |
-| [18](#page-18) | Send the minimum that supports the task | Slide 8 · 1/3 |
-| [19](#page-19) | Minimize the signal and the note. | Slide 8 · 2/3 |
-| [20](#page-20) | Crop the image. Assess what remains. | Slide 8 · 3/3 |
-| [21](#page-21) | Build the boundary into the workflow | Slide 9 · 1/2 |
-| [22](#page-22) | Every stage has an owner. | Slide 9 · 2/2 |
-| [23](#page-23) | An upload button is only one exit | Slide 10 · 1/2 |
-| [24](#page-24) | Follow the secondary exits. | Slide 10 · 2/2 |
-| [25](#page-25) | Make the approved route usable | Slide 11 · 1/2 |
-| [26](#page-26) | Make the reviewed route practical. | Slide 11 · 2/2 |
-| [27](#page-27) | Specify controls, then request proof | Slide 12 · 1/3 |
-| [28](#page-28) | Ask for proof that the rule operates. | Slide 12 · 2/3 |
-| [29](#page-29) | Storage and support still need controls. | Slide 12 · 3/3 |
-| [30](#page-30) | Worked matrix entry: a defect image | Slide 13 · 1/3 |
-| [31](#page-31) | A proposed route reaches a gate. | Slide 13 · 2/3 |
-| [32](#page-32) | Evidence and an owner unlock the decision. | Slide 13 · 3/3 |
-| [33](#page-33) | Bring the decision together | Slide 14 · 1/2 |
-| [34](#page-34) | Record the proposed boundary. | Slide 14 · 2/2 |
-| [35](#page-35) | What Leaves the Factory? | Slide 15 · 1/2 |
-| [36](#page-36) | Watch what stays, leaves, and persists. | Slide 15 · 2/2 |
-| [37](#page-37) | What Leaves the Factory? | Factory demo |
-| [38](#page-38) | What can this stream reveal? | Factory demo |
-| [39](#page-39) | Where should each stream go? | Factory demo |
-| [40](#page-40) | How many records could persist? | Factory demo |
-| [41](#page-41) | Review the telemetry triage matrix | Factory demo |
-| [42](#page-42) | Compare the routes, then test the claim | Slide 16 · 1/3 |
-| [43](#page-43) | A smaller representation changes the path. | Slide 16 · 2/3 |
-| [44](#page-44) | Which evidence would permit the path? | Slide 16 · 3/3 |
-| [45](#page-45) | Propose and defend the minimum data path | Slide 17 · 1/2 |
-| [46](#page-46) | Assign the four review roles. | Slide 17 · 2/2 |
-| [47](#page-47) | Make and defend the decision | Slide 18 · 1/3 |
-| [48](#page-48) | Open with the decision and the risk. | Slide 18 · 2/3 |
-| [49](#page-49) | Name the safeguard. Show the evidence. | Slide 18 · 3/3 |
-| [50](#page-50) | Carry the record into the telemetry matrix | Closing assignment |
-| [51](#page-51) | Carry the evidence forward. | Closing assignment |
+| [01](#page-01) | Data Boundaries in Industrial AI | Opening |
+| [02](#page-02) | Agenda | Opening |
+| [03](#page-03) | From action boundaries to data boundaries | Slide 1 · 1/2 |
+| [04](#page-04) | Draw the data boundary. | Slide 1 · 2/2 |
+| [05](#page-05) | A new worked inspection example | Slide 2 · 1/2 |
+| [06](#page-06) | Continue your company use case. | Slide 2 · 2/2 |
+| [07](#page-07) | Five streams, several forms of information | Slide 3 · 1/3 |
+| [08](#page-08) | A waveform. A note. A defect image. | Slide 3 · 2/3 |
+| [09](#page-09) | What counts as telemetry? | Slide 3 · 3/3 |
+| [10](#page-10) | Follow all five data layers | Slide 4 · 1/3 |
+| [11](#page-11) | The record keeps growing. | Slide 4 · 2/3 |
+| [12](#page-12) | A count can still reveal the line. | Slide 4 · 3/3 |
+| [13](#page-13) | Choose a boundary for the stated purpose | Slide 5 · 1/3 |
+| [14](#page-14) | Additional review. Or a hard stop. | Slide 5 · 2/3 |
+| [15](#page-15) | Category and location each need a decision. | Slide 5 · 3/3 |
+| [16](#page-16) | Carry the record into the telemetry matrix | Slide 6 · 1/2 |
+| [17](#page-17) | Carry the evidence forward. | Slide 6 · 2/2 |
+| [18](#page-18) | The convenient shortcut | Slide 7 · 1/2 |
+| [19](#page-19) | Capacity does not establish permission. | Slide 7 · 2/2 |
+| [20](#page-20) | Send the minimum that supports the task | Slide 8 · 1/3 |
+| [21](#page-21) | Minimize the signal and the note. | Slide 8 · 2/3 |
+| [22](#page-22) | Crop the image. Assess what remains. | Slide 8 · 3/3 |
+| [23](#page-23) | Build the boundary into the workflow | Slide 9 · 1/2 |
+| [24](#page-24) | Every stage has an owner. | Slide 9 · 2/2 |
+| [25](#page-25) | An upload button is only one exit | Slide 10 · 1/2 |
+| [26](#page-26) | Follow the secondary exits. | Slide 10 · 2/2 |
+| [27](#page-27) | Make the approved route usable | Slide 11 · 1/2 |
+| [28](#page-28) | Make the reviewed route practical. | Slide 11 · 2/2 |
+| [29](#page-29) | Specify controls, then request proof | Slide 12 · 1/3 |
+| [30](#page-30) | Ask for proof that the rule operates. | Slide 12 · 2/3 |
+| [31](#page-31) | Storage and support still need controls. | Slide 12 · 3/3 |
+| [32](#page-32) | Worked matrix entry: a defect image | Slide 13 · 1/3 |
+| [33](#page-33) | A proposed route reaches a gate. | Slide 13 · 2/3 |
+| [34](#page-34) | Evidence and an owner unlock the decision. | Slide 13 · 3/3 |
+| [35](#page-35) | Bring the decision together | Slide 14 · 1/2 |
+| [36](#page-36) | Record the proposed boundary. | Slide 14 · 2/2 |
+| [37](#page-37) | What Leaves the Factory? | Slide 15 · 1/2 |
+| [38](#page-38) | Watch what stays, leaves, and persists. | Slide 15 · 2/2 |
+| [39](#page-39) | What Leaves the Factory? | Factory demo |
+| [40](#page-40) | What can this stream reveal? | Factory demo |
+| [41](#page-41) | Where should each stream go? | Factory demo |
+| [42](#page-42) | How many records could persist? | Factory demo |
+| [43](#page-43) | Review the telemetry triage matrix | Factory demo |
+| [44](#page-44) | Compare the routes, then test the claim | Slide 16 · 1/3 |
+| [45](#page-45) | A smaller representation changes the path. | Slide 16 · 2/3 |
+| [46](#page-46) | Which evidence would permit the path? | Slide 16 · 3/3 |
+| [47](#page-47) | Propose and defend the minimum data path | Slide 17 · 1/2 |
+| [48](#page-48) | Assign the four review roles. | Slide 17 · 2/2 |
+| [49](#page-49) | Make and defend the decision | Slide 18 · 1/3 |
+| [50](#page-50) | Open with the decision and the risk. | Slide 18 · 2/3 |
+| [51](#page-51) | Name the safeguard. Show the evidence. | Slide 18 · 3/3 |
+| [52](#page-52) | Carry the record into the telemetry matrix | Closing assignment |
+| [53](#page-53) | Carry the evidence forward. | Closing assignment |
 
 ## Handout and pacing
 
-**Tools → Learner handout** opens the [assignment handoff](handouts/assignment.html) throughout the lesson.
+**Tools → Learner handout** opens the [assignment handoff](handouts/assignment.html) starting on page 3.
 
-The 30-minute group activity starts on page 45. The countdown continues across pages 45–49 and survives reloads when session storage is available. Entering page 47 closes the three-minute roles round and leaves up to 27 minutes. After expiry, use **Restart clock** on page 45 for a fresh 30-minute run. Pages 50–51 repeat the assignment pages first shown on pages 14–15.
+The 30-minute group activity starts on page 47. The countdown continues across pages 47–51 and survives reloads when session storage is available. Entering page 49 closes the three-minute roles round and leaves up to 27 minutes. After expiry, use **Restart clock** on page 47 for a fresh 30-minute run. Pages 52–53 repeat the assignment pages first shown on pages 16–17.
 
 <a id="page-01"></a>
 
-## Page 01 · From action boundaries to data boundaries
+## Page 01 · Data Boundaries in Industrial AI
+
+Opening · `welcome`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#welcome)
+
+Untimed.
+
+### Text shown
+
+> INDUSTRIAL AI GOVERNANCE CLASS 02
+>
+> Data Boundaries in Industrial AI
+>
+> What would you let leave this factory?
+>
+> Raw video
+>
+> Zone B occupied
+>
+> Transfer held
+
+### Visual shown
+
+A camera overlooks a technician at the Meridian inspection cell. Blue brackets frame the technician. The video and the proposed occupancy alert reach the same yellow boundary. A closed lock shows that both transfers are on hold.
+
+The camera, scan and transfer sequence plays once over about 4.5 seconds. The title and question are visible throughout. The final view holds for discussion.
+
+<a id="page-02"></a>
+
+## Page 02 · Agenda
+
+Opening · `agenda`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#agenda)
+
+Untimed.
+
+### Text shown
+
+> INDUSTRIAL AI GOVERNANCE CLASS 02
+>
+> Agenda
+>
+> 01 Draw the data boundary
+>
+> What can the factory capture, move and keep?
+>
+> 02 What Leaves the Factory?
+>
+> Trace five data streams in the factory demo.
+>
+> 03 Defend the minimum data path
+>
+> Propose a route and name the evidence you still need.
+
+### Visual shown
+
+A 1.16-second pullback places the inspection cell at station 02 between the local servers and the review team. An outline follows the three station numbers, then returns to the first. On phones, the stations stack in reading order.
+
+Previous returns to the cover. Next opens “From action boundaries to data boundaries” and makes the assignment handout available. Reduced motion, print and script-free reading show the complete static views.
+
+<a id="page-03"></a>
+
+## Page 03 · From action boundaries to data boundaries
 
 Slide 1 · 1/2 · `SLD-L02-01`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01)
 
@@ -103,9 +165,9 @@ Stacked data layers, a motor sensor and an edge computer illustrate the definiti
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-02"></a>
+<a id="page-04"></a>
 
-## Page 02 · Draw the data boundary.
+## Page 04 · Draw the data boundary.
 
 Slide 1 · 2/2 · `SLD-L02-01-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-01-p02)
 
@@ -136,9 +198,9 @@ A camera and local server sit above four linked steps. The sequence runs from �
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-03"></a>
+<a id="page-05"></a>
 
-## Page 03 · A new worked inspection example
+## Page 05 · A new worked inspection example
 
 Slide 2 · 1/2 · `SLD-L02-02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-02)
 
@@ -171,9 +233,9 @@ A technician monitors a robotic gear inspection cell. Five labeled miniatures be
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-04"></a>
+<a id="page-06"></a>
 
-## Page 04 · Continue your company use case.
+## Page 06 · Continue your company use case.
 
 Slide 2 · 2/2 · `SLD-L02-02-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-02-p02)
 
@@ -200,9 +262,9 @@ A tabbed folder marks the “Your company case” worksheet. The fields read “
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-05"></a>
+<a id="page-07"></a>
 
-## Page 05 · Five streams, several forms of information
+## Page 07 · Five streams, several forms of information
 
 Slide 3 · 1/3 · `SLD-L02-03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-03)
 
@@ -231,9 +293,9 @@ Separate camera and LiDAR models sit beneath the inspection cell. Each represent
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-06"></a>
+<a id="page-08"></a>
 
-## Page 06 · A waveform. A note. A defect image.
+## Page 08 · A waveform. A note. A defect image.
 
 Slide 3 · 2/3 · `SLD-L02-03-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-03-p02)
 
@@ -260,9 +322,9 @@ Two technicians inspect a gear at a workbench. Three samples below represent vib
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-07"></a>
+<a id="page-09"></a>
 
-## Page 07 · What counts as telemetry?
+## Page 09 · What counts as telemetry?
 
 Slide 3 · 3/3 · `SLD-L02-03-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-03-p03)
 
@@ -290,9 +352,9 @@ A motor-mounted sensor and a waveform illustrate the path from equipment to meas
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-08"></a>
+<a id="page-10"></a>
 
-## Page 08 · Follow all five data layers
+## Page 10 · Follow all five data layers
 
 Slide 4 · 1/3 · `SLD-L02-04`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-04)
 
@@ -332,9 +394,9 @@ Five separated layers line up with the record types and examples. The first two 
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. On forward entry the five plates separate over 700 ms. Their labels appear in sequence. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-09"></a>
+<a id="page-11"></a>
 
-## Page 09 · The record keeps growing.
+## Page 11 · The record keeps growing.
 
 Slide 4 · 2/3 · `SLD-L02-04-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-04-p02)
 
@@ -371,9 +433,9 @@ Five separated layers line up with the record types and examples. The last three
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. The five labels appear in sequence, with the emphasis moving to the final three layers. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-10"></a>
+<a id="page-12"></a>
 
-## Page 10 · A count can still reveal the line.
+## Page 12 · A count can still reveal the line.
 
 Slide 4 · 3/3 · `SLD-L02-04-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-04-p03)
 
@@ -402,9 +464,9 @@ A tally represents “Count”. A clock and map pin represent “Time + location
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-11"></a>
+<a id="page-13"></a>
 
-## Page 11 · Choose a boundary for the stated purpose
+## Page 13 · Choose a boundary for the stated purpose
 
 Slide 5 · 1/3 · `SLD-L02-05`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-05)
 
@@ -432,9 +494,9 @@ Two independent options sit below the gear inspection cell. **Edge-only.** The r
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-12"></a>
+<a id="page-14"></a>
 
-## Page 12 · Additional review. Or a hard stop.
+## Page 14 · Additional review. Or a hard stop.
 
 Slide 5 · 2/3 · `SLD-L02-05-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-05-p02)
 
@@ -460,9 +522,9 @@ Two independent options sit below the gear inspection cell. **Restricted.** A se
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-13"></a>
+<a id="page-15"></a>
 
-## Page 13 · Category and location each need a decision.
+## Page 15 · Category and location each need a decision.
 
 Slide 5 · 3/3 · `SLD-L02-05-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-05-p03)
 
@@ -490,9 +552,9 @@ Separate illustrations mark “Boundary category”, “Processing location” a
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-14"></a>
+<a id="page-16"></a>
 
-## Page 14 · Carry the record into the telemetry matrix
+## Page 16 · Carry the record into the telemetry matrix
 
 Slide 6 · 1/2 · `SLD-L02-06`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-06)
 
@@ -520,9 +582,9 @@ A laptop and record files sit above three linked steps. Arrows lead from the Gov
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-15"></a>
+<a id="page-17"></a>
 
-## Page 15 · Carry the evidence forward.
+## Page 17 · Carry the evidence forward.
 
 Slide 6 · 2/2 · `SLD-L02-06-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-06-p02)
 
@@ -557,9 +619,9 @@ A tabbed folder marks the “Telemetry triage” worksheet. The fields read “S
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-16"></a>
+<a id="page-18"></a>
 
-## Page 16 · The convenient shortcut
+## Page 18 · The convenient shortcut
 
 Slide 7 · 1/2 · `SLD-L02-07`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-07)
 
@@ -587,9 +649,9 @@ A yellow boundary separates the local inspection cell from the proposed external
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-17"></a>
+<a id="page-19"></a>
 
-## Page 17 · Capacity does not establish permission.
+## Page 19 · Capacity does not establish permission.
 
 Slide 7 · 2/2 · `SLD-L02-07-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-07-p02)
 
@@ -619,9 +681,9 @@ A striped barrier stands in front of a server. Below it, token blocks illustrate
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-18"></a>
+<a id="page-20"></a>
 
-## Page 18 · Send the minimum that supports the task
+## Page 20 · Send the minimum that supports the task
 
 Slide 8 · 1/3 · `SLD-L02-08`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-08)
 
@@ -651,9 +713,9 @@ Below the inspection cell, camera and LiDAR samples sit opposite smaller event r
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-19"></a>
+<a id="page-21"></a>
 
-## Page 19 · Minimize the signal and the note.
+## Page 21 · Minimize the signal and the note.
 
 Slide 8 · 2/3 · `SLD-L02-08-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-08-p02)
 
@@ -679,9 +741,9 @@ A maintenance clipboard sits above the comparison. A waveform and note face a co
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-20"></a>
+<a id="page-22"></a>
 
-## Page 20 · Crop the image. Assess what remains.
+## Page 22 · Crop the image. Assess what remains.
 
 Slide 8 · 3/3 · `SLD-L02-08-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-08-p03)
 
@@ -709,9 +771,9 @@ Blue crop brackets frame part of a machined gear. The highlighted “Necessary c
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-21"></a>
+<a id="page-23"></a>
 
-## Page 21 · Build the boundary into the workflow
+## Page 23 · Build the boundary into the workflow
 
 Slide 9 · 1/2 · `SLD-L02-09`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-09)
 
@@ -738,9 +800,9 @@ A camera and edge computer sit above the path from capture through local preproc
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-22"></a>
+<a id="page-24"></a>
 
-## Page 22 · Every stage has an owner.
+## Page 24 · Every stage has an owner.
 
 Slide 9 · 2/2 · `SLD-L02-09-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-09-p02)
 
@@ -772,9 +834,9 @@ A tabbed folder marks the “Telemetry triage” worksheet. The fields read “N
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-23"></a>
+<a id="page-25"></a>
 
-## Page 23 · An upload button is only one exit
+## Page 25 · An upload button is only one exit
 
 Slide 10 · 1/2 · `SLD-L02-10`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-10)
 
@@ -804,9 +866,9 @@ A cutaway shows the connections beneath the camera and local server. The main pa
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-24"></a>
+<a id="page-26"></a>
 
-## Page 24 · Follow the secondary exits.
+## Page 26 · Follow the secondary exits.
 
 Slide 10 · 2/2 · `SLD-L02-10-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-10-p02)
 
@@ -843,9 +905,9 @@ Beneath the cutaway, the main path reads “Source → Permission → Destinatio
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-25"></a>
+<a id="page-27"></a>
 
-## Page 25 · Make the approved route usable
+## Page 27 · Make the approved route usable
 
 Slide 11 · 1/2 · `SLD-L02-11`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-11)
 
@@ -874,9 +936,9 @@ Two reviewers examine a gear inspection on screen. The illustrated steps run lef
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-26"></a>
+<a id="page-28"></a>
 
-## Page 26 · Make the reviewed route practical.
+## Page 28 · Make the reviewed route practical.
 
 Slide 11 · 2/2 · `SLD-L02-11-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-11-p02)
 
@@ -903,9 +965,9 @@ Two reviewers examine a gear inspection on screen. “Usable fallback” sits un
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-27"></a>
+<a id="page-29"></a>
 
-## Page 27 · Specify controls, then request proof
+## Page 29 · Specify controls, then request proof
 
 Slide 12 · 1/3 · `SLD-L02-12`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-12)
 
@@ -933,9 +995,9 @@ A storage unit and clock mark the “Telemetry triage” worksheet. The fields r
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-28"></a>
+<a id="page-30"></a>
 
-## Page 28 · Ask for proof that the rule operates.
+## Page 30 · Ask for proof that the rule operates.
 
 Slide 12 · 2/3 · `SLD-L02-12-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-12-p02)
 
@@ -963,9 +1025,9 @@ Two reviewers examine the inspection on screen. “Verify the controls” sits u
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-29"></a>
+<a id="page-31"></a>
 
-## Page 29 · Storage and support still need controls.
+## Page 31 · Storage and support still need controls.
 
 Slide 12 · 3/3 · `SLD-L02-12-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-12-p03)
 
@@ -993,9 +1055,9 @@ Separate illustrations mark “Storage + logs”, “Support + residency” and 
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-30"></a>
+<a id="page-32"></a>
 
-## Page 30 · Worked matrix entry: a defect image
+## Page 32 · Worked matrix entry: a defect image
 
 Slide 13 · 1/3 · `SLD-L02-13`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-13)
 
@@ -1028,9 +1090,9 @@ Blue crop brackets frame part of a machined gear. The highlighted “Necessary c
 
 The page uses the short directional entry. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-31"></a>
+<a id="page-33"></a>
 
-## Page 31 · A proposed route reaches a gate.
+## Page 33 · A proposed route reaches a gate.
 
 Slide 13 · 2/3 · `SLD-L02-13-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-13-p02)
 
@@ -1060,9 +1122,9 @@ A yellow boundary separates the local gear image from a closed padlock. The labe
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-32"></a>
+<a id="page-34"></a>
 
-## Page 32 · Evidence and an owner unlock the decision.
+## Page 34 · Evidence and an owner unlock the decision.
 
 Slide 13 · 3/3 · `SLD-L02-13-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-13-p03)
 
@@ -1092,9 +1154,9 @@ The gear stays on the local side of the yellow boundary. A padlock marks the hol
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-33"></a>
+<a id="page-35"></a>
 
-## Page 33 · Bring the decision together
+## Page 35 · Bring the decision together
 
 Slide 14 · 1/2 · `SLD-L02-14`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-14)
 
@@ -1122,9 +1184,9 @@ Separate illustrations mark “Purpose”, “Exposure”, “Movement” and �
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-34"></a>
+<a id="page-36"></a>
 
-## Page 34 · Record the proposed boundary.
+## Page 36 · Record the proposed boundary.
 
 Slide 14 · 2/2 · `SLD-L02-14-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-14-p02)
 
@@ -1155,9 +1217,9 @@ Slide 14 · 2/2 · `SLD-L02-14-p02`. [Open live page](https://osangen.github.io/
 
 The page opens in its complete static state. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-35"></a>
+<a id="page-37"></a>
 
-## Page 35 · What Leaves the Factory?
+## Page 37 · What Leaves the Factory?
 
 Slide 15 · 1/2 · `SLD-L02-15`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15)
 
@@ -1185,9 +1247,9 @@ A technician monitors a robotic gear inspection cell. Five labeled miniatures be
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-36"></a>
+<a id="page-38"></a>
 
-## Page 36 · Watch what stays, leaves, and persists.
+## Page 38 · Watch what stays, leaves, and persists.
 
 Slide 15 · 2/2 · `SLD-L02-15-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15-p02)
 
@@ -1213,9 +1275,9 @@ Blue brackets frame the technician in the inspection camera’s field of view. T
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Next carries the inspection machine into the production-cell workbench. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-37"></a>
+<a id="page-39"></a>
 
-## Page 37 · What Leaves the Factory?
+## Page 39 · What Leaves the Factory?
 
 Factory demo · `VDM-L02-S01`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S01)
 
@@ -1269,7 +1331,7 @@ Factory demo · `VDM-L02-S01`. [Open live page](https://osangen.github.io/indust
 
 Five illustrated stream buttons sit beside the inspection cell. A blue outline follows the selected source, starting with the camera. The readout gives its purpose, captured input and context. The five-stream observation diagram remains below the workbench.
 
-Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 36 and 37 uses the shared machine transition. Reduced motion makes these changes instantaneous.
+Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 38 and 39 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
 ### Interactive text and states
 
@@ -1285,9 +1347,9 @@ Selecting a stream replaces its purpose, captured-input name and context with th
 
 The sidebar type labels are Video, Spatial data, Time series, Text and Still image in the same order.
 
-<a id="page-38"></a>
+<a id="page-40"></a>
 
-## Page 38 · What can this stream reveal?
+## Page 40 · What can this stream reveal?
 
 Factory demo · `VDM-L02-S02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S02)
 
@@ -1339,7 +1401,7 @@ Factory demo · `VDM-L02-S02`. [Open live page](https://osangen.github.io/indust
 
 The illustrated switch starts on Raw record. A miniature of the selected source accompanies the sample text. Two panels separate directly visible information from possible inference.
 
-Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 36 and 37 uses the shared machine transition. Reduced motion makes these changes instantaneous.
+Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 38 and 39 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
 ### Interactive text and states
 
@@ -1402,9 +1464,9 @@ The Raw record and Minimum data switch changes the following four readouts. Each
 
 Changing the representation clears the proposed route for that stream. The same choice carries into routing, retention and the matrix.
 
-<a id="page-39"></a>
+<a id="page-41"></a>
 
-## Page 39 · Where should each stream go?
+## Page 41 · Where should each stream go?
 
 Factory demo · `VDM-L02-S03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S03)
 
@@ -1477,7 +1539,7 @@ Factory demo · `VDM-L02-S03`. [Open live page](https://osangen.github.io/indust
 
 Four boundary choices sit beside the representation switch. The default arrow links Continuous video to Factory edge. A yellow gate marks a conditional path, and a pink stop blocks a prohibited one. The comparison below shows the blocked raw path and the candidate awaiting evidence.
 
-Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 36 and 37 uses the shared machine transition. Reduced motion makes these changes instantaneous.
+Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 38 and 39 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
 ### Interactive text and states
 
@@ -1521,9 +1583,9 @@ In this fictional case, selecting Controlled cloud for the camera’s Raw record
 
 Prohibited ends at the stop marker. Other outbound proposals have a dashed route. The counter changes from “5 example routes” to “1 of 5 rows edited” through “5 of 5 rows edited” as streams receive edits.
 
-<a id="page-40"></a>
+<a id="page-42"></a>
 
-## Page 40 · How many records could persist?
+## Page 42 · How many records could persist?
 
 Factory demo · `VDM-L02-S04`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S04)
 
@@ -1577,7 +1639,7 @@ Factory demo · `VDM-L02-S04`. [Open live page](https://osangen.github.io/indust
 
 The sidebar shows the proposed route for each stream. A storage unit and clock sit beside a 1–30 day slider, a duration readout, a sample-count total and 30 small day bars. The default camera view shows 1 day, 24 sample records per store and one filled bar. A 24-mark grid shows the individual samples in a day. Two adjacent panels describe copies and required controls.
 
-Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 36 and 37 uses the shared machine transition. Reduced motion makes these changes instantaneous.
+Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 38 and 39 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
 ### Interactive text and states
 
@@ -1609,9 +1671,9 @@ A Prohibited route adds the blocked-workflow message. The camera’s raw general
 
 > The workflow is blocked. This window models what an existing store could still hold.
 
-<a id="page-41"></a>
+<a id="page-43"></a>
 
-## Page 41 · Review the telemetry triage matrix
+## Page 43 · Review the telemetry triage matrix
 
 Factory demo · `VDM-L02-S05`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S05)
 
@@ -1657,7 +1719,7 @@ Factory demo · `VDM-L02-S05`. [Open live page](https://osangen.github.io/indust
 
 The five-row matrix replaces the sidebar. Each illustrated stream name selects its row. All rows start as worked examples, with Production camera highlighted. Two reviewers appear beside the selected row’s Decision, Risk, Safeguard and Evidence discussion and the Back to selected row button.
 
-Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 36 and 37 uses the shared machine transition. Reduced motion makes these changes instantaneous.
+Moving between factory pages uses the ordinary directional entry. The inspection-machine handoff between pages 38 and 39 uses the shared machine transition. Reduced motion makes these changes instantaneous.
 
 ### Interactive text and states
 
@@ -1710,9 +1772,9 @@ Selecting a row replaces the group-review title and its four fields. The followi
 
 An edited stream is labeled “Your edit”. Its selected representation, boundary and retention window replace the corresponding example values. The discussion uses that representation’s inference and the effective route gate. A raw camera general-service proposal reads “Prohibited” in the Boundary column and “Use blocked” in Gate. Its discussion retains the camera case rule. Back to selected row returns focus to the selected stream’s table button.
 
-<a id="page-42"></a>
+<a id="page-44"></a>
 
-## Page 42 · Compare the routes, then test the claim
+## Page 44 · Compare the routes, then test the claim
 
 Slide 16 · 1/3 · `SLD-L02-16`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-16)
 
@@ -1740,9 +1802,9 @@ Blue brackets frame the technician. A yellow boundary and a closed barrier mark 
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-43"></a>
+<a id="page-45"></a>
 
-## Page 43 · A smaller representation changes the path.
+## Page 45 · A smaller representation changes the path.
 
 Slide 16 · 2/3 · `SLD-L02-16-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-16-p02)
 
@@ -1770,9 +1832,9 @@ Below the camera view, raw video stays local. Only the justified event connects 
 
 The page uses the shared illustration transition from the preceding page. Optional emphasis has 2 steps and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-44"></a>
+<a id="page-46"></a>
 
-## Page 44 · Which evidence would permit the path?
+## Page 46 · Which evidence would permit the path?
 
 Slide 16 · 3/3 · `SLD-L02-16-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-16-p03)
 
@@ -1800,9 +1862,9 @@ A closed padlock marks the “Telemetry triage” worksheet. The fields read “
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-45"></a>
+<a id="page-47"></a>
 
-## Page 45 · Propose and defend the minimum data path
+## Page 47 · Propose and defend the minimum data path
 
 Slide 17 · 1/2 · `SLD-L02-17`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-17)
 
@@ -1834,9 +1896,9 @@ A technician monitors a robotic gear inspection cell. Five labeled miniatures be
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-46"></a>
+<a id="page-48"></a>
 
-## Page 46 · Assign the four review roles.
+## Page 48 · Assign the four review roles.
 
 Slide 17 · 2/2 · `SLD-L02-17-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-17-p02)
 
@@ -1870,9 +1932,9 @@ Two reviewers study a screen showing the robotic arm and gear. One points to the
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-47"></a>
+<a id="page-49"></a>
 
-## Page 47 · Make and defend the decision
+## Page 49 · Make and defend the decision
 
 Slide 18 · 1/3 · `SLD-L02-18`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-18)
 
@@ -1916,9 +1978,9 @@ A stopwatch shows “30” above “minutes total”. Six segments are sized to 
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-48"></a>
+<a id="page-50"></a>
 
-## Page 48 · Open with the decision and the risk.
+## Page 50 · Open with the decision and the risk.
 
 Slide 18 · 2/3 · `SLD-L02-18-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-18-p02)
 
@@ -1951,9 +2013,9 @@ A stopwatch shows “60” above the four report parts in reading order. The acc
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-49"></a>
+<a id="page-51"></a>
 
-## Page 49 · Name the safeguard. Show the evidence.
+## Page 51 · Name the safeguard. Show the evidence.
 
 Slide 18 · 3/3 · `SLD-L02-18-p03`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-18-p03)
 
@@ -1988,13 +2050,13 @@ A stopwatch shows “60” above the four report parts in reading order. The acc
 
 The page uses the short directional entry. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-50"></a>
+<a id="page-52"></a>
 
-## Page 50 · Carry the record into the telemetry matrix
+## Page 52 · Carry the record into the telemetry matrix
 
 Closing assignment · `SLD-L02-06`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#closing-assignment)
 
-This closing stop repeats page 14.
+This closing stop repeats page 16.
 
 ### Text shown
 
@@ -2020,13 +2082,13 @@ A laptop and record files sit above three linked steps. Arrows lead from the Gov
 
 The page opens in its complete static state. Optional emphasis has 1 step and uses a 180 ms ease-out charcoal outline. Previous restores the complete static view, and Replay cues restarts emphasis explicitly. Reduced motion makes the movement and emphasis instantaneous.
 
-<a id="page-51"></a>
+<a id="page-53"></a>
 
-## Page 51 · Carry the evidence forward.
+## Page 53 · Carry the evidence forward.
 
 Closing assignment · `SLD-L02-06-p02`. [Open live page](https://osangen.github.io/industrial-ai-governance-class-2/#closing-assignment-2)
 
-This closing stop repeats page 15.
+This closing stop repeats page 17.
 
 ### Text shown
 

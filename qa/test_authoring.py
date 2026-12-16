@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("lesson", "assets", "fonts", "authoring", "build.py", "factory-case.json",
           "player.template.html", "presenter.js", "spc-speaker-bridge.js", "factory-demo.js",
-          "deck.css", "factory-demo.css", "story.css")
+          "deck.css", "factory-demo.css", "story.css", "opening.css")
 
 
 class AuthoringTest(unittest.TestCase):
@@ -55,16 +55,20 @@ class AuthoringTest(unittest.TestCase):
         self.assertEqual(before.keys(), after.keys())
         self.assertEqual([name for name in before if before[name] != after[name]], [b"deck.css"])
 
-    def test_presentation_starts_with_lesson_two(self):
+    def test_opening_leads_directly_to_lesson_two(self):
         self.run_build()
         html = self.index.read_text()
         slides = re.findall(r'<article\b[^>]*?\bid="([^"]+)"', html)
-        self.assertEqual(slides[0], "SLD-L02-01")
-        self.assertEqual(len(slides), 49)
-        self.assertIn('id="position-count">1 / 51</span>', html)
-        self.assertNotRegex(html, r'SPC-L01-CARRY|id="(?:welcome|agenda)"|stop-the-line-activity')
+        self.assertEqual(slides[:3], ["welcome", "agenda", "SLD-L02-01"])
+        self.assertEqual(len(slides), 51)
+        self.assertIn('id="position-count">1 / 53</span>', html)
+        self.assertNotRegex(html, r'SPC-L01-CARRY|Stop the Line|stop-the-line-activity|osan-crossing')
+        self.assertEqual(re.findall(r'class="agenda-index" aria-hidden="true">(.*?)</span>', html),
+                         ["01", "02", "03"])
         self.assertIn('href="handouts/assignment.html"', html)
-        self.assertIn('<span aria-disabled="true">Previous</span><a href="#SLD-L02-01-p02">Next</a>', html)
+        self.assertIn('<span aria-disabled="true">Previous</span><a href="#agenda">Next</a>', html)
+        self.assertIn('<a href="#welcome">Previous</a><a href="#SLD-L02-01">Next</a>', html)
+        self.assertIn('<a href="#agenda">Previous</a><a href="#SLD-L02-01-p02">Next</a>', html)
 
     def test_factory_artwork_required_before_build(self):
         (self.root / "assets/meridian/layers.webp").unlink()
