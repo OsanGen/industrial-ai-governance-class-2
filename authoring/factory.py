@@ -55,6 +55,12 @@ def factory_articles(case, questions, diagrams, machine):
             caption, svg = diagrams[view]
             prompts = ('<ul class="observation-list">' + "".join(f"<li>{escape(q)}</li>" for q in questions)
                        + "</ul>") if view == "cell" else ""
+            if view == "routing":
+                prompts = (
+                    '<ul class="camera-paths">'
+                    f'<li>{miniature("lock")}<span><strong>Blocked</strong> Continuous worker video to a general external service.</span></li>'
+                    f'<li>{miniature("gate")}<span><strong>Evidence pending</strong> A zone event needs a named purpose and verified destination controls.</span></li>'
+                    '</ul>')
             extra = f'<section class="case-diagram"><h2>{caption}</h2>{prompts}{svg}</section>'
         articles[sid] = f'''<article id="{sid}" class="factory-step" data-step="{n + 1}" data-view="{view}" data-short="{tab}" aria-labelledby="{sid}-title">
   <div class="factory-page"><p class="factory-origin"><span class="osan-signature" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Meridian Precision Works <span class="case-progress">Fictional case · {tab} · {n + 1} of {len(case["steps"])}</span></p>

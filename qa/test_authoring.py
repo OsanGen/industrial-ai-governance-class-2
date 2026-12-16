@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("lesson", "assets", "fonts", "authoring", "build.py", "factory-case.json",
           "player.template.html", "presenter.js", "spc-speaker-bridge.js", "factory-demo.js",
-          "deck.css", "factory-demo.css", "story.css", "opening.css")
+          "deck.css", "factory-demo.css", "story.css", "opening.css", "living.css", "living.js")
 
 
 class AuthoringTest(unittest.TestCase):

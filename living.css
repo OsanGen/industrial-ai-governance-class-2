@@ -1,0 +1,146 @@
+/* The static illustrations are the sizing and accessibility fallback, including print. */
+.living-film { display: none; }
+.living-object { display: contents; }
+@media screen {
+  .living-object {
+    display: block;
+    position: relative;
+    aspect-ratio: 3/2;
+    min-width: 0;
+  }
+  .living-object > .living-film,
+  .living-object > .living-still {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .living-object > .living-film:not([data-ready]) { opacity: 0; }
+  .living-object:has(> [data-ready]) > .living-still { opacity: 0; }
+  .story-art .living-object.layer-model { aspect-ratio: 1; }
+  .living-object.layer-model .living-film { object-fit: cover; }
+  .living-term {
+    position: absolute; top: 50%; left: -6px; translate: 0 -50%;
+    width: 127px; max-height: 100%;
+  }
+  .glossary-page .definition:has(.living-film[data-ready])::before { visibility: hidden; }
+  .living-term[data-model="layers"] { aspect-ratio: 1; width: min(118px,30%); }
+  .living-term[data-model="layers"] .living-film { object-fit: cover; }
+  .living-join { align-self: center; width: min(100%,380px); }
+  .living-join + .merge-inputs .diagram-art { display: none; }
+  .crop-frame:has(.living-film[data-ready]) .crop-corner,
+  .camera-study:has(.living-film[data-ready]) svg { visibility: hidden; }
+
+  /* The digits are the lesson's original HTML, centered over the empty moving dial. */
+  .clock-face strong { position: relative; isolation: isolate; }
+  .living-dial { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; }
+  .clock-face strong:has([data-ready]) { padding: 0; background: none; font-size: 65px; }
+  .visual-report .clock-face strong:has([data-ready]) { font-size: 54px; }
+
+  .cell-scene .living-object, .retention-model > .living-object { width: 100%; }
+  .cell-scene:has([data-ready])[data-stream="camera"] { --bounds: 5% 16% 75% 74%; }
+  .cell-scene:has([data-ready])[data-stream="lidar"] { --bounds: 29% 78% 50% 9%; }
+  .cell-scene:has([data-ready])[data-stream="vibration"] { --bounds: 70% 75% 14% 13%; }
+  .cell-scene:has([data-ready])[data-stream="notes"] { --bounds: 42% 22% 40% 68%; }
+  .cell-scene:has([data-ready])[data-stream="defects"] { --bounds: 53% 38% 35% 46%; }
+  .cell-scene[data-stream]:has([data-ready]) .cell-focus { transform: none; }
+  .route-destination .living-object { width: min(39%,125px); flex: none; mix-blend-mode: multiply; }
+  .shareback > .living-object { width: 170px; float: right; margin: 0 0 6px 14px; mix-blend-mode: multiply; }
+  .living-object > img.living-still { margin: 0; width: 100%; height: 100%; float: none; }
+  .day-bars:has(i.filled) { perspective: 500px; }
+  .retention-model:has([data-ready]) .day-bars .filled {
+    transform: rotateX(12deg) translateY(-2px);
+    background: linear-gradient(#c5ecfc 15%, #4686a4 17%, #34718f 85%, #235c7a 86%);
+    box-shadow: 0 2px 0 #183c4c, 0 4px 3px #1b3b4926;
+  }
+}
+@media screen and (min-width: 761px) {
+  .story-art .record-tab .living-object { width: 193px; height: 128px; }
+  .record-page .record-tab .living-object { width: 150px; height: 100px; }
+  .visual-fields:not(:has(.figure-fields > div:nth-child(4))) .living-object { height: 155px; }
+  .visual-gate .living-object.gate-model { height: 150px; }
+  .visual-comparison .living-object.story-scene { height: 189px; }
+  .visual-permission .living-object.story-scene { height: 238px; }
+  .visual-choices .living-object.story-scene { height: 243px; }
+  .glossary-page .visual-source .definition:has(.living-term) { padding-left: 138px; }
+}
+@media screen and (min-width: 1060px) {
+  .matrix-panel .shareback > .living-object { width: 34%; margin: 0 0 0 10px; }
+}
+@media screen and (max-width: 760px) {
+  .living-term { width: 85px; }
+  .living-join { width: min(100%,310px); }
+  .clock-face strong:has([data-ready]) { font-size: min(12vw,44px); }
+  .visual-report .clock-face strong:has([data-ready]) { font-size: min(11vw,36px); }
+  .shareback > .living-object { width: 96px; }
+}
+@media screen and (max-width: 600px) {
+  .retention-model > .living-object { width: 145px; margin: 0 auto 6px; }
+  .route-destination .living-object { width: 66px; }
+}
+
+
+@media screen {
+  .living-intro { height: 213px; width: 100%; justify-self: center; }
+  .living-intro, .living-boundary, .living-join { background-color: white; }
+  .treatment strong:has(.living-boundary) {
+    display: flex; align-items: center; gap: 8px; letter-spacing: -.025em;
+  }
+  .living-boundary { width: 84px; flex: none; }
+  .story-art.visual-treatments:has(.living-boundary) { gap: 8px; }
+  .story-art.visual-treatments .living-object.story-scene { height: 220px; }
+  .treatment:has(.living-boundary) { padding-block: 6px; }
+
+  /* Keep the core camera comparison in the main presentation. Full teaching
+     diagrams remain directly below the worked example for closer inspection. */
+  .camera-paths {
+    display: grid; gap: 12px; padding: 0; margin: 0; list-style: none;
+    font-size: 15px; line-height: 1.35;
+  }
+  .camera-paths li { display: flex; align-items: center; gap: 12px; }
+  .camera-paths li > :first-child { flex: none; width: 80px; height: auto; }
+  .camera-paths strong { background: var(--lab-blush); padding: 0 4px; }
+  .camera-paths li + li strong { background: var(--lab-yellow); }
+}
+@media print { .camera-paths { display: none; } }
+@media screen and (min-width: 1060px) {
+  .enhanced .factory-page {
+    width: min(100vw,1440px); zoom: var(--walkthrough-scale,1); padding-top: 15px; padding-inline: 3.6vw;
+  }
+  .presenting.in-factory .factory-page { padding-top: 46px; }
+  .factory-intro h1 { margin-top: 7px; font-size: clamp(36px, 3.4vw, 46px); }
+  .example-story { margin: 12px 0 15px; padding-block: 9px; }
+  .case-diagram {
+    display: grid; grid-template-columns: 185px minmax(0,1fr);
+    align-items: center; gap: 0 20px; margin-top: 14px; padding-top: 10px;
+  }
+  .case-diagram h2 { font-size: 18px; margin: 0; }
+  .case-diagram > svg { grid-column: 1 / -1; margin-top: var(--diagram-gap,48px); }
+  .observation-list { gap: 4px 24px; }
+  .camera-paths { grid-template-columns: 1fr 1.21fr; }
+  .factory-step[data-view="routing"] .factory-panel-inner {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 12px;
+  }
+  .factory-step[data-view="routing"] .panel-top { grid-column: 1; }
+  .factory-step[data-view="routing"] .representation { grid-column: 2; margin: 0; }
+  .factory-step[data-view="routing"] .representation-note { margin-top: 3px; }
+  .factory-step[data-view="routing"] .representation legend { margin-bottom: 3px; }
+  .factory-step[data-view="routing"] .representation span { padding-block: 5px; }
+  .factory-step[data-view="routing"] .factory-panel-inner > :nth-child(n+3) { grid-column: 1/-1; }
+  .factory-step .route-options { margin-top: 8px; }
+  .route-choice { padding: 7px 9px; }
+  .route-path { margin-top: 10px; padding-block: 4px; }
+  .sample-record .stream-model { width: min(75%,256px); }
+  .matrix-panel .shareback { padding: 12px 15px; }
+}
+@media screen and (max-width: 760px) {
+  .living-intro { width: min(100%,340px); height: auto; }
+  .living-boundary { width: 76px; }
+  .treatment strong:has(.living-boundary) { flex-direction: column; align-items: flex-start; }
+  .sample-record .living-object { max-width: 100%; }
+}

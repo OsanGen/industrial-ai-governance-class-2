@@ -22,7 +22,9 @@ Use **Next** and **Previous** to move through the two opening screens, 44 teachi
 
 The 36 source cue sets supply 53 emphasis steps across the 44 teaching pages. The teaching copy is visible when each page opens. Optional cues use a 2 px charcoal outline over 180 ms with ease-out timing. **Diagram** opens the editable visual for that chapter. **Actual size** lets readers inspect its labels on a smaller display.
 
-Slides 1, 2, 6, 14 and 17 open in a complete static state with presenter-controlled emphasis. Other pages use a short directional glide or a shared illustration transition. The component image moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. The data layers arrive as separate records. Reduced-motion settings make these changes instantaneous. The factory demo uses the same illustrations as the teaching pages. Record samples, control states, numbers and evidence prompts remain editable.
+The machines on stops 3–53 move automatically. **Next** and **Previous** carry the class through all five worked examples and the closing assignment. Each page shows its full teaching text on arrival. **Tools → Pause animation** freezes the models while the activity clock continues. Reduced motion, printing and script-free reading use the original still illustrations.
+
+Slides 1, 2, 6, 14 and 17 present their text without an entry transition. Other pages use a short directional glide or a shared illustration transition. The component moves from its crop to the held transfer gate. The inspection machine moves into the factory workbench. Record samples, control states, numbers and evidence prompts remain editable.
 
 ## Speaker Notes
 
@@ -33,6 +35,8 @@ The instructor link carries the key in its URL fragment. The browser removes the
 ## What Leaves the Factory?
 
 Slide 15 has an introduction and an observation page. After the observation page, five presses of **Next** take the class through the worked factory example to its triage matrix. One more opens slide 16. **Previous** retraces every page. [Slide 15](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15) · [Observation page](https://osangen.github.io/industrial-ai-governance-class-2/#SLD-L02-15-p02) · [Factory walkthrough](https://osangen.github.io/industrial-ai-governance-class-2/#VDM-L02-S01)
+
+The default walkthrough follows the camera, compares the two outbound proposals and presents five completed rows. The controls below are optional.
 
 1. Select one of five inputs to the fictional Meridian inspection cell and examine its collection purpose.
 2. Switch between the raw record and its minimum-data form. Compare what each reveals directly and what someone could infer.
@@ -66,6 +70,7 @@ The [lesson manifest](lesson/manifest.json) defines which chapters the build ass
 | Learner handout content and release identity | The [assignment source](lesson/handouts/assignment.md) and its reviewed hash in the lesson manifest. Rebuild to generate the [assignment handoff](handouts/assignment.html). |
 | The factory walkthrough order, narratives, streams, or worked examples | [Factory case](factory-case.json). Each step’s `view` selects its controls and printable table. |
 | Shared navigation, transitions, or layout | [Player template](player.template.html), [presenter controls](presenter.js), [deck styles](deck.css), and [teaching-page styles](story.css) |
+| Automatic 3D scenes | [Playback](living.js), [layout](living.css), [local video and fallback frames](assets/living/). Run `node qa/living.cjs chromium` and `node qa/living.cjs webkit` to verify both directions with motion enabled. |
 | Factory controls and layout | [Demo script](factory-demo.js) and [demo styles](factory-demo.css) |
 
 From the repository root, build with Python 3.9 or newer and open `index.html` to preview.

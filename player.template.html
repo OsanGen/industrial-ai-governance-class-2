@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="@@asset:factory-demo.css@@">
   <link rel="stylesheet" href="@@asset:story.css@@">
   <link rel="stylesheet" href="@@asset:opening.css@@">
+  <link rel="stylesheet" href="@@asset:living.css@@">
   <script defer src="@@asset:factory-demo.js@@"></script>
   <script defer src="@@asset:spc-speaker-bridge.js@@"></script>
   <script defer src="@@asset:presenter.js@@"></script>
+  <script defer src="@@asset:living.js@@"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,6 +48,7 @@
           <button id="diagram" title="Show the teaching diagram (D)" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-diagram"/></svg><span>Diagram</span></button>
           <button id="cue" title="Advance emphasis (Space or C)"><svg class="icon" aria-hidden="true"><use href="#i-cue"/></svg><span id="cue-label">Cue 1 of 2</span></button>
           <button id="replay" title="Replay cues (R)" aria-label="Replay cues"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay cues</span></button>
+          <button id="living-toggle" hidden>Pause animation</button>
           <button id="full" aria-label="Enter full screen" title="Full screen (F)"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span>Presentation view</span></button>
         </div>
       </details>
