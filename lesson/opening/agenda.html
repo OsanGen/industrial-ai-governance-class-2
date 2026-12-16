@@ -8,22 +8,32 @@
   </div>
   <ol class="opening-stage agenda-list">
     <li class="agenda-station">
-      <img src="assets/opening/osan-edge.webp" width="1536" height="1024" alt="Local servers connected to a camera">
       <span class="agenda-index" aria-hidden="true">01</span>
       <strong>Draw the data boundary</strong>
       <p>What can the factory capture, move and keep?</p>
     </li>
     <li class="agenda-station">
-      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="The same inspection cell and technician">
+      <div class="opening-machine" data-shared="opening-inspection">
+        <div class="agenda-floor" role="img" aria-label="An edge computer and sensors, the robotic inspection cell, and two engineers reviewing the minimum data path on one factory floor.">
+          <video muted playsinline disablepictureinpicture preload="none" loop aria-hidden="true"></video>
+        </div>
+      </div>
       <span class="agenda-index" aria-hidden="true">02</span>
       <strong>What Leaves the Factory?</strong>
       <p>Trace five data streams in the factory demo.</p>
     </li>
     <li class="agenda-station">
-      <img src="assets/opening/osan-review.webp" width="1536" height="1024" alt="Two engineers review an inspection plan">
       <span class="agenda-index" aria-hidden="true">03</span>
       <strong>Defend the minimum data path</strong>
       <p>Propose a route and name the evidence you still need.</p>
     </li>
   </ol>
+  <div class="factory-controls" hidden>
+    <button type="button" aria-label="Pause factory animation" title="Pause factory animation">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M8 5v14M16 5v14"/><path class="play-mark" d="M6 4v16l13-8z"/></svg>
+    </button>
+    <button type="button" aria-label="Replay factory floor" title="Replay factory floor">
+      <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+    </button>
+  </div>
 </article>

@@ -123,7 +123,7 @@
   pointer-events: none;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .opening-cover video.on-air { opacity: 1; }
+  .opening-cover video.on-air, .agenda-floor video.on-air { opacity: 1; }
 }
 
 /* The tracks and mechanical gate live in the render. Align their labels to its coordinates. */
@@ -157,7 +157,7 @@
 .opening-cover .zone-event { left: 6.5%; top: 93.9%; }
 .opening-cover .zone-event svg { background: var(--mint); color: #245b4a; }
 .opening-cover .transfer-held { left: 76.5%; top: 88.9%; font-weight: 680; }
-.opening-cover .factory-controls {
+.opening-slide .factory-controls {
   position: absolute;
   z-index: 3;
   left: 51px;
@@ -166,13 +166,13 @@
   gap: 4px;
   color: var(--secondary);
 }
-.opening-cover .factory-controls button { width: 38px; padding: 0; }
-.opening-cover .factory-controls .pause-mark { stroke-width: 3.5; }
-.opening-cover .factory-controls.paused .pause-mark,
-.opening-cover .factory-controls:not(.paused) .play-mark { display: none; }
+.opening-slide .factory-controls button { width: 38px; padding: 0; }
+.opening-slide .factory-controls .pause-mark { stroke-width: 3.5; }
+.opening-slide .factory-controls.paused .pause-mark,
+.opening-slide .factory-controls:not(.paused) .play-mark { display: none; }
 @media (hover: hover) {
-  .opening-cover .factory-controls:not(.paused, :focus-within):not(:hover) { opacity: 0; }
-  .opening-cover:hover .factory-controls:not(.paused, :focus-within):not(:hover) { opacity: .76; }
+  .opening-slide .factory-controls:not(.paused, :focus-within):not(:hover) { opacity: 0; }
+  .opening-slide:hover .factory-controls:not(.paused, :focus-within):not(:hover) { opacity: .76; }
 }
 @media (min-width: 761px), print {
   .opening-cover .opening-masthead { left: 54px; gap: 15px; }
@@ -192,8 +192,8 @@
     width: min(100%, 590px);
     margin: 18px auto 0;
   }
-  .opening-cover .factory-controls { left: auto; right: 4vw; top: 65px; bottom: auto; }
-  .opening-cover .factory-controls button { width: 32px; }
+  .opening-slide .factory-controls { left: auto; right: 4vw; top: 65px; bottom: auto; }
+  .opening-slide .factory-controls button { width: 32px; }
   .opening-cover .transfer { font-size: 3.04cqw; }
   .opening-cover .raw-record, .opening-cover .zone-event { left: 3.7%; }
   .opening-cover .opening-callout { gap: .3em; }
@@ -201,39 +201,56 @@
   .opening-cover .transfer-held { left: 76%; }
 }
 @media print {
-  .opening-cover video, .opening-cover .factory-controls { display: none; }
+  .opening-cover video, .opening-slide .factory-controls { display: none; }
 }
 
-
-/* One continuous route, with each caption directly under its machine. */
-.opening-agenda .opening-copy { top: 99px; }
-.opening-agenda h1 { font-size: 74px; }
+/* The center cell anchors the pullback. The other stations share one continuous frame. */
+.opening-agenda .opening-copy { top: 87px; left: 54px; }
+.opening-agenda h1 { font-size: 71px; }
+.opening-agenda .factory-controls { left: auto; right: 53px; bottom: auto; top: 98px; }
 .agenda-list {
   position: absolute;
-  inset: 204px 52px auto;
+  inset: 166px 28px auto;
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3,1fr);
 }
-.agenda-station {
-  position: relative;
-  min-width: 0;
-  padding: 0 16px;
-}
+.agenda-station { position: relative; min-width: 0; padding: 312px 26px 0; }
 .agenda-station:first-child { --station: var(--mint); --beat: 1.06s; }
 .agenda-station:nth-child(2) { --station: var(--butter); --beat: 1.36s; }
-.agenda-station:nth-child(3) { --station: var(--blush); --beat: 1.66s; }
+.agenda-station:last-child { --station: var(--blush); --beat: 1.66s; }
+.opening-agenda .opening-machine {
+  position: absolute;
+  top: 0;
+  left: -8.6%;
+  width: 117.2%;
+  aspect-ratio: 50 / 43;
+  pointer-events: none;
+  isolation: isolate;
+}
+.agenda-floor {
+  position: absolute;
+  left: calc(50% - 150% / 1.172);
+  width: calc(300% / 1.172);
+  aspect-ratio: 4;
+  background: white url("assets/opening/floor/panorama.webp") center / contain no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.agenda-floor video { width: 100%; height: 100%; display: block; opacity: 0; }
 .agenda-index {
   display: grid;
   position: relative;
   width: 58px;
-  height: 37px;
+  height: 36px;
   place-items: center;
-  margin: 24px 0 18px;
-  font: 650 21px/1 Sora, Arial, sans-serif;
+  margin-bottom: 14px;
+  font: 670 21px/1 Sora, Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   background: var(--station);
-  border-radius: 11px;
+  border-radius: 10px;
 }
 .agenda-index::before {
   content: "";
@@ -246,37 +263,39 @@
 .agenda-station:first-child .agenda-index::before { opacity: 1; }
 .agenda-station strong {
   display: block;
-  max-width: 323px;
-  min-height: 2.32em;
+  max-width: 340px;
+  min-height: 2.26em;
   text-wrap: balance;
-  font: 650 30px/1.16 Sora, Arial, sans-serif;
+  font: 650 30px/1.13 Sora, Arial, sans-serif;
   letter-spacing: -.032em;
 }
 .agenda-station p {
   max-width: 334px;
-  margin-top: 13px;
+  margin-top: 11px;
   font-size: 22px;
-  line-height: 1.38;
+  line-height: 1.34;
   letter-spacing: -.015em;
   color: var(--secondary);
 }
 @media (min-width: 761px), print {
+  .opening-agenda .opening-masthead { left: 54px; gap: 15px; }
+  .opening-agenda .opening-eyebrow { font-size: 14px; gap: 12px; }
   .agenda-station:not(:last-child) .agenda-index::after {
     content: "";
     position: absolute;
-    width: 301px;
+    width: 315px;
     height: 2px;
-    left: 72px;
+    left: 75px;
     background: var(--control);
     transform-origin: left;
   }
   .agenda-station:not(:last-child)::after {
     content: "";
     position: absolute;
-    top: 277px;
-    right: 3px;
-    width: 11px;
-    height: 11px;
+    top: 324px;
+    right: -9px;
+    width: 10px;
+    height: 10px;
     border: solid var(--secondary);
     border-width: 2px 2px 0 0;
     transform: rotate(45deg);
@@ -298,35 +317,40 @@
   .opening-cover h1 small { margin: 6px 0 0 1px; }
   .opening-subtitle { margin-top: 19px; font-size: clamp(19px,5.4vw,26px); text-wrap: balance; }
   .opening-subtitle br { display: none; }
-  .agenda-list { position: relative; inset: auto; display: block; padding: 0 6vw; margin-top: 22px; }
+  .opening-agenda .factory-controls { top: 64px; right: 4vw; }
+  .agenda-list { position: relative; inset: auto; display: block; margin-top: 24px; }
   .agenda-station {
-    display: grid;
-    grid-template-columns: 36% 1fr;
-    column-gap: 4vw;
-    align-items: center;
-    padding: clamp(16px,2.8svh,28px) 0;
+    min-height: max(40.5vw, 134px);
+    padding: 10px 4.5vw 10px 47%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .agenda-station + .agenda-station::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 6%;
     border-top: 1px solid var(--border);
   }
-  .agenda-station img { grid-column: 1; grid-row: 1/4; }
-  .agenda-index { width: 37px; height: 23px; font-size: 13px; margin: 0 0 7px; border-radius: 7px; }
+  .opening-agenda .opening-machine { left: 0; width: 45%; container-type: inline-size; top: 50%; transform: translateY(-50%); }
+  .agenda-floor { width: 100%; top: calc(50% - 135cqw); left: 0; aspect-ratio: 10 / 27; background-image: url("assets/opening/floor/stack.webp"); }
+  .agenda-index { width: 37px; height: 22px; margin-bottom: 7px; border-radius: 6px; font-size: 13px; }
   .agenda-index::before { border-width: 1.5px; }
-  .agenda-station strong { min-height: 0; max-width: none; font-size: clamp(17px,4.6vw,24px); }
-  .agenda-station p { font-size: clamp(14px,3.8vw,18px); max-width: none; margin-top: 6px; }
+  .agenda-station strong { min-height: 0; max-width: none; font-size: clamp(16px,4.8vw,26px); }
+  .agenda-station p { margin-top: 6px; font-size: clamp(13px,3.6vw,19px); line-height: 1.27; max-width: none; }
 }
-
 @media screen and (max-width: 760px) and (max-height: 710px) {
   .opening-agenda, .enhanced .opening-agenda { padding: 18px 0 12px; }
   .opening-agenda .opening-copy, .agenda-list { margin-top: 14px; }
-  .agenda-station { grid-template-columns: 31% 1fr; padding: 9px 0; }
-  .agenda-station img { grid-row: 2; }
-  .agenda-index { grid-row: 1; grid-column: 1; justify-self: center; margin: 0; }
+  .agenda-station { padding-block: 6px; }
   .agenda-station p { margin-top: 4px; }
   .opening-cover, .enhanced .opening-cover { padding: 19px 0 16px; }
   .opening-cover .opening-copy { margin-top: 16px; }
   .opening-cover h1 { font-size: min(12.7vw, 7.3svh); }
   .opening-subtitle { margin-top: 14px; font-size: 18px; }
   .opening-cover .opening-stage { width: min(100%, 56svh); min-width: min(100%, 316px); margin-top: 8px; }
-  .opening-cover .factory-controls { top: 47px; }
+  .opening-slide .factory-controls { top: 47px; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -336,36 +360,78 @@
   .enhanced .opening-machine { view-transition-name: meridian-cell; }
   .enhanced .opening-cover .opening-copy { view-transition-name: meridian-title; }
   .enhanced .opening-cover .transfer { view-transition-name: meridian-streams; }
+  .enhanced .opening-masthead { view-transition-name: meridian-signature; }
+  ::view-transition-group(meridian-signature) { z-index: 2; }
+  ::view-transition-old(meridian-title), ::view-transition-old(meridian-streams) {
+    animation: op-depart .18s ease-in both;
+  }
+  ::view-transition-new(meridian-title), ::view-transition-new(meridian-streams),
+  .opening-cover.machine-arrival :is(.opening-copy, .transfer) {
+    animation: op-return .38s ease-out .73s backwards;
+  }
+  .opening-agenda.machine-arrival .opening-copy {
+    animation: op-rise .36s ease-out .92s backwards;
+  }
+  .machine-arrival .agenda-station .agenda-index { animation: op-rise .46s ease-out .84s backwards; }
+  .machine-arrival .agenda-station > :is(strong, p) {
+    animation: op-rise .47s ease-out calc(var(--beat) - .27s) backwards;
+  }
+
+  /* Keep the live footage moving under the outgoing snapshot, even when video
+     is composited separately from the browser's view transition layer. */
   ::view-transition-group(meridian-cell) {
-    animation-duration: 1.16s;
-    animation-timing-function: cubic-bezier(.67,0,.16,1);
+    animation: none;
     z-index: 1;
   }
-  /* Crossfade in motion so any frame can travel into the center station. */
   ::view-transition-old(meridian-cell), ::view-transition-new(meridian-cell) {
     height: 100%;
     object-fit: contain;
     object-position: top center;
     mix-blend-mode: normal;
+    animation: none;
   }
-  ::view-transition-old(meridian-cell) { animation: op-depart .32s ease-in .3s both; }
-  ::view-transition-new(meridian-cell) { animation: op-return .32s ease-out .3s both; }
-  ::view-transition-old(meridian-title), ::view-transition-old(meridian-streams) {
-    animation: op-depart .2s ease-in both;
+  ::view-transition-old(meridian-cell) {
+    transform-origin: 50% 0;
+    animation: op-depart .12s ease-in-out .065s both, floor-dolly 1.34s cubic-bezier(.57,0,.18,1) backwards;
+    z-index: 1;
   }
-  ::view-transition-new(meridian-title), ::view-transition-new(meridian-streams) {
-    animation: op-return .36s ease-out .8s both;
+  .opening-cover.machine-arrival .opening-machine > :is(img, video) {
+    transform-origin: 50% 0;
+    animation: floor-film 1.34s cubic-bezier(.57,0,.18,1) backwards;
   }
-  .opening-agenda.machine-arrival .opening-copy, .machine-arrival .agenda-station > :not(img) {
-    animation: op-rise .5s ease-out .76s backwards;
+  .opening-agenda:is(.machine-arrival, .enter-next) .agenda-floor {
+    transform-origin: 50% 0;
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 120% 100%;
+    animation: floor-film 1.34s cubic-bezier(.57,0,.18,1) backwards, floor-unfold 1.24s cubic-bezier(.57,0,.18,1) backwards;
   }
-  .machine-arrival .agenda-station .agenda-index { animation-delay: .7s; }
-  @media (min-width: 761px) {
-    /* The 360px models start at cover scale (705px), centered on the inspection cell. */
-    .agenda-station:first-child { --offset: -126px; }
-    .agenda-station:last-child { --offset: 625px; }
-    .machine-arrival .agenda-station img:not(.opening-machine) {
-      animation: op-pullback 1.16s cubic-bezier(.67,0,.16,1) backwards, op-return .27s ease-out .22s backwards;
+  @keyframes floor-dolly {
+    from { transform: var(--meridian-from, none); }
+    to { transform: none; }
+  }
+  @keyframes floor-film {
+    from { transform: var(--meridian-film, none); }
+    to { transform: none; }
+  }
+  @keyframes floor-unfold {
+    0%, 24% { mask-size: 34% 100%; }
+    100% { mask-size: 120% 100%; }
+  }
+  @media (max-width: 760px) {
+    ::view-transition-old(meridian-cell),
+    .opening-cover.machine-arrival .opening-machine > :is(img, video),
+    .opening-agenda:is(.machine-arrival, .enter-next) .agenda-floor { transform-origin: 50% 50%; }
+    .opening-agenda:is(.machine-arrival, .enter-next) .agenda-floor {
+      mask-image: linear-gradient(transparent, black 8% 92%, transparent);
+      mask-size: 100% 120%;
+      animation-name: floor-film, floor-stacked;
+    }
+    .machine-arrival .agenda-station + .agenda-station::before { animation: op-return .32s .91s backwards; }
+    @keyframes floor-stacked {
+      0%, 24% { mask-size: 100% 35%; }
+      100% { mask-size: 100% 120%; }
     }
   }
   .machine-arrival .agenda-station::after {
@@ -385,7 +451,6 @@
   }
   @keyframes op-send { from { scale: 0 1; } }
   @keyframes op-depart { to { opacity: 0; } }
-  @keyframes op-pullback { from { transform: translate(var(--offset),-16px) scale(1.95833); } }
   @keyframes op-return { from { opacity: 0; } to { opacity: 1; } }
   @keyframes op-trace {
     from { opacity: 0; transform: scale(1.22); }

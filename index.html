@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="deck.css?v=61fcdb94a6b4">
   <link rel="stylesheet" href="factory-demo.css?v=4991e492f209">
   <link rel="stylesheet" href="story.css?v=2220f6337ab5">
-  <link rel="stylesheet" href="opening.css?v=0207100dd02c">
+  <link rel="stylesheet" href="opening.css?v=e575686e3e34">
   <script defer src="factory-demo.js?v=7a05436f19da"></script>
   <script defer src="spc-speaker-bridge.js?v=62c49437882f"></script>
   <script defer src="presenter.js?v=a8781f174108"></script>
@@ -308,7 +308,7 @@
       <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
     </button>
   </div>
-  <script defer src="assets/opening/factory/play.js"></script>
+  <script defer src="assets/opening/factory/play.js?v=13a08cc6b000"></script>
 <nav class="reading-nav" aria-label="Presentation controls"><span aria-disabled="true">Previous</span><a href="#agenda">Next</a></nav></article>
 <article data-learner-phase="0" id="agenda" class="slide opening-slide opening-agenda" data-short="Agenda" aria-labelledby="agenda-title">
   <header class="opening-masthead">
@@ -320,24 +320,34 @@
   </div>
   <ol class="opening-stage agenda-list">
     <li class="agenda-station">
-      <img src="assets/opening/osan-edge.webp" width="1536" height="1024" alt="Local servers connected to a camera">
       <span class="agenda-index" aria-hidden="true">01</span>
       <strong>Draw the data boundary</strong>
       <p>What can the factory capture, move and keep?</p>
     </li>
     <li class="agenda-station">
-      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="The same inspection cell and technician">
+      <div class="opening-machine" data-shared="opening-inspection">
+        <div class="agenda-floor" role="img" aria-label="An edge computer and sensors, the robotic inspection cell, and two engineers reviewing the minimum data path on one factory floor.">
+          <video muted playsinline disablepictureinpicture preload="none" loop aria-hidden="true"></video>
+        </div>
+      </div>
       <span class="agenda-index" aria-hidden="true">02</span>
       <strong>What Leaves the Factory?</strong>
       <p>Trace five data streams in the factory demo.</p>
     </li>
     <li class="agenda-station">
-      <img src="assets/opening/osan-review.webp" width="1536" height="1024" alt="Two engineers review an inspection plan">
       <span class="agenda-index" aria-hidden="true">03</span>
       <strong>Defend the minimum data path</strong>
       <p>Propose a route and name the evidence you still need.</p>
     </li>
   </ol>
+  <div class="factory-controls" hidden>
+    <button type="button" aria-label="Pause factory animation" title="Pause factory animation">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M8 5v14M16 5v14"/><path class="play-mark" d="M6 4v16l13-8z"/></svg>
+    </button>
+    <button type="button" aria-label="Replay factory floor" title="Replay factory floor">
+      <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+    </button>
+  </div>
 <nav class="reading-nav" aria-label="Presentation controls"><a href="#welcome">Previous</a><a href="#SLD-L02-01">Next</a></nav></article>
 <article data-learner-phase="4" id="SLD-L02-01" class="slide story-slide glossary-page" data-source="SLD-L02-01" data-short="Slide 1 · 1/2" data-part="1" data-parts="2" aria-labelledby="SLD-L02-01__heading" style="--accent:#D9EDF7" data-station="2" data-visual="source" data-cues="[[&quot;SLD-L02-01__block_01&quot;, &quot;SLD-L02-01__block_02&quot;], [&quot;SLD-L02-01__block_06&quot;, &quot;SLD-L02-01__block_07&quot;, &quot;SLD-L02-01__block_08&quot;]]"><header class="story-header"><p id="SLD-L02-01__eyebrow" class="copy story-eyebrow">Lesson 2 | Industrial AI Governance</p><h1 id="SLD-L02-01__heading" class="copy heading" tabindex="-1">From action boundaries to <mark>data boundaries</mark></h1></header><div class="story-main"><div class="story-body"><div id="SLD-L02-01__block_01" data-group class="group paragraph" data-origin-group="SLD-L02-01__block_01">
 <p id="SLD-L02-01__block_01__text" class="copy">Multimodal Data, Edge Telemetry, and Exposure Boundaries</p>
