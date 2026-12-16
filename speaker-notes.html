@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'">
-  <title>Class 2 | Private speaker notes | V5</title>
-  <link rel="stylesheet" href="speaker-notes.css?v=a3b246e2feb3">
-  <script defer src="speaker-notes.js?v=a37d30a12fd9" integrity="sha256-o30woS/Z60sI+Nxe2JCeWGGzV2bDtOYAhN0v3L8D238="></script>
+  <title>Class 2 | Speaker Notes | V5</title>
+  <link rel="stylesheet" href="speaker-notes.css?v=5a6a1f4c52ba">
+  <script defer src="speaker-notes.js?v=2f17c247323f" integrity="sha256-LxfCRzI/OCskpTG6RcrftALtXQcSl6xJkcXBpNmFE4Q="></script>
 </head>
 <body>
   <header class="top">
-    <div id="notes-brand"><span class="eyebrow">INSTRUCTOR VIEW | CLASS 2</span><h1>Speaker Notes</h1></div>
-    <span id="sync-state" role="status" aria-live="polite">V5 script pending</span>
+    <div id="notes-brand"><span class="eyebrow">CLASS 2</span><h1>Speaker Notes</h1></div>
+    <span id="sync-state" role="status" aria-live="polite">Opening speaker notes…</span>
   </header>
   <main>
     <nav id="notes-navigation" aria-label="Speaker notes navigation" hidden>
@@ -22,15 +22,9 @@
       <button type="button" id="notes-next">Next</button>
     </nav>
     <div class="page-summary"><span id="page-num">Page – / 53</span><span id="page-kind"></span></div>
-    <h2 id="page-title">Checking the private script</h2>
-    <p id="load-hint">If this message stays here, reopen the updated instructor presentation or read the private V5 Markdown copy by page number.</p>
+    <h2 id="page-title">Speaker Notes</h2>
+    <p id="load-hint">Open Speaker Notes from the presentation to follow along automatically.</p>
     <p id="page-message" hidden></p>
-    <div id="recovery" hidden>
-      <button id="retry" type="button">Retry private script</button>
-      <button id="pick" type="button">Open private V5 Markdown</button>
-      <input type="file" id="backup" accept=".md,text/markdown" hidden>
-      <p>The selected file stays in this tab. Only the matching V5 slide script can open here.</p>
-    </div>
     <section id="read-box" aria-labelledby="say-head" class="primary" hidden><h3 id="say-head">Read aloud</h3><p id="say"></p></section>
     <section id="ask-box" aria-labelledby="ask-head" hidden><h3 id="ask-head">Ask / pause</h3><p id="ask"></p></section>
     <section id="do-box" aria-labelledby="do-head" hidden><h3 id="do-head">Presenter actions (do not read)</h3><ul id="actions"></ul></section>
@@ -41,6 +35,1000 @@
     <details id="sources-box" hidden><summary>Source references and artifact fields</summary><ul id="sources"></ul><p id="artifact-fields"></p></details>
     <details id="cautions-box" hidden><summary>Source limits / presenter cautions</summary><ul id="cautions"></ul></details>
   </main>
-  <footer id="notes-footer">Private instructor copy. Share only the presentation tab.</footer>
+  <footer id="notes-footer">Use Next and Previous in the presentation to follow each slide.</footer>
+  <script type="application/json" id="speaker-scripts">[
+  {
+    "page": 1,
+    "navigation_key": "welcome",
+    "title": "Data Boundaries in Industrial AI",
+    "kind": "Welcome",
+    "path_mode": "read_aloud",
+    "say": "I’d keep the video here. I’d even hold off on sending the little alert about Zone B. Here’s why.\n\nImagine you’re the technician in the picture. I ask if we can use the camera to warn you when somebody enters the zone. You say yes. A week later, you find out a supplier has been watching the whole shift.\n\nNow let’s give the supplier just the alert. They can’t see your face anymore. I still have one question. If you’re the one who needs the warning, why does the supplier need to know the zone is occupied?"
+  },
+  {
+    "page": 2,
+    "navigation_key": "agenda",
+    "title": "Agenda",
+    "kind": "Agenda",
+    "path_mode": "read_aloud",
+    "say": "For that supplier, the first piece of evidence I’d want is a real example. What’s one decision they’d make differently if we sent them that alert?\n\nIf they say, “We’d use it to plan next month’s maintenance,” I’d ask why they need a live feed to do that. The answer might save us a lot of work.\n\nBy the end of today, you might find yourself comfortable sharing a close-up of a gear and still hesitating over a single number. A lot depends on what the person getting it can do next."
+  },
+  {
+    "page": 3,
+    "navigation_key": "SLD-L02-01",
+    "title": "From action boundaries to data boundaries",
+    "kind": "Slide 1 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "Let’s put those pieces together. Say our system can recommend a second inspection, but only a person can reject the part.\n\nThe cost of a mistake helps us choose a consequence lane, from low to critical. The GTL route tells us which review comes next. We’ve put the stop just before rejection.\n\nNow imagine the software sends a photo to the supplier the moment it spots a scratch. The inspector takes a look and says, “That part’s fine.” The human review worked. It came too late to stop the transfer."
+  },
+  {
+    "page": 4,
+    "navigation_key": "SLD-L02-01-p02",
+    "title": "Draw the data boundary.",
+    "kind": "Slide 1 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Even if we take that connection out, there’s a way the picture could still leave the plant.\n\nThe computer beside the camera does all the processing. Then a support engineer calls and says, “Can you share your screen so I can see the problem?”\n\nThe file is still on that computer. Somebody across the country can now see the worker in it.\n\nI’d ask whether the support session gets recorded. A ten-minute call could leave behind a second copy that lasts for months. That’s why I’d ask what the engineer needs to see before I share my screen."
+  },
+  {
+    "page": 5,
+    "navigation_key": "SLD-L02-02",
+    "title": "A new worked inspection example",
+    "kind": "Slide 2 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "Two people walk into your office asking for the same camera feed.\n\nThe quality inspector says, “I need to see whether that mark reaches the edge of the gear.” The shift lead says, “I need to know whether somebody’s in the zone.”\n\nI’d give those requests very different answers. The inspector might need a lot of detail in one tiny area. The shift lead might need an answer in a fraction of a second, with no picture at all.\n\nOnce I know what each person has to decide, I can start taking things out."
+  },
+  {
+    "page": 6,
+    "navigation_key": "SLD-L02-02-p02",
+    "title": "Continue your company use case.",
+    "kind": "Slide 2 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Think about how your team described the job in Lesson One. You can keep the details to yourself.\n\nIf the reason was “improve quality,” I’m still stuck. If it was “decide whether to send this part for a second inspection,” now I can work with that.\n\nI can take something away, like the technician’s name, and ask whether the inspector’s decision changes. If it doesn’t, that’s a good candidate to leave out. The interesting part comes when two details that seem harmless on their own tell us something new together."
+  },
+  {
+    "page": 7,
+    "navigation_key": "SLD-L02-03",
+    "title": "Five streams, several forms of information",
+    "kind": "Slide 3 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Imagine the camera’s been off all morning. Could you still draw a rough map of where people walk through the plant?\n\nLooking at the positions recorded by the scanner, you might see two paths coming together and a stretch of floor everybody avoids. You could sketch the layout without seeing a single face.\n\nNow suppose someone took a photo at the door at nine. If we can match one person in that photo to a path, we might be able to follow their whole morning."
+  },
+  {
+    "page": 8,
+    "navigation_key": "SLD-L02-03-p02",
+    "title": "A waveform. A note. A defect image.",
+    "kind": "Slide 3 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "These three can tell a pretty convincing story. A gear comes out with a scratch. The note says somebody repaired the machine that morning. The vibration trace changes just before the inspection.\n\nIt’s tempting to blame the repair. First I’d check when this particular gear went through the machine. What if we made it at six, repaired the machine at eight and found the scratch at ten?\n\nNow the timing alone could rule out the repair. That’s a detail I’d keep even if I left out the technician’s name."
+  },
+  {
+    "page": 9,
+    "navigation_key": "SLD-L02-03-p03",
+    "title": "What counts as telemetry?",
+    "kind": "Slide 3 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "There’s a reason I’d want the status alongside the measurement. When the vibration trace goes quiet, did the motor stop, or did the sensor stop reporting?\n\nIf both situations look the same in our report, a year of readings might still leave us guessing. A small signal telling us whether the sensor was online could be more useful.\n\nOne answer sends the maintenance team to the motor. The other sends them to the sensor. Sometimes I’d ask for one more field and give up almost all the history in exchange."
+  },
+  {
+    "page": 10,
+    "navigation_key": "SLD-L02-04",
+    "title": "Follow all five data layers",
+    "kind": "Slide 4 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Take that count. Three people walk into the zone, and the system reports three. If we only need to know whether anyone’s there, what would we lose by saying “occupied”?\n\nThe person getting the message can no longer tell whether it was one person or three. For this job, I’m happy to lose that detail.\n\nThere’s a catch. I could send that one word a thousand times and still have every original frame sitting on disk. To find out what we’ve really kept, we have to look beyond the message."
+  },
+  {
+    "page": 11,
+    "navigation_key": "SLD-L02-04-p02",
+    "title": "The record keeps growing.",
+    "kind": "Slide 4 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "Suppose a worker asks us, “Can you still tell when I was near that machine?”\n\nSomebody checks the camera and says, “We erased the video yesterday.” I’d be careful about what we promise here.\n\nAn alert might put someone in Zone B at ten past two. The roster might show just one person assigned there. That gives us a pretty good guess, unless somebody swapped shifts.\n\nAnd if a supervisor’s name appears in the access log, that tells us who opened the alert. We still don’t know for sure who was standing there."
+  },
+  {
+    "page": 12,
+    "navigation_key": "SLD-L02-04-p03",
+    "title": "A count can still reveal the line.",
+    "kind": "Slide 4 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "Imagine we saved a week of occupancy counts. Every afternoon, the count at one station drops to zero at about the same time.\n\nA supplier might decide that’s a good time to schedule maintenance. How sure are we the station’s actually free? A scheduled break, a change in the work or a gap in the readings could look similar.\n\nSomeone could make a real scheduling decision based on a bad guess. If the job only needs the current occupancy, I’d want a good reason to give that supplier a week of history."
+  },
+  {
+    "page": 13,
+    "navigation_key": "SLD-L02-05",
+    "title": "Choose a boundary for the stated purpose",
+    "kind": "Slide 5 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Before we get into all those checks, I’d ask the remote team one question. “What would happen if you got the answer tomorrow?”\n\nIf tomorrow works, a daily total might do. If they need it in seconds, I’d want to know what action they can take from there that somebody at the plant can’t.\n\nThat answer helps us decide whether a remote service is worth considering at all. I’d keep the raw footage local and give the proposed message its own row in the worksheet. Sometimes the request itself is the problem."
+  },
+  {
+    "page": 14,
+    "navigation_key": "SLD-L02-05-p02",
+    "title": "Additional review. Or a hard stop.",
+    "kind": "Slide 5 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "I use a simple test to tell those two apart. Can I fix the request by changing what the person gets?\n\nAn engineer needs a fault description, and the note includes a technician’s phone number. I can remove the number, check the remaining details and limit access to the engineer.\n\nNow a manager asks to rank workers by how often their names appear in those notes. Taking out phone numbers won’t fix that request. In our example, the ranking itself falls outside the agreed purpose. I’d stop it there."
+  },
+  {
+    "page": 15,
+    "navigation_key": "SLD-L02-05-p03",
+    "title": "Category and location each need a decision.",
+    "kind": "Slide 5 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "Here’s what I’d miss if I stopped at the category. Two teams write “restricted” on their forms. One lets a plant engineer read a note at a workstation. The other lets a supplier download it to a laptop.\n\nIf that laptop goes missing, only the second team has an extra copy to account for.\n\nI like to read the first team’s decision back as a sentence. “The engineer can view the fault description at the local workstation.” Now we can challenge one word. Does “view” also let them download it? That’s a question worth putting in the record."
+  },
+  {
+    "page": 16,
+    "navigation_key": "SLD-L02-06",
+    "title": "Carry the record into the telemetry matrix",
+    "kind": "Slide 6 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "When you open that matrix, you’ll see sixteen fields. I find it easier to think of them in four groups of four.\n\nStart with the gear. We’re looking at a scratch, in a photo, taken on the production line, to decide whether the part needs another inspection.\n\nEven a close-up could reveal the design. We cut it from the original photo and process it locally. For now, it stays at the plant.\n\nWe still need to decide how long to keep it, who gets access, how to delete every copy and which category fits.\n\nThat leaves a safeguard, a use we’d rule out, a question for the vendor and someone to own it."
+  },
+  {
+    "page": 17,
+    "navigation_key": "SLD-L02-06-p02",
+    "title": "Carry the evidence forward.",
+    "kind": "Slide 6 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Imagine you’ve filled in every box, and the person who’s supposed to review the map is away until Monday. I’d write down both facts. The map is complete. The review is pending.\n\nNow the supplier asks for a copy of every inspection photo. Our earlier decision says a person has to review a defect before we reject a part. Does that give the supplier access?\n\nWe haven’t established that yet. I’d ask the account owner to compare the agreement with the actual permissions. Meanwhile, those pictures are piling up, and the team wants an answer today."
+  },
+  {
+    "page": 18,
+    "navigation_key": "SLD-L02-07",
+    "title": "The convenient shortcut",
+    "kind": "Slide 7 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "I can see why someone would want to send the whole bundle. It’s the end of a shift, the line’s been down twice, and nobody knows which file has the answer.\n\nI’d start with something we can check right here. Did both stops produce the same fault code? Two lines in the log might settle that.\n\nSuppose the codes match. Now I’d look for a maintenance entry between the two stops. Did the fault come back after somebody tried to fix it?\n\nWe’ve already narrowed the investigation, and every frame of video is still at the plant."
+  },
+  {
+    "page": 19,
+    "navigation_key": "SLD-L02-07-p02",
+    "title": "Capacity does not establish permission.",
+    "kind": "Slide 7 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Suppose an upgrade lets us put a year of maintenance records into the tool in one go. Yesterday we could fit a single page.\n\nWhat changed in our agreement with the people named in that log? As far as we know, nothing.\n\nThere’s another way this can fool us. I come back tomorrow, ask the tool about the first entry, and it can’t answer. Does that mean the file’s gone?\n\nIt could still be sitting in my upload history. I’d check there before promising anyone we’d deleted it."
+  },
+  {
+    "page": 20,
+    "navigation_key": "SLD-L02-08",
+    "title": "Send the minimum that supports the task",
+    "kind": "Slide 8 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Imagine one worker walking into Zone B. The camera counts one person. The scanner picks up that same person. Add those numbers together and suddenly we have two workers.\n\nIf the shift lead only needs to know whether anyone’s in Zone B, we could compare the signals at the plant and report “occupied” once.\n\nNow suppose the supervisor wants to know how many people are still in the zone. The light on the panel could stay on as ten people leave and one stays behind. For a head count we’d need a different answer."
+  },
+  {
+    "page": 21,
+    "navigation_key": "SLD-L02-08-p02",
+    "title": "Minimize the signal and the note.",
+    "kind": "Slide 8 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "Listen for the detail you’d want to keep in this maintenance note. “The motor started shaking again after the night shift changed the bearing.”\n\nI can leave out which shift did the work. I’d keep the fact that the shaking came back after a repair.\n\nNow suppose I give the engineer a daily average. A short spike right after the repair could disappear into that number.\n\nA comparison of the few minutes before and after the repair might tell the engineer much more. We could work that out right beside the machine."
+  },
+  {
+    "page": 22,
+    "navigation_key": "SLD-L02-08-p03",
+    "title": "Crop the image. Assess what remains.",
+    "kind": "Slide 8 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "For a scratch on a gear, I’d keep something that tells us how big the mark is.\n\nImagine two inspectors looking at the same close-up. One thinks the mark is tiny. The other thinks it runs across half the gear. I cropped out the one thing that would settle the argument.\n\nA small measurement scale beside the mark could give them both the answer.\n\nBefore sending it, I’d open the file details. The batch number could still be there, even though we cut it out of the picture."
+  },
+  {
+    "page": 23,
+    "navigation_key": "SLD-L02-09",
+    "title": "Build the boundary into the workflow",
+    "kind": "Slide 9 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "Let’s follow that picture on a bad day. The connection drops halfway through an upload. Where does the picture wait while the application tries again?\n\nIt might sit in a queue on the inspector’s computer. A successful transfer might clear it in a second. A failed one could leave it there all weekend.\n\nOn Monday, somebody from support opens the stuck job to see what went wrong. Now we’ve found a possible extra copy and another person who might see it. We’d have missed both if we’d only tested a successful upload."
+  },
+  {
+    "page": 24,
+    "navigation_key": "SLD-L02-09-p02",
+    "title": "Every stage has an owner.",
+    "kind": "Slide 9 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "I’d crop the picture before it ever gets into that queue. If a support account can still pull up the original, I’d block the export.\n\nHere’s how I’d check. The quality lead picks out the details a technician needs to see. The system owner opens a stuck job with a test account and tries to download the picture.\n\nThen the quality lead compares what came through with what they intended to share. If Meridian switches support providers, I’d run that test again before the new team gets access."
+  },
+  {
+    "page": 25,
+    "navigation_key": "SLD-L02-10",
+    "title": "An upload button is only one exit",
+    "kind": "Slide 10 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "An inspector sends a perfectly cropped picture, gets a strange result and clicks “Report a problem.”\n\nWhat would you expect to go in that report? Maybe the last error message. Now imagine the application takes a screenshot of the entire desktop.\n\nThe original picture is still open behind the cropped one. A worker we spent all that time cutting out could be right there in the screenshot.\n\nWe could test this with a harmless sample. I’d open the report before it goes anywhere and look at every attachment."
+  },
+  {
+    "page": 26,
+    "navigation_key": "SLD-L02-10-p02",
+    "title": "Follow the secondary exits.",
+    "kind": "Slide 10 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Say we’ve just spent a week checking the backup system. We finally confirm that every backup we tested stayed at the plant.\n\nThis morning, an update adds a setting that sends diagnostic reports to the provider. Our backup finding may still hold. It tells us very little about that new setting.\n\nI’d leave it off while we get a sample report, check the destination and find out who can receive it. If that connection also lets support change a machine setting, we’ve got a reason to reopen the decision from Lesson One."
+  },
+  {
+    "page": 27,
+    "navigation_key": "SLD-L02-11",
+    "title": "Make the approved route usable",
+    "kind": "Slide 11 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "It’s five minutes before the end of the shift. The inspector has two files called “inspection.” One has a number on the end. Which one did we crop?\n\nI’d hate to have that decision come down to somebody remembering which file they saved last.\n\nInstead, I’d put a preview of exactly what the recipient will see right beside the destination. If a worker is still visible, the inspector keeps the file here and calls the quality lead.\n\nThen I’d watch somebody try it once. Where they hesitate tells me what to fix."
+  },
+  {
+    "page": 28,
+    "navigation_key": "SLD-L02-11-p02",
+    "title": "Make the reviewed route practical.",
+    "kind": "Slide 11 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "The inspector needs to know what to do on the day the service goes down.\n\nAn hour into the outage, a supervisor needs a decision. A colleague offers to run the picture through a personal AI account. You can see how tempting that gets when the work is still due.\n\nIf the team already has permission to inspect the part locally, they can do that and record the finding here. If only a specialist can make the call, the part waits and the quality lead takes over. Either way, the picture stays at the plant."
+  },
+  {
+    "page": 29,
+    "navigation_key": "SLD-L02-12",
+    "title": "Specify controls, then request proof",
+    "kind": "Slide 12 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Let me show you why that last question is harder to answer than it sounds.\n\nImagine a supplier has permission to view an image for ten minutes. During those ten minutes, they download it. What exactly expires at minute eleven?\n\nThe link might stop working. The supplier could still open the file on their laptop every morning for the next year.\n\nWe could try the download ourselves with a test account. If it works, we’ve just found another copy to track. How would we know when it’s gone?"
+  },
+  {
+    "page": 30,
+    "navigation_key": "SLD-L02-12-p02",
+    "title": "Ask for proof that the rule operates.",
+    "kind": "Slide 12 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "I’d give the system owner a sample picture we can recognize later and ask them to follow it through that download.\n\nLet’s say there’s a copy in the inspection service, one on the laptop and one attached to a support ticket.\n\nThe deadline passes. I sign in, and the picture’s gone. Good news, until I remember that my own permission expired yesterday.\n\nWe need someone who can check all three places. I’d ask them to match the deletion records to our sample and show us what’s left in each location."
+  },
+  {
+    "page": 31,
+    "navigation_key": "SLD-L02-12-p03",
+    "title": "Storage and support still need controls.",
+    "kind": "Slide 12 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "Let’s reopen that support ticket six months later and see who can read it.\n\nThe original technician has left the company. Imagine their replacement can still see a picture of our production line. The supplier could have kept every promise it made about model training.\n\nI’d want to know what let the new technician open that picture. Was it an assignment to our case, or can anyone on the support team see it?\n\nThe answer could change which pictures I’d even consider sending to that service in the first place."
+  },
+  {
+    "page": 32,
+    "navigation_key": "SLD-L02-13",
+    "title": "Worked matrix entry: a defect image",
+    "kind": "Slide 13 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Let’s go back to the scratch on the gear. I could ask two very different questions about it.\n\nFirst, does it reach the edge of the gear? I need a picture wide enough to show the mark and the edge together. I can probably leave off the batch number.\n\nSecond, are we seeing this across the whole batch? Now I need a way to group the pictures.\n\nSuppose the team at the plant does the grouping. The specialist might only need one sentence. “Seven out of ten parts have the same mark.”"
+  },
+  {
+    "page": 33,
+    "navigation_key": "SLD-L02-13-p02",
+    "title": "A proposed route reaches a gate.",
+    "kind": "Slide 13 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "Suppose we do need a specialist to look at one of the pictures. The vendor sends us two links. One opens our inspection account. The other takes us to a support form with a place to attach a file.\n\nBoth pages have the same logo. Would you expect the same people to see the picture either way?\n\nI wouldn’t count on it. I’d ask where each link actually sends the image and who processes it there. Until we can name the right destination, I’d keep the image here."
+  },
+  {
+    "page": 34,
+    "navigation_key": "SLD-L02-13-p03",
+    "title": "Evidence and an owner unlock the decision.",
+    "kind": "Slide 13 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "Now imagine I get a screenshot from the vendor. It shows the download button is disabled for inspectors. That’s useful. What happens when somebody signs in as a support technician?\n\nI’d ask the vendor to try downloading a sample with both accounts. If support can save a copy, I’d want to follow that copy through to deletion.\n\nWe might settle the question about inspectors today and still be waiting on support next week. Someone at Meridian needs to own that follow-up. Otherwise, a very convincing screenshot could be the last thing anyone checks."
+  },
+  {
+    "page": 35,
+    "navigation_key": "SLD-L02-14",
+    "title": "Bring the decision together",
+    "kind": "Slide 14 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "I’m going to keep the same picture, the same service and the same people. All I’ll change is what happens when the answer comes back.\n\nIn one version, an inspector gets a suggestion to take a second look. In the other, the line automatically rejects every part in the batch.\n\nWould you carry the first review over to the second version?\n\nI’d reopen it. One bad call could now cost us a whole batch before anyone sees the picture. That takes us right back to who has the authority to reject a part."
+  },
+  {
+    "page": 36,
+    "navigation_key": "SLD-L02-14-p02",
+    "title": "Record the proposed boundary.",
+    "kind": "Slide 14 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Put yourself in the engineer’s seat for a minute. You open the worksheet tomorrow and it says “controlled cloud.” Would you switch on the connection?\n\nI’d want one more sentence. “Keep the picture here until the reviewer confirms where it goes, who can open it and how we’ll know each copy is gone.”\n\nNow I can sketch the connection and leave it switched off. And when the reviewer comes back, I know exactly what we still have to settle. Let’s see how that works across a whole factory."
+  },
+  {
+    "page": 37,
+    "navigation_key": "SLD-L02-15",
+    "title": "What Leaves the Factory?",
+    "kind": "Slide 15 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "I’ll take vibration. My first guess is that a short list of motors would be enough. Put the ones with the biggest changes at the top.\n\nThat sounds useful if I’m deciding where to send a technician this morning. Once the technician gets there, though, they might need the original readings to figure out what went wrong.\n\nSo I’d write two words next to my prediction. “For dispatch.” That tells us exactly what the list is good for. Let’s try the same idea with a warning from a camera."
+  },
+  {
+    "page": 38,
+    "navigation_key": "SLD-L02-15-p02",
+    "title": "Watch what stays, leaves, and persists.",
+    "kind": "Slide 15 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Picture a worker stepping into view of the production camera in Zone B at nine in the morning and walking back out a minute later.\n\nBy nine ten, the warning has done its job. If I came back at the end of the day, could I still work out when that person was there?\n\nI’ll be looking for two things that might tell me. One is the original picture. The other is a record of when the warning went out. Let’s go inside Meridian and see what might survive that one minute."
+  },
+  {
+    "page": 39,
+    "navigation_key": "VDM-L02-S01",
+    "title": "What Leaves the Factory?",
+    "kind": "demo",
+    "purpose": "Identify the selected stream, its purpose and the context attached to its captured record.",
+    "say": "Start with the purpose shown for the selected stream. The captured input tells us what the system receives, while the context tells us how that record is located or interpreted. Keep those separate in your inventory. A task can justify some information without justifying every detail that happens to be captured with it. At this stage, we are identifying the record and the task. We have not yet settled which representation should move or where it should be processed.",
+    "ask": "Which part of this captured record is necessary for the stated task?",
+    "do": [
+      "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
+      "Read the actual highlighted stream and its purpose before using a stream-specific branch.",
+      "Do not describe an unchanged camera default after selecting another stream."
+    ],
+    "after_response": "Use that need as the test for the smaller representation. We want to preserve what supports the task and examine the details that travel alongside it.",
+    "connect": "Now compare the original record with a smaller representation and inspect what each can reveal.",
+    "deeper": "Purpose, capture and processing are separate parts of the record. A capture location does not by itself determine the processing destination. Context can also matter independently of the raw content, so preserve it in the exposure assessment even when it is displayed beside the input rather than inside it.",
+    "artifact_fields": [
+      "data_item",
+      "modality",
+      "business_purpose",
+      "capture_location",
+      "sensitivity_and_inference"
+    ],
+    "source_refs": [
+      "S1 Page 47 Interactive text and states",
+      "S2 Record 14: ART-L02-01",
+      "S2 Record 35",
+      "S2 Record 39"
+    ],
+    "cautions": [
+      "The documented initial camera view applies to a fresh session; inspect the actual selection."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Production camera selected",
+        "say": "The task here is occupancy awareness near the inspection cell. The captured record is continuous video, with camera, zone and time context. We need to decide which parts of that captured information the awareness task actually requires.",
+        "do": [
+          "Point to the displayed purpose and captured-input fields."
+        ]
+      },
+      {
+        "condition": "LiDAR zones selected",
+        "say": "Here the task is to recognize occupancy in a defined clearance zone. The captured input is a spatial point cloud, with sensor position, zone and time context. Keep that raw geometry distinct from the zone event we may derive from it.",
+        "do": []
+      },
+      {
+        "condition": "Vibration telemetry selected",
+        "say": "This stream supports maintenance review of changes in spindle condition. The waveform comes with spindle identity, time and operating mode. Those details help interpret the measurement, and they also belong in the exposure assessment.",
+        "do": []
+      },
+      {
+        "condition": "Maintenance notes selected",
+        "say": "The task is to identify relevant fault categories. The full work-order note may contain more than the fault itself, and its machine, shift and work-order context travels with it. We will examine which details a useful summary needs to retain.",
+        "do": []
+      },
+      {
+        "condition": "Defect images selected",
+        "say": "The task is to assess a component surface for a possible defect. The original image arrives with batch, line and time context. We will separate the image region needed for inspection from the surrounding information and metadata.",
+        "do": []
+      },
+      {
+        "condition": "Selected stream or visible fields cannot be established",
+        "say": "We cannot establish the selected example from this view. I will use the stated case description for the comparison and keep any interface behavior unverified.",
+        "do": [
+          "Pause the interaction; use the matching documented stream description without claiming a live state change."
+        ]
+      }
+    ]
+  },
+  {
+    "page": 40,
+    "navigation_key": "VDM-L02-S02",
+    "title": "What can this stream reveal?",
+    "kind": "demo",
+    "purpose": "Compare direct information and possible inference across raw and minimized representations.",
+    "say": "The two representations answer different exposure questions. First, look at what is directly available in the record. Then consider what a recipient might infer from its timing, context or repeated observations. A smaller record may remove detail while preserving patterns that still matter. We need both parts of that assessment. Changing the representation also means reconsidering the route, because the previous classification was attached to the record we were assessing at that point.",
+    "ask": "What exposure remains in the smaller representation that we still need to account for?",
+    "do": [
+      "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
+      "Inspect the selected stream and whether Raw record or Minimum data is active.",
+      "Use the matching branch, then switch representations if that is the intended comparison.",
+      "Check the actual displayed readouts; do not narrate a change that has not appeared."
+    ],
+    "after_response": "Keep that remaining exposure in the record. Then ask whether it is necessary for the purpose and what controls would constrain its use.",
+    "connect": "We can now classify the selected representation and examine its proposed route.",
+    "deeper": "An inventory that only records the original input misses information produced around it. The possible alert or finding is an output, and access or support activity can create logs. The source of the information, the transformation applied to it and its role in the workflow help us decide which record we are assessing. No representation is automatically permitted because it is smaller.",
+    "artifact_fields": [
+      "data_item",
+      "raw_or_derived",
+      "sensitivity_and_inference",
+      "business_purpose"
+    ],
+    "source_refs": [
+      "S1 Page 48 Interactive text and states",
+      "S2 Record 33",
+      "S2 Record 35",
+      "S2 Record 36"
+    ],
+    "cautions": [
+      "Representation changes are documented to reopen routing; the current runtime has not been verified."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Production camera / Raw record",
+        "say": "The full frame directly exposes faces, equipment, paths and layout. Repeated footage may also reveal routines or shift patterns. An occupancy alert and access or support logs are additional records to consider.",
+        "do": []
+      },
+      {
+        "condition": "Production camera / Minimum data",
+        "say": "The zone event retains presence in a defined zone and time interval. It removes the full frame from this representation, while repeated events may still reveal when a shift or workstation is active.",
+        "do": []
+      },
+      {
+        "condition": "LiDAR zones / Raw record",
+        "say": "The point cloud provides distances, movement paths and cell geometry. Repeated scans may reconstruct layout and recurring routes. A later zone alert is a separate output with its own handling questions.",
+        "do": []
+      },
+      {
+        "condition": "LiDAR zones / Minimum data",
+        "say": "The zone-entry event records entry into a named zone. Its timing may still reveal traffic density or operating hours, so those patterns remain part of our assessment.",
+        "do": []
+      },
+      {
+        "condition": "Vibration telemetry / Raw record",
+        "say": "The waveform provides a vibration trace across a machine cycle. Frequency and timing patterns may also disclose operating speeds or process behavior beyond the immediate maintenance question.",
+        "do": []
+      },
+      {
+        "condition": "Vibration telemetry / Minimum data",
+        "say": "The health feature summarizes a change in equipment condition. A trend across those features may still reveal downtime or a production-load change, even though the full waveform is absent from this representation.",
+        "do": []
+      },
+      {
+        "condition": "Maintenance notes / Raw record",
+        "say": "The full note includes names, supplier details and circumstances around the failure. An unusual fault or part reference may also identify a supplier or person. Review the narrative and its context together.",
+        "do": []
+      },
+      {
+        "condition": "Maintenance notes / Minimum data",
+        "say": "The redacted summary keeps the fault category and maintenance action. An unusual combination of fault and shift may still identify the work order. We need to inspect what the redaction actually leaves behind.",
+        "do": []
+      },
+      {
+        "condition": "Defect images / Raw record",
+        "say": "The original image links product and quality information to a production run. A sequence of images may expose design, throughput or defect patterns beyond a single inspection task.",
+        "do": []
+      },
+      {
+        "condition": "Defect images / Minimum data",
+        "say": "The crop focuses on the surface needed for inspection. A distinctive region or a linked batch reference may still identify the product, so the crop and its remaining metadata need a combined assessment.",
+        "do": []
+      },
+      {
+        "condition": "Expected representation or readout does not appear",
+        "say": "The interface has not shown the comparison we intended. The case still gives us a clear question: which information is removed, which remains, and what might still be inferred?",
+        "do": [
+          "Pause the interaction and use the documented comparison for the selected stream. Record the mismatch for later verification."
+        ]
+      }
+    ]
+  },
+  {
+    "page": 41,
+    "navigation_key": "VDM-L02-S03",
+    "title": "Where should each stream go?",
+    "kind": "demo",
+    "purpose": "Classify the actual selected representation without treating a UI choice as permission.",
+    "say": "Choose the record before choosing the route. A camera frame and a zone event come from the same system, but they carry different information. The boundary belongs to this representation, for this purpose, with this recipient. Changing the record means reopening the decision. In this demo, selecting a cloud option is a proposal. We still have to establish whether that transfer is permitted and what evidence supports it.",
+    "ask": "If we replace the full frame with a zone event, what changes in the decision, and what still needs verification?",
+    "do": [
+      "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
+      "Inspect the actual stream, representation and route. Establish Production camera / Raw record for the main comparison and state the selected route.",
+      "Ask the question before changing the representation.",
+      "Select Controlled cloud for the raw camera comparison and inspect the displayed case-rule warning. Explain the specific prohibited transfer without asserting automatic enforcement.",
+      "Change to Minimum data and inspect the routing state. If demonstrating a cloud candidate, retain the transfer hold and evidence conditions.",
+      "If expected state is absent, use the fallback branch and record the mismatch."
+    ],
+    "after_response": "The representation has its own exposure and purpose assessment. A smaller record can change the proposal, while the recipient, permitted use and operating controls still need evidence.",
+    "connect": "Keep the representation, proposed route and unresolved evidence together. Now we will examine what records could persist over time.",
+    "deeper": "The decision concerns a particular representation and use. The camera restriction in this case covers continuous raw worker-facing footage sent to a general external service for the stated purpose. It does not establish a universal camera or cloud rule. A warning communicates that restriction; verifying that the application preserves the block across later views is a separate behavior check.",
+    "artifact_fields": [
+      "data_item",
+      "raw_or_derived",
+      "boundary_category",
+      "processing_location",
+      "transfer_path",
+      "required_controls"
+    ],
+    "source_refs": [
+      "S1 Page 49 Interactive text and states",
+      "S1 Pages 48 and 51",
+      "S2 Record 34",
+      "S2 Record 39",
+      "S2 Record 40",
+      "S5 C01"
+    ],
+    "cautions": [
+      "Raw camera + Controlled cloud is documented to add a warning. A stop marker is documented for the Prohibited selection; automatic blocked-state propagation remains unverified."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Production camera / Raw record / Edge-only",
+        "say": "The raw representation remains local in this example. Local access, storage and support controls still need verification. Any later outbound signal requires a separate decision.",
+        "do": []
+      },
+      {
+        "condition": "Production camera / Raw record / Controlled cloud",
+        "say": "This case prohibits sending continuous raw worker-facing footage to a general external service for the stated purpose. Selecting a cloud card does not authorize that transfer. We must preserve the prohibition when interpreting the later record.",
+        "do": [
+          "Inspect the warning actually shown. Do not claim that the application has automatically changed its effective category or enforced a block unless observed."
+        ]
+      },
+      {
+        "condition": "Any stream / Unclassified or Undecided after a representation change",
+        "say": "The record has changed, and this view requires a new classification. The earlier category does not automatically settle the new representation's purpose, exposure or route.",
+        "do": []
+      },
+      {
+        "condition": "Any stream / Edge-only, excluding a conflicting case-specific state",
+        "say": "This representation stays inside the stated local boundary. We still need to verify local controls and any secondary path that could expose it. A different outbound signal requires its own assessment.",
+        "do": []
+      },
+      {
+        "condition": "Controlled-cloud candidate without a case-specific prohibition",
+        "say": "This is a proposed remote path with transfer held. The named purpose, destination and controls need verification before the route can be defended. The selected category does not supply that evidence.",
+        "do": []
+      },
+      {
+        "condition": "Any stream / Restricted",
+        "say": "Additional review is required before this use or movement. The location and recipient still need to be defined, together with the restrictions that make the proposal meaningful.",
+        "do": []
+      },
+      {
+        "condition": "Any stream / Prohibited",
+        "say": "The specified use or movement is blocked for this purpose. Keep that scope explicit so the record states exactly what the workflow may not do.",
+        "do": []
+      },
+      {
+        "condition": "Expected warning, route reset or gate is absent or contradictory",
+        "say": "The interface has not demonstrated the expected decision state. The course case still defines the restriction, so we will use that rule for our reasoning and leave this interface behavior unverified.",
+        "do": [
+          "Pause the state-dependent narration. Record the mismatch for the existing r004 check; continue from the documented case without claiming a working block."
+        ]
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "navigation_key": "VDM-L02-S04",
+    "title": "How many records could persist?",
+    "kind": "demo",
+    "purpose": "Explain modeled accumulation while keeping retention assumptions distinct from evidence.",
+    "say": "This display uses a simple planning assumption: one sample record per hour in each store. That gives us twenty-four records in a day and one hundred sixty-eight in seven days. The point is to see how a longer history changes what can persist and what patterns might be available. These are hypothetical record counts, not a camera frame rate, storage estimate or approved retention period. We still need to identify the actual copies, their access rules and the evidence that governs their removal.",
+    "ask": "Which additional copy would you need to account for before defending this retention proposal?",
+    "do": [
+      "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
+      "Read the actual selected stream, representation, route and modeled window.",
+      "Move the slider to one and seven days only if demonstrating those values; narrate the matching count after it is visible.",
+      "Use the route branch for the selected boundary and the stream branch for its prohibited reuse.",
+      "Treat existing per-stream windows as planning assumptions, not recommendations."
+    ],
+    "after_response": "Account for that copy explicitly. A duration attached to the primary record leaves an evidence gap if relevant logs, support copies or backups follow a different or unknown rule.",
+    "connect": "Now we will review how these choices appear together in the matrix.",
+    "deeper": "The calculation concerns one modeled store. It does not establish how many stores exist or how a real sensor samples. If the proposed workflow is prohibited, existing records may still need investigation and control; blocking a future path does not establish that every earlier copy has disappeared. Keep the use decision and the existing-copy question visible together.",
+    "artifact_fields": [
+      "retention",
+      "access_roles",
+      "deletion_rule",
+      "prohibited_use",
+      "required_controls",
+      "vendor_question"
+    ],
+    "source_refs": [
+      "S1 Page 50 Interactive text and states",
+      "S2 Record 33",
+      "S2 Record 36",
+      "S2 Record 40"
+    ],
+    "cautions": [
+      "The demo model is 24 hypothetical records per store per day. Real sampling, volume, duration justification and deletion are unverified."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Raw worker-facing camera video proposed for a general external service for this case purpose, including an inconsistent Controlled cloud label",
+        "say": "The case prohibits this raw worker-facing transfer for the stated purpose. A retention setting does not remove that prohibition. We can still examine existing copies and the hypothetical history they might hold while keeping the proposed transfer blocked in our reasoning.",
+        "do": [
+          "Apply this case-specific restriction before any generic route commentary. If the interface contradicts it, report the display behavior as unverified rather than calling the transfer permitted."
+        ]
+      },
+      {
+        "condition": "Modeled window visibly equals 1 day",
+        "say": "At one hypothetical record per hour, one day gives twenty-four records in this modeled store. We still need evidence for whether that window is appropriate.",
+        "do": []
+      },
+      {
+        "condition": "Modeled window visibly equals 2 days",
+        "say": "At one hypothetical record per hour, two days gives forty-eight records per store. This is a modeled count; the duration still needs a purpose and supporting evidence.",
+        "do": []
+      },
+      {
+        "condition": "Modeled window visibly equals 3 days",
+        "say": "At the same assumed rate, three days gives seventy-two records per store. That count describes the model; it does not justify retaining the records for three days.",
+        "do": []
+      },
+      {
+        "condition": "Modeled window visibly equals 7 days",
+        "say": "Seven days gives one hundred sixty-eight hypothetical records per store. A longer history can expose patterns that were less visible in a single record.",
+        "do": []
+      },
+      {
+        "condition": "Another modeled window is selected",
+        "say": "Use the same assumption for the selected window: twenty-four hypothetical records per store for each day. Changing the window changes the modeled history. It does not establish that the duration is appropriate for the task.",
+        "do": [
+          "Check that the displayed count equals 24 times the selected whole-day window before treating that readout as correct."
+        ]
+      },
+      {
+        "condition": "Edge-only route selected",
+        "say": "Here we need to account for local inputs, outputs, device logs and maintenance backups. Local processing still leaves access, diagnostics and deletion questions.",
+        "do": []
+      },
+      {
+        "condition": "Controlled-cloud candidate without a case-specific prohibition",
+        "say": "The proposed remote path raises questions about inputs, outputs, service logs, support copies and backups. Ask where those records reside, who can access them and what deletion evidence covers them.",
+        "do": []
+      },
+      {
+        "condition": "Restricted route selected",
+        "say": "The source records and existing support copies need an inventory. The next reviewer must define the applicable redaction, isolation or role restrictions before the proposed use proceeds.",
+        "do": []
+      },
+      {
+        "condition": "Prohibited route selected",
+        "say": "The proposed workflow is blocked. The displayed window only models what an existing store might hold. Existing copies and possible integrations, exports or support access still need separate checks.",
+        "do": []
+      },
+      {
+        "condition": "Unclassified or Undecided route selected",
+        "say": "The processing and copy locations remain unresolved. We need a location, permitted recipient and accountable owner before treating this as a defensible retention proposal.",
+        "do": []
+      },
+      {
+        "condition": "Production camera selected",
+        "say": "For this camera case, individual worker tracking is a prohibited reuse. Keep that restriction attached to the records even when the original task is occupancy awareness.",
+        "do": []
+      },
+      {
+        "condition": "LiDAR zones selected",
+        "say": "For this LiDAR case, reconstructing worker trajectories is a prohibited reuse. A zone event can still carry timing information that needs careful scope.",
+        "do": []
+      },
+      {
+        "condition": "Vibration telemetry selected",
+        "say": "For this vibration case, profiling production methods is a prohibited reuse. A health feature still needs limits on what recipients may infer or use it for.",
+        "do": []
+      },
+      {
+        "condition": "Maintenance notes selected",
+        "say": "For these maintenance notes, personnel performance assessment is a prohibited reuse. The fault-summary task does not grant a broader personnel purpose.",
+        "do": []
+      },
+      {
+        "condition": "Defect images selected",
+        "say": "For these defect images, product reuse outside the inspection purpose is prohibited. Keep the inspection purpose attached to the crop and relevant copies.",
+        "do": []
+      },
+      {
+        "condition": "Displayed count or state does not match the documented model",
+        "say": "The displayed state does not match the model we intended to inspect. We will use the stated assumption for the calculation and keep the interface result unverified.",
+        "do": [
+          "Do not read a conflicting count as correct. Record the discrepancy and continue with a clearly stated hypothetical example."
+        ]
+      }
+    ]
+  },
+  {
+    "page": 43,
+    "navigation_key": "VDM-L02-S05",
+    "title": "Review the telemetry triage matrix",
+    "kind": "demo",
+    "purpose": "Turn a selected demo row into reasoning for the full required artifact.",
+    "say": "This table brings the selected representation, category, modeled window and gate into one view. Read the actual row, including any edits we made. Then explain its decision, risk, safeguard and remaining evidence. The five-column display is a summary for this demonstration. Your full course matrix has sixteen required fields, including purpose, capture and processing locations, access roles, deletion, prohibited use, vendor questions and ownership. Use the demo to develop the reasoning, then complete or explicitly mark the remaining fields in the full artifact.",
+    "ask": "Which missing field would most affect your ability to defend this row?",
+    "do": [
+      "Use one main walkthrough. Read only branches matching the actual state; alternative streams are optional, not a required tour.",
+      "Select the row actually being discussed; check whether it says Worked example or Your edit.",
+      "Use an initial-example branch only when its representation and route match the displayed row.",
+      "Carry one unresolved decision into the slide 16 discussion."
+    ],
+    "after_response": "Keep that missing field connected to the decision it could change. A completed-looking summary should still show the evidence gaps that matter to the full record.",
+    "connect": "Let us compare the prohibited camera path with a smaller candidate whose evidence is still pending.",
+    "deeper": "The full artifact records the data item, modality, purpose, capture location, sensitivity and inference, representation, processing location, transfer path, retention, access roles, deletion rule, category, required controls, prohibited use, vendor question and owner. Its completion also requires a visible rationale, limitations and next evidence step. A coherent classroom row remains educational evidence rather than operational authorization.",
+    "artifact_fields": [
+      "data_item",
+      "modality",
+      "business_purpose",
+      "capture_location",
+      "sensitivity_and_inference",
+      "raw_or_derived",
+      "processing_location",
+      "transfer_path",
+      "retention",
+      "access_roles",
+      "deletion_rule",
+      "boundary_category",
+      "required_controls",
+      "prohibited_use",
+      "vendor_question",
+      "owner"
+    ],
+    "source_refs": [
+      "S1 Page 51 Interactive text and states",
+      "S2 Record 14: ART-L02-01",
+      "S2 Record 40",
+      "S3 Brochure pp. 13 and 15"
+    ],
+    "cautions": [
+      "Example reviewer roles are proposed; the table is not evidence of appointment, approval or verified controls."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Unedited Production camera example: Continuous video / Edge-only",
+        "say": "This example keeps the full frames local while local controls remain to be verified. The evidence question is whether exports, debug logs or support access can still expose those frames. The line safety lead is a proposed reviewer, not an established approval.",
+        "do": []
+      },
+      {
+        "condition": "Unedited LiDAR example: Zone entry event / Edge-only",
+        "say": "This example keeps a zone event local. The remaining risk includes what event timing can reveal, and the evidence question asks whether diagnostics or backups can reconstruct the point cloud. The proposed cell safety reviewer still needs the actual evidence.",
+        "do": []
+      },
+      {
+        "condition": "Unedited Vibration example: Health feature / Controlled cloud",
+        "say": "The health feature is a cloud candidate with transfer held. It may still reveal downtime or production-load changes. Ask which raw samples, features and diagnostics the proposed service would retain; the maintenance lead is the suggested reviewer.",
+        "do": []
+      },
+      {
+        "condition": "Unedited Maintenance example: Redacted fault summary / Restricted",
+        "say": "The redacted summary remains restricted and needs additional review. An unusual fault-and-shift combination may still identify a work order. Ask whether support staff or prompt logs could retrieve the original note; the maintenance supervisor is a proposed reviewer.",
+        "do": []
+      },
+      {
+        "condition": "Unedited Defect-image example: Cropped defect region / Controlled cloud",
+        "say": "The crop is a proposed cloud record with transfer held. A distinctive region or linked batch reference may still identify the product. Ask where crops and support copies reside, who can export them and how deletion is verified; the quality lead is a proposed reviewer.",
+        "do": []
+      },
+      {
+        "condition": "Edited row whose displayed state is coherent with the case",
+        "say": "We are reviewing our edited proposal. Use the representation, category and window shown in this row, then connect its remaining inference to the relevant safeguard and evidence question. The example defaults no longer settle this version of the decision.",
+        "do": []
+      },
+      {
+        "condition": "Raw-camera general-external proposal appears to lose the scenario prohibition in this view",
+        "say": "This summary does not preserve the restriction we identified. The course case still prohibits that raw worker-facing transfer for this purpose. We will keep the prohibition in our reasoning and treat the summary behavior as unresolved.",
+        "do": [
+          "Do not describe a contradictory matrix state as approval. Record the mismatch for the existing camera-state check."
+        ]
+      },
+      {
+        "condition": "The selected row or retained edit cannot be established",
+        "say": "We cannot establish which version of the row this view is showing. We will discuss the stated proposal and its evidence gap without treating the display as a verified record of our changes.",
+        "do": [
+          "Use the documented row only after clearly labeling it as the original worked example."
+        ]
+      }
+    ]
+  },
+  {
+    "page": 44,
+    "navigation_key": "SLD-L02-16",
+    "title": "Compare the routes, then test the claim",
+    "kind": "Slide 16 · 1/3",
+    "path_mode": "read_aloud",
+    "say": "Remember the worker who walked into Zone B at nine? If the system logged the warning, we might still be able to tell when someone walked in, even with every frame of video sitting inside the factory.\n\nNow imagine telling that worker we also want a supplier to watch the whole shift.\n\nThey might ask, “What can that supplier do for me from there that the person beside the machine can’t?”\n\nI’d have a hard time answering that. So how much of the problem goes away if we send just the alert?"
+  },
+  {
+    "page": 45,
+    "navigation_key": "SLD-L02-16-p02",
+    "title": "A smaller representation changes the path.",
+    "kind": "Slide 16 · 2/3",
+    "path_mode": "read_aloud",
+    "say": "Suppose two teams get exactly the same message every time Zone B changes between occupied and empty.\n\nThe first team updates a light on a panel. The second adds a row to a table. By Friday, the first team can tell me whether the light’s on. The second could estimate when the zone is usually empty and for how long.\n\nEven that estimate depends on every message arriving. That’s why I’d look at what the receiving team saves. A sample of the outgoing message would look identical in both cases."
+  },
+  {
+    "page": 46,
+    "navigation_key": "SLD-L02-16-p03",
+    "title": "Which evidence would permit the path?",
+    "kind": "Slide 16 · 3/3",
+    "path_mode": "read_aloud",
+    "say": "I’d ask to see what leaves the factory when something goes wrong.\n\nA routine alert might contain just a zone and a time. If a support ticket can still carry the original frame, I’d keep the transfer on hold.\n\nThe system owner could walk us through both paths with a sample. I’d want to see who gets a copy, what they can use it for and how we’ll verify that it’s deleted on time.\n\nNow it’s your turn to make the case for all five streams. Your thirty minutes begin on the next screen."
+  },
+  {
+    "page": 47,
+    "navigation_key": "SLD-L02-17",
+    "title": "Propose and defend the minimum data path",
+    "kind": "activity",
+    "purpose": "Launch the group decision with clear outputs and a reason to examine the examples.",
+    "say": "Your group will classify Meridian's five streams, defend one provisional route, prohibit one unnecessary transfer and identify the evidence still needed. Use the examples we have seen as proposals to examine. Keep a classification if you can justify it, or challenge an assumption and explain how that changes the decision. Record the information and purpose together, so the group can defend the boundary it proposes.",
+    "ask": null,
+    "do": [
+      "Use the existing 30-minute activity clock; the scenario and roles belong to its first three minutes.",
+      "Keep the five stated streams and the existing task; do not add a new case or assignment requirement.",
+      "Advance to the roles page as part of setup."
+    ],
+    "after_response": null,
+    "connect": "Assign the four review roles so each part of the decision receives attention.",
+    "deeper": "A defensible answer makes its assumptions visible. Groups do not need to invent a different route merely to be original. They need to explain why their proposal fits the purpose, which exposures matter and what evidence would change their judgement. The exercise rehearses the reasoning that the full artifact will record.",
+    "artifact_fields": [
+      "data_item",
+      "business_purpose",
+      "boundary_category",
+      "transfer_path",
+      "prohibited_use",
+      "vendor_question"
+    ],
+    "source_refs": [
+      "S1 Page 55",
+      "S2 Record 40",
+      "S2 Record 21: ACTIVITY_L02"
+    ],
+    "cautions": []
+  },
+  {
+    "page": 48,
+    "navigation_key": "SLD-L02-17-p02",
+    "title": "Assign the four review roles.",
+    "kind": "activity",
+    "purpose": "Give each review role a distinct contribution to one shared decision.",
+    "say": "The decision lead keeps the group focused on the boundary it must propose. The risk checker traces the possible consequence and uncertainty. The safeguard checker asks whether the control addresses that risk. The evidence reporter records the support, gaps and final explanation. These roles should improve the same decision. When you disagree, identify the missing fact or assumption behind the disagreement and keep it visible in the record.",
+    "ask": null,
+    "do": [
+      "Let groups assign roles within the existing scenario-and-roles round.",
+      "Confirm each group knows who will record and present.",
+      "Move to the activity schedule when setup is complete; do not restart the clock."
+    ],
+    "after_response": null,
+    "connect": "Keep those roles active as you work through the six rounds.",
+    "deeper": "A useful disagreement can reveal that two people are assessing different representations, recipients or purposes. Establish those facts before debating the category. If the case does not resolve the disagreement, record the uncertainty and who would need to investigate it rather than manufacturing a missing fact.",
+    "artifact_fields": [
+      "data_item",
+      "business_purpose",
+      "sensitivity_and_inference",
+      "required_controls",
+      "vendor_question",
+      "owner"
+    ],
+    "source_refs": [
+      "S1 Page 56",
+      "S2 Record 21: ACTIVITY_L02",
+      "S2 Record 40"
+    ],
+    "cautions": []
+  },
+  {
+    "page": 49,
+    "navigation_key": "SLD-L02-18",
+    "title": "Make and defend the decision",
+    "kind": "activity",
+    "purpose": "Maintain the existing six-round activity rhythm and preserve time for synthesis.",
+    "say": "The full activity is thirty minutes. The first three cover the scenario and roles. Then use five minutes to scan the shortcut and risk path, eight to analyze evidence, six to make the gate decision, and five to prepare your report. The final three minutes are for selected sharebacks and synthesis. Keep the decision visible as you work, including the conditions or missing evidence that could change it.",
+    "ask": null,
+    "do": [
+      "Use the existing 3/5/8/6/5/3-minute sequence; do not add these durations to a separate page timer.",
+      "Keep this schedule available during the analysis and decision rounds.",
+      "Use the read-aloud phase cues under Conditional guidance only at the corresponding round boundary.",
+      "Advance to page58 for report preparation after the analysis and gate-decision rounds.",
+      "The source documents at most 27 minutes remaining on entry to this page; do not claim timer behavior is verified."
+    ],
+    "after_response": null,
+    "connect": "When you reach report preparation, reduce your reasoning to a decision, risk, safeguard and evidence question.",
+    "deeper": "The report is stronger when the evidence analysis changes or constrains the decision. If a group finishes early, ask it to test one assumption in its proposed route. Keep the scope to the existing case and preserve the time reserved for preparing and discussing the report.",
+    "artifact_fields": [
+      "boundary_category",
+      "required_controls",
+      "vendor_question",
+      "owner"
+    ],
+    "source_refs": [
+      "S1 Page 57",
+      "S2 Record 21: ACTIVITY_L02",
+      "S5 C02"
+    ],
+    "cautions": [
+      "Shared timer behavior and reset remain unverified. Narration does not establish a working clock."
+    ],
+    "conditional_guidance": [
+      {
+        "condition": "Start of shortcut and risk-path scan round",
+        "say": "Identify the work the proposed AI use makes easier, then trace how its information could move or be reused. Keep the stated task in view.",
+        "do": []
+      },
+      {
+        "condition": "Start of evidence-analysis round",
+        "say": "Separate what the case establishes from what you are assuming. Identify the missing evidence that could change your proposed category or route.",
+        "do": []
+      },
+      {
+        "condition": "Start of gate-decision round",
+        "say": "State the boundary you propose. Include the conditions, prohibited movement and unresolved evidence that define that decision.",
+        "do": []
+      },
+      {
+        "condition": "Start of report-preparation round",
+        "say": "Prepare one sixty-second explanation with four parts: decision, risk, safeguard and evidence. Choose the points that let another reviewer understand your reasoning.",
+        "do": []
+      },
+      {
+        "condition": "Start of final synthesis round",
+        "say": "We will hear selected reports within these final three minutes. Listen for how the decision follows from the risk and the evidence.",
+        "do": []
+      }
+    ]
+  },
+  {
+    "page": 50,
+    "navigation_key": "SLD-L02-18-p02",
+    "title": "Open with the decision and the risk.",
+    "kind": "activity",
+    "purpose": "Prepare a concise decision and causal risk statement.",
+    "say": "Open your report with the boundary you propose for a specific record and purpose. Then explain the consequence that makes that boundary matter. A category by itself leaves the listener to guess your reasoning. Connect the decision to what could be exposed, moved or retained, and state the uncertainty that limits your conclusion. These are the first two parts of the same sixty-second report.",
+    "ask": "How does the risk you identified support the boundary you are proposing?",
+    "do": [
+      "Use the prompt during the existing report-preparation round, not as an additional whole-class discussion.",
+      "Ask a group that needs support to rehearse its first two sentences.",
+      "Move to page59 to complete the report guidance; retain the shared clock."
+    ],
+    "after_response": "Keep the causal connection explicit. The listener should be able to tell which exposure or consequence the proposed boundary is intended to address.",
+    "connect": "Complete the report with the safeguard, its owner and the evidence that supports it or remains missing.",
+    "deeper": "A useful risk statement identifies the information, the path and the possible consequence. The proposed safeguard should respond to that path. If the risk statement changes during preparation, check whether the original boundary still follows from it.",
+    "artifact_fields": [
+      "data_item",
+      "business_purpose",
+      "sensitivity_and_inference",
+      "boundary_category",
+      "transfer_path"
+    ],
+    "source_refs": [
+      "S1 Page 58",
+      "S2 Record 21: ACTIVITY_L02",
+      "S2 Record 40"
+    ],
+    "cautions": []
+  },
+  {
+    "page": 51,
+    "navigation_key": "SLD-L02-18-p03",
+    "title": "Name the safeguard. Show the evidence.",
+    "kind": "activity",
+    "purpose": "Complete the report and guide evidence-focused shareback within the existing synthesis round.",
+    "say": "Finish by naming the safeguard and the role responsible for it. Then state the evidence that supports the proposal, or the specific question that must be resolved next. Keep the status clear: a proposed control still needs verification. Voice or chat is welcome. During the selected reports, listen for the connection between decision, risk, safeguard and evidence, and carry useful questions back into your own record.",
+    "ask": "What evidence would most change your assessment of the proposed safeguard?",
+    "do": [
+      "Keep this page available while groups finish report preparation.",
+      "Begin selected reports only in the final three-minute synthesis round; each report is up to 60 seconds.",
+      "Use one short follow-up only if it fits the shared synthesis time.",
+      "Read after_response as synthesis after the reports, then advance to the closing assignment pages."
+    ],
+    "after_response": "The useful record preserves the reason for the boundary and what remains uncertain. If your group identified a stronger evidence question or a limit in its original proposal, carry that revision into the matrix.",
+    "connect": "Let us close by making the individual and company work explicit.",
+    "deeper": "A safeguard is meaningful when its scope matches the risk and someone is responsible for verifying it. Evidence for a different data item, recipient or copy may leave the relevant risk unresolved. Keep that scope in the report so another reviewer can understand both the proposal and its limits.",
+    "artifact_fields": [
+      "required_controls",
+      "owner",
+      "vendor_question",
+      "boundary_category"
+    ],
+    "source_refs": [
+      "S1 Page 59",
+      "S2 Record 21: ACTIVITY_L02",
+      "S2 Record 40"
+    ],
+    "cautions": []
+  },
+  {
+    "page": 52,
+    "navigation_key": "closing-assignment",
+    "title": "Carry the record into the telemetry matrix",
+    "kind": "Closing · Slide 6 · 1/2",
+    "path_mode": "read_aloud",
+    "say": "Here’s how I’d take something from the group discussion back to your company. Borrow the question you found hardest to answer.\n\nFor example, suppose your group couldn’t tell whether a support technician could download a picture. Your own case might involve a written report instead.\n\nI’d open a sample report and find out what a support account can do with it. If I haven’t checked yet, I can still write a useful entry. “Download permission unknown. Ask the system owner to demonstrate it before we share the report.”"
+  },
+  {
+    "page": 53,
+    "navigation_key": "closing-assignment-2",
+    "title": "Carry the evidence forward.",
+    "kind": "Closing · Slide 6 · 2/2",
+    "path_mode": "read_aloud",
+    "say": "Let’s finish with the question we started with. Does anyone outside the factory need to know that Zone B is occupied?\n\nI’d take that to the person responsible for the warning. If the only person who can act on it is standing beside the machine, we may be able to leave an entire connection out of the design.\n\nIf a remote team takes over the night shift, we’ll have a reason to revisit that choice. Until then, when we draw our system in Lesson Three, we’ll know exactly why one line is missing.\n\nThank you, everyone."
+  }
+]</script>
 </body>
 </html>

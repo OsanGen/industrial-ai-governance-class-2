@@ -1,52 +1,24 @@
 "use strict";
 
-// Consume the instructor link before the deck interprets its slide fragment.
+// Old instructor shortcuts still work. Discard their obsolete secret before
+// the presenter reads the slide fragment. No credential is needed for notes.
 (() => {
-  const accessStorage = "spc.class2.notes.access";
-  const assetVersion = new URL(document.currentScript.src).searchParams.get("v");
-  const release = new URLSearchParams(location.search).get("v");
-  const version = [assetVersion, release].filter(Boolean).join("-");
-  let access = "";
-  let updateNotes;
-  let stored = false;
-  // Earlier releases cached instructor access across all tabs for eight hours.
-  try { localStorage.removeItem("spc.class2.notes.browserAccess"); } catch {}
-  try {
-    // A new public navigation must not inherit its opener's private session.
-    const navigation = performance.getEntriesByType("navigation")[0];
-    if (navigation?.type === "navigate") {
-      sessionStorage.removeItem(accessStorage);
-      sessionStorage.removeItem("spc.class2.notes.session");
-    }
-    access = sessionStorage.getItem(accessStorage) || "";
-    stored = Boolean(access);
-  } catch { /* A private launch still works without browser storage. */ }
-
-  function readPresentationLink() {
+  function cleanLaunch() {
     const url = new URL(location.href);
     const launch = new URLSearchParams(url.hash.slice(1));
-    const compact = /^#present-([\da-f]{64})$/i.exec(url.hash);
-    const incoming = compact?.[1] || launch.get("access");
-    if (incoming === null) return;
+    if (!/^#present-[a-f0-9]{64}$/i.test(url.hash) && !launch.has("access")) return;
     url.hash = launch.get("slide") || "";
     history.replaceState(history.state, "", url);
-    if (!/^[\da-f]{64}$/i.test(incoming)) return;
-    access = incoming;
-    try {
-      sessionStorage.setItem(accessStorage, access);
-      stored = true;
-    } catch { stored = false; }
-    updateNotes?.();
   }
-
-  readPresentationLink();
-  window.addEventListener("hashchange", readPresentationLink);
-  document.addEventListener("DOMContentLoaded", () => {
-    updateNotes = attachNotes(() => stored ? "" : access, version);
-  }, { once: true });
+  cleanLaunch();
+  window.addEventListener("hashchange", cleanLaunch);
+  try { sessionStorage.removeItem("spc.class2.notes.access"); } catch {}
+  try { localStorage.removeItem("spc.class2.notes.browserAccess"); } catch {}
+  const version = new URL(document.currentScript.src).searchParams.get("v");
+  document.addEventListener("DOMContentLoaded", () => attachNotes(version), {once: true});
 })();
 
-function attachNotes(unstoredAccess, version) {
+function attachNotes(version) {
   const tokenKey = "spc.class2.notes.session";
   const deck = document.getElementById("deck");
   const counter = document.getElementById("position-count");
@@ -59,12 +31,16 @@ function attachNotes(unstoredAccess, version) {
   link.id = "spc-speaker-notes-button";
   link.className = "quiet";
   link.textContent = "Speaker Notes";
-  link.title = "Open private speaker notes in a separate tab";
-  link.rel = "opener";
+  link.title = "Open speaker notes in a separate tab";
   link.referrerPolicy = "no-referrer";
 
   let token = "";
-  try { token = sessionStorage.getItem(tokenKey) || ""; }
+  try {
+    // Reconnect after refresh. A new deck tab gets a separate sync channel.
+    if (performance.getEntriesByType("navigation")[0]?.type !== "navigate") {
+      token = sessionStorage.getItem(tokenKey) || "";
+    }
+  }
   catch { /* The current tab can still open the companion without storage. */ }
   if (!token) {
     token = Array.from(crypto.getRandomValues(new Uint8Array(24)), byte => byte.toString(16).padStart(2, "0")).join("");
@@ -73,23 +49,12 @@ function attachNotes(unstoredAccess, version) {
   }
   link.target = "spc-class-2-notes-v005-" + token;
   const notesUrl = new URL("speaker-notes.html", location.href);
-  notesUrl.searchParams.set("v", "read5-" + version);
+  notesUrl.searchParams.set("v", "public5-" + version);
   notesUrl.searchParams.set("session", token);
   let channel = null;
   try {
     if (typeof BroadcastChannel === "function") channel = new BroadcastChannel("spc.class2.notes.v005." + token);
   } catch { /* No channel. Keep manual private reading available. */ }
-
-  // Normally the new tab receives a copy of sessionStorage. Keep credentials
-  // out of the link, including Copy Link and the browser's hover preview.
-  link.addEventListener("click", event => {
-    const access = unstoredAccess();
-    if (!access) return;
-    event.preventDefault();
-    const fallback = new URL(link.href);
-    fallback.hash = new URLSearchParams({access}).toString();
-    window.open(fallback.href, link.target);
-  });
 
   function syncCurrent() {
     const position = /^(\d+)\s*\/\s*(\d+)$/.exec(counter.textContent.trim());

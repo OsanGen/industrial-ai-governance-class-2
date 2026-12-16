@@ -28,13 +28,11 @@ Slides 1, 2, 6, 14 and 17 present their text without an entry transition. Other 
 
 ## Speaker Notes
 
-Open the private instructor link and click **Speaker Notes**. On a phone, choose **Tools → Speaker Notes**. Look for **Synced to presentation** in the second tab. Share only the presentation tab with the class. Read each slide aloud first, then read its private script and advance. V5 displays **Script unavailable** if the private file cannot be verified. Retry from the instructor link or select **Open private V5 Markdown**. Only the matching slide backup is accepted. It stays in this tab and covers the 43 slide screens. The original instructor session includes the other ten.
+Open the live presentation and click **Speaker Notes**. On phones, use **Tools → Speaker Notes**. The second tab opens at the current slide and follows **Next** and **Previous**. Share the presentation tab when teaching. Anyone with the link can read all 53 notes, including the demo and activity answers.
 
-Use **Next** and **Previous** in the presentation. The second tab follows the current stop, including the two closing visits. It opens each script at the top. Stops 01–38, 44–46 and 52–53 show only the spoken script, position and connection status. The five factory pages and five activity pages retain their original presenter guidance. If the presentation disconnects, a manual slide menu appears.
+Read each slide aloud, then read the V5 script. The 43 scripts cover 01–38, 44–46 and 52–53. The five factory pages and five activity pages retain their presenter guidance. The [standalone reader](speaker-notes.html) has manual navigation when disconnected.
 
-The instructor link carries a key in the URL fragment. The browser removes it from the address bar. The presentation and its notes tab keep access in their own session storage. The hosted file is encrypted. The synchronization channel carries only navigation state.
-
-Keep the instructor link, key, and unencrypted files outside the checkout. For revisions, merge the scripts into the existing encrypted archive with the Class 2 notes package and the existing key. Preserve both opening records, the ten demo and activity records and the two distinct closing scripts. Run `node qa/check-notes.cjs BASE_URL KEY_FILE PRIVATE_SLIDE_NOTES_JSON chromium` and repeat with `webkit` to verify the instructor and public views.
+The reader loads its 53 records directly from the JSON block in `speaker-notes.html`. The legacy encrypted archive and instructor links are no longer required. Keep any legacy credentials out of the published files. Test with `node qa/check-notes.cjs BASE_URL chromium` and repeat with `webkit`.
 
 ## What Leaves the Factory?
 
