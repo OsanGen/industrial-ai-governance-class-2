@@ -8,46 +8,30 @@
     <p class="opening-subtitle">What would you let<br> leave this factory?</p>
   </div>
   <figure class="opening-stage" aria-label="A camera sees a worker at the Meridian inspection cell. Both the raw video and a proposed occupancy alert stop at the factory boundary.">
-    <div class="inspection-bay">
-      <img class="opening-machine" data-shared="opening-inspection" src="assets/opening/osan-inspection.webp" width="1536" height="1024" alt="A technician at a robotic inspection cell under a camera">
-      <svg class="camera-view" viewBox="0 0 1536 1024" aria-hidden="true">
-        <defs>
-          <path id="op-brackets" d="M1246 219H1188V277M1352 219H1410V277M1188 803V861H1246M1352 861H1410V803"/>
-          <clipPath id="op-glass"><path d="M538 166L973 129V546L538 588Z"/></clipPath>
-        </defs>
-        <g clip-path="url(#op-glass)">
-          <path class="glass-sweep" d="M418 615L593 110H703L528 615ZM547 615L722 110H746L571 615Z" fill="#fff"/>
-        </g>
-        <g class="camera-beam">
-          <path d="M1262 110L1188 219H1410Z" fill="#DCEFFD" fill-opacity=".8"/>
-          <path d="M1188 219L1262 110L1410 219" fill="none" stroke="#235C7A" stroke-width="3" stroke-dasharray="10 9"/>
-          <circle cx="1262" cy="110" r="12" fill="#DCEFFD" stroke="#235C7A" stroke-width="4"/>
-        </g>
-        <g class="camera-focus" stroke-linejoin="round" fill="none">
-          <use href="#op-brackets" stroke="#fff" stroke-width="15"/>
-          <use href="#op-brackets" stroke="#235C7A" stroke-width="7"/>
-          <g class="camera-scan">
-            <path d="M1188 224H1410" stroke="#fff" stroke-width="11"/>
-            <path d="M1188 224H1410" stroke="#235C7A" stroke-width="5"/>
-          </g>
-        </g>
-      </svg>
+    <div class="opening-machine" data-shared="opening-inspection">
+      <img src="assets/opening/factory/still.webp" width="1600" height="1376" alt="A robot inspects a steel gear while the camera frames the technician. A stack of video frames and a single occupancy event meet a locked gate.">
+      <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <video muted playsinline disablepictureinpicture preload="none" loop aria-hidden="true"></video>
     </div>
     <figcaption class="transfer">
-      <div class="transfer-records">
-        <div class="transfer-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="2"/><path d="M15.5 10L22 6.5V17.5L15.5 14"/></svg>
-          <span class="opening-callout">Raw video</span><i aria-hidden="true"></i>
-        </div>
-        <div class="transfer-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M7 17C7 12 17 12 17 17"/><circle cx="12" cy="9" r="2.8"/></svg>
-          <span class="opening-callout">Zone B occupied</span><i aria-hidden="true"></i>
-        </div>
-      </div>
-      <div class="transfer-stop">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5M12 15v2"/></svg>
-        <span class="opening-callout">Transfer held</span>
-      </div>
+      <span class="opening-callout raw-record">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="2"/><path d="M15.5 10L22 6.5V17.5L15.5 14"/></svg>
+        Raw video
+      </span>
+      <span class="opening-callout zone-event">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M7 17C7 12 17 12 17 17"/><circle cx="12" cy="9" r="2.8"/></svg>
+        Zone B occupied
+      </span>
+      <span class="opening-callout transfer-held">Transfer held</span>
     </figcaption>
   </figure>
+  <div class="factory-controls" hidden>
+    <button type="button" aria-label="Pause factory animation" title="Pause factory animation">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M8 5v14M16 5v14"/><path class="play-mark" d="M6 4v16l13-8z"/></svg>
+    </button>
+    <button type="button" aria-label="Replay factory introduction" title="Replay factory introduction">
+      <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+    </button>
+  </div>
+  <script defer src="assets/opening/factory/play.js"></script>
 </article>
