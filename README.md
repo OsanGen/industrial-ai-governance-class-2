@@ -28,9 +28,13 @@ Slides 1, 2, 6, 14 and 17 present their text without an entry transition. Other 
 
 ## Speaker Notes
 
-Open the private instructor link, then click **Speaker Notes**. On a phone, open **Tools → Speaker Notes**. The hosted viewer opens at the current slide in a second tab and follows Next, Previous, slide jumps and the closing reminders. Its slide menu is available in manual mode. Use the ordinary presentation URL for the class.
+Open the private instructor link and click **Speaker Notes**. On a phone, choose **Tools → Speaker Notes**. Look for **Synced to presentation** in the second tab. Share only the presentation tab with the class. The ordinary presentation URL provides public slide cues.
 
-The instructor link carries the key in its URL fragment. The browser removes the key from the address bar and keeps it for that tab. The hosted notes are encrypted and the tabs share only the current slide key and position. To publish revised scripts, run `node authoring/pack_speaker_notes.cjs <private-notes.json> <private-key-file>` with both inputs stored outside the checkout. Reuse the same key file to keep existing instructor links working.
+Use **Next** and **Previous** in the presentation. The second tab follows the current stop, including the two closing visits. It opens each script at the top. Stops 01–38, 44–46 and 52–53 show only the spoken script, position and connection status. The five factory pages and five activity pages retain their original presenter guidance. If the presentation disconnects, a manual slide menu appears.
+
+The instructor link carries a key in the URL fragment. The browser removes it from the address bar. The presentation and its notes tab keep access in their own session storage. The hosted file is encrypted. The synchronization channel carries only navigation state.
+
+Keep the instructor link, key, and unencrypted files outside the checkout. For revisions, merge the scripts into the existing encrypted archive with the Class 2 notes package and the existing key. Preserve both opening records, the ten demo and activity records and the two distinct closing scripts. Run `node qa/check-notes.cjs BASE_URL KEY_FILE PRIVATE_SLIDE_NOTES_JSON chromium` and repeat with `webkit` to verify the instructor and public views.
 
 ## What Leaves the Factory?
 

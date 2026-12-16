@@ -8,6 +8,19 @@
   const version = [assetVersion, release].filter(Boolean).join("-");
   let access = "";
   let updateNotes;
+  let stored = false;
+  // Earlier releases cached instructor access across all tabs for eight hours.
+  try { localStorage.removeItem("spc.class2.notes.browserAccess"); } catch {}
+  try {
+    // A new public navigation must not inherit its opener's private session.
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (navigation?.type === "navigate") {
+      sessionStorage.removeItem(accessStorage);
+      sessionStorage.removeItem("spc.class2.notes.session");
+    }
+    access = sessionStorage.getItem(accessStorage) || "";
+    stored = Boolean(access);
+  } catch { /* A private launch still works without browser storage. */ }
 
   function readPresentationLink() {
     const url = new URL(location.href);
@@ -19,25 +32,21 @@
     history.replaceState(history.state, "", url);
     if (!/^[\da-f]{64}$/i.test(incoming)) return;
     access = incoming;
-    try { sessionStorage.setItem(accessStorage, access); }
-    catch { /* This deck still holds access in memory. */ }
     try {
-      localStorage.setItem("spc.class2.notes.browserAccess", JSON.stringify({key: access, until: Date.now() + 8 * 60 * 60_000}));
-    } catch { /* The viewer can still read the link. */ }
+      sessionStorage.setItem(accessStorage, access);
+      stored = true;
+    } catch { stored = false; }
     updateNotes?.();
   }
 
-  try {
-    access = sessionStorage.getItem(accessStorage) || "";
-  } catch { /* The opened instructor link still works for this tab. */ }
   readPresentationLink();
   window.addEventListener("hashchange", readPresentationLink);
   document.addEventListener("DOMContentLoaded", () => {
-    updateNotes = attachNotes(() => access, version);
+    updateNotes = attachNotes(() => stored ? "" : access, version);
   }, { once: true });
 })();
 
-function attachNotes(getAccess, version) {
+function attachNotes(unstoredAccess, version) {
   const tokenKey = "spc.class2.notes.session";
   const deck = document.getElementById("deck");
   const counter = document.getElementById("position-count");
@@ -68,6 +77,17 @@ function attachNotes(getAccess, version) {
   notesUrl.searchParams.set("session", token);
   const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("spc.class2.notes." + token) : null;
 
+  // Normally the new tab receives a copy of sessionStorage. Keep credentials
+  // out of the link, including Copy Link and the browser's hover preview.
+  link.addEventListener("click", event => {
+    const access = unstoredAccess();
+    if (!access) return;
+    event.preventDefault();
+    const fallback = new URL(link.href);
+    fallback.hash = new URLSearchParams({access}).toString();
+    window.open(fallback.href, link.target);
+  });
+
   function syncCurrent() {
     const position = /^(\d+)\s*\/\s*(\d+)$/.exec(counter.textContent.trim());
     if (!position) return;
@@ -76,8 +96,6 @@ function attachNotes(getAccess, version) {
     if (!stop) return;
     notesUrl.searchParams.set("page", String(page));
     notesUrl.searchParams.set("key", stop.id);
-    const access = getAccess();
-    notesUrl.hash = access ? new URLSearchParams({access}).toString() : "";
     link.href = notesUrl.href;
     channel?.postMessage({
       type: "state",

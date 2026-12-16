@@ -7,8 +7,7 @@
   const fragment = new URLSearchParams(location.hash.slice(1));
   for (const [name, value] of fragment) connection.set(name, value);
   const accessStorage = "spc.class2.notes.access";
-  const browserAccessStorage = "spc.class2.notes.browserAccess";
-  const incoming = connection.get("access");
+  const incoming = fragment.get("access");
   let access = incoming || "";
   const session = connection.get("session") || "";
   if (incoming !== null) {
@@ -17,17 +16,19 @@
     url.hash = fragment.toString();
     history.replaceState(history.state, "", url);
   }
-  try { if (!access) access = sessionStorage.getItem(accessStorage) || ""; }
-  catch { /* The presentation link still opens this view. */ }
-  try { if (!access && window.opener?.location.origin === location.origin) access = window.opener.sessionStorage.getItem(accessStorage) || ""; }
-  catch { /* A separate browser window may have its own storage. */ }
-  if (!access) {
+  try { localStorage.removeItem("spc.class2.notes.browserAccess"); } catch {}
+  // Match the requesting presentation. Reusing the named notes tab may
+  // require reading a newly unlocked opener instead of its earlier copy.
+  function sessionAccess(view) {
     try {
-      const remembered = JSON.parse(localStorage.getItem(browserAccessStorage));
-      if (remembered?.until > Date.now()) access = remembered.key;
-      else if (remembered) localStorage.removeItem(browserAccessStorage);
-    } catch { /* The presentation link still works with storage disabled. */ }
+      if (session && view?.location.origin === location.origin &&
+          view.sessionStorage.getItem("spc.class2.notes.session") === session) {
+        return view.sessionStorage.getItem(accessStorage);
+      }
+    } catch { /* No shared storage or the opener has navigated away. */ }
+    return "";
   }
+  if (!access) access = sessionAccess(window.opener) || sessionAccess(window) || "";
   const opening = [
     {navigation_key: "welcome", kind: "Opening", title: "Data Boundaries in Industrial AI",
       say: "What would you let leave this factory? Compare the raw video with the occupancy alert."},
@@ -72,7 +73,17 @@
     }
   };
 
+  const lessonOrder = ["welcome","agenda","SLD-L02-01","SLD-L02-01-p02","SLD-L02-02","SLD-L02-02-p02","SLD-L02-03","SLD-L02-03-p02","SLD-L02-03-p03","SLD-L02-04","SLD-L02-04-p02","SLD-L02-04-p03","SLD-L02-05","SLD-L02-05-p02","SLD-L02-05-p03","SLD-L02-06","SLD-L02-06-p02","SLD-L02-07","SLD-L02-07-p02","SLD-L02-08","SLD-L02-08-p02","SLD-L02-08-p03","SLD-L02-09","SLD-L02-09-p02","SLD-L02-10","SLD-L02-10-p02","SLD-L02-11","SLD-L02-11-p02","SLD-L02-12","SLD-L02-12-p02","SLD-L02-12-p03","SLD-L02-13","SLD-L02-13-p02","SLD-L02-13-p03","SLD-L02-14","SLD-L02-14-p02","SLD-L02-15","SLD-L02-15-p02","VDM-L02-S01","VDM-L02-S02","VDM-L02-S03","VDM-L02-S04","VDM-L02-S05","SLD-L02-16","SLD-L02-16-p02","SLD-L02-16-p03","SLD-L02-17","SLD-L02-17-p02","SLD-L02-18","SLD-L02-18-p02","SLD-L02-18-p03","closing-assignment","closing-assignment-2"];
+  const nonSlideKeys = new Set(["VDM-L02-S01","VDM-L02-S02","VDM-L02-S03","VDM-L02-S04","VDM-L02-S05","SLD-L02-17","SLD-L02-17-p02","SLD-L02-18","SLD-L02-18-p02","SLD-L02-18-p03"]);
+  function setReadAloud(active) {
+    for (const id of ["notes-brand", "notes-footer", "page-kind", "page-title", "say-head"]) {
+      byId(id).hidden = active;
+    }
+    setText("say-head", active ? "" : (usingSlideCues ? "Slide cues" : "Read aloud"));
+  }
+
   function showMessage(title, message) {
+    setReadAloud(false);
     setText("page-title", title);
     setText("page-message", message);
     byId("page-message").hidden = false;
@@ -113,7 +124,13 @@
     setText("page-num", `Page ${state.page} / ${expectedKeys.length}`);
     setText("sync-state", usingSlideCues ? (synced ? "Synced · slide cues" : "Manual slide cues")
       : (synced ? "Synced to presentation" : "Manual notes"));
-    const entry = notesByKey.get(state.navigation_key);
+    const record = notesByKey.get(state.navigation_key);
+    const readAloud = !usingSlideCues && !nonSlideKeys.has(state.navigation_key) && record.path_mode === "read_aloud";
+    setReadAloud(readAloud);
+    // The original renderer clears every field and list on each navigation.
+    // Give it only the spoken text on slides, including both assignment visits.
+    const entry = readAloud ? {say: record.say} : record;
+    setText("page-message", "");
     setText("page-kind", entry.kind);
     setText("page-title", entry.title);
     byId("page-message").hidden = true;
@@ -209,8 +226,8 @@
     return JSON.parse(new TextDecoder().decode(plaintext));
   }
 
-  function start(pages) {
-    notesByKey = new Map([...opening, ...pages].map(page => [page.navigation_key, page]));
+  function start(pages, intro = opening) {
+    notesByKey = new Map([...intro, ...pages].map(page => [page.navigation_key, page]));
     expectedKeys = [...notesByKey.keys()];
     for (const [index, key] of expectedKeys.entries()) {
       const title = notesByKey.get(key).title;
@@ -247,20 +264,26 @@
         throw Error("Invalid or incomplete notes data");
       }
       const pages = lessonPages(data.pages);
-      try { sessionStorage.setItem(accessStorage, access); }
-      catch { /* This tab can still display the notes. */ }
-      if (incoming) {
-        // A presentation link keeps other notes tabs usable during this session.
-        try {
-          localStorage.setItem(browserAccessStorage, JSON.stringify({key: access, until: Date.now() + 8 * 60 * 60_000}));
-        } catch { /* The session can still use the presentation link. */ }
+      const slideIntros = data.slide_opening;
+      if (!Array.isArray(slideIntros) || slideIntros.length !== 2 ||
+          [...slideIntros, ...pages].some((p, i) => p?.navigation_key !== lessonOrder[i] ||
+            (!nonSlideKeys.has(p.navigation_key) &&
+              (p.path_mode !== "read_aloud" || typeof p.say !== "string" || !p.say.trim())))) {
+        throw Error("Opening or slide scripts do not match this release");
       }
-      start(pages);
+      try {
+        if (session) sessionStorage.setItem("spc.class2.notes.session", session);
+        sessionStorage.setItem(accessStorage, access);
+      } catch { /* This tab can still display the notes. */ }
+      start(pages, slideIntros);
     } catch {
       try {
         const cues = lessonPages(await loadSlideCues());
         usingSlideCues = true;
-        setText("say-head", "Slide cues");
+        document.title = "Class 2 | Slide cues";
+        byId("notes-brand").querySelector(".eyebrow").textContent = "CLASS 2";
+        byId("notes-brand").querySelector("h1").textContent = "Slide cues";
+        setText("notes-footer", "These cues follow the public presentation.");
         start(cues);
       } catch {
         setText("sync-state", "Slides unavailable");

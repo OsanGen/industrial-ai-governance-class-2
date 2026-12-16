@@ -152,7 +152,7 @@ Slide 1 · 1/2 · `SLD-L02-01`. [Open live page](https://osangen.github.io/indus
 >
 > Multimodal Data, Edge Telemetry, and Exposure Boundaries
 >
-> Carry forward your use-case scope, authority, GTL route, stop, consequence rationale, owner and unresolved evidence.
+> Keep scope, authority, owner and evidence gaps. Record the consequence and rationale, GTL route and exact stop separately.
 >
 > Multimodal data:
 > Information from more than one form, such as text, images, video or sensor data.
@@ -607,7 +607,7 @@ Slide 6 · 2/2 · `SLD-L02-06-p02`. [Open live page](https://osangen.github.io/i
 >
 > Use the confirmed Lesson 2 assignment instructions for the full template, submission requirements and due date.
 >
-> The opening record supplies evidence; full company artifact completion and review remain explicit.
+> The opening record is Lesson 1 evidence. Track Risk Lane Map completion and review separately.
 >
 > Telemetry triage
 > Scope + authority
@@ -1202,7 +1202,7 @@ Slide 14 · 2/2 · `SLD-L02-14-p02`. [Open live page](https://osangen.github.io/
 >
 > Record the proposed boundary.
 > What controls and evidence support that boundary?
-> Who owns the remaining questions?
+> Who owns each gap and the next check?
 >
 > Record a proposed data-boundary decision: block, restrict or conditionally allow, with scope, owner and evidence.
 >
@@ -1854,7 +1854,7 @@ Slide 16 · 3/3 · `SLD-L02-16-p03`. [Open live page](https://osangen.github.io/
 >
 > What remains unresolved? Access, retention, deletion, support copies, permitted reuse, and accountable ownership.
 >
-> Which evidence would you need before permitting the bounded path?
+> What proof would let this event or count leave? What would keep it on hold?
 >
 > Telemetry triage
 > Access + support copies
@@ -2111,7 +2111,7 @@ This closing stop repeats page 17.
 >
 > Use the confirmed Lesson 2 assignment instructions for the full template, submission requirements and due date.
 >
-> The opening record supplies evidence; full company artifact completion and review remain explicit.
+> The opening record is Lesson 1 evidence. Track Risk Lane Map completion and review separately.
 >
 > Telemetry triage
 > Scope + authority
