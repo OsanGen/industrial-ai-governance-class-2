@@ -31,3 +31,21 @@ footer { padding: 15px 24px; text-align: center; font-size: 12px; color: var(--m
 #notes-navigation button, #notes-navigation select { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
 #notes-navigation button { cursor: pointer; }
 #notes-navigation button:disabled { cursor: default; opacity: .5; }
+
+/* Only the private reader changes. The lesson and its artwork keep their CSS. */
+#recovery { margin: 18px 0; padding: 16px; background: var(--soft); border-radius: 10px; }
+#recovery button { font: inherit; font-weight: 600; border: 1px solid #345875; color: #143958; background: white; border-radius: 7px; padding: 10px 15px; margin: 0 8px 10px 0; cursor: pointer; }
+#recovery #pick { color: white; background: #204e72; }
+#recovery p, #load-hint { font-size: 16px; color: #364b55; }
+#sync-state { max-width: 65%; font-weight: 600; }
+#notes-brand[hidden] + #sync-state { color: #254d6b; max-width: 100%; text-align: left; font-size: 14px; }
+#page-title[hidden] ~ #read-box { margin-top: 10px; }
+#page-title[hidden] ~ #read-box #say { font-size: clamp(19px, min(2.15vw, 3vh), 25px); line-height: 1.45; overflow-wrap: anywhere; }
+#page-message { line-height: 1.6; max-width: 64ch; }
+@media (max-width: 560px) {
+  main { padding: 14px 12px 24px; }
+  .top { padding: 10px 13px; }
+  #read-box { padding: 12px; }
+  #notes-navigation select { order: 3; width: 100%; }
+  #recovery button { width: 100%; }
+}

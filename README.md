@@ -28,7 +28,7 @@ Slides 1, 2, 6, 14 and 17 present their text without an entry transition. Other 
 
 ## Speaker Notes
 
-Open the private instructor link and click **Speaker Notes**. On a phone, choose **Tools → Speaker Notes**. Look for **Synced to presentation** in the second tab. Share only the presentation tab with the class. The ordinary presentation URL provides public slide cues.
+Open the private instructor link and click **Speaker Notes**. On a phone, choose **Tools → Speaker Notes**. Look for **Synced to presentation** in the second tab. Share only the presentation tab with the class. V4 displays **Script unavailable** if the private file cannot be verified. Retry from the instructor link or select **Open private V4 Markdown**. Only the matching slide backup is accepted. It stays in this tab and covers the 43 slide screens. The original instructor session includes the other ten.
 
 Use **Next** and **Previous** in the presentation. The second tab follows the current stop, including the two closing visits. It opens each script at the top. Stops 01–38, 44–46 and 52–53 show only the spoken script, position and connection status. The five factory pages and five activity pages retain their original presenter guidance. If the presentation disconnects, a manual slide menu appears.
 

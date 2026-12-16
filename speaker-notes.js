@@ -29,26 +29,10 @@
     return "";
   }
   if (!access) access = sessionAccess(window.opener) || sessionAccess(window) || "";
-  const opening = [
-    {navigation_key: "welcome", kind: "Opening", title: "Data Boundaries in Industrial AI",
-      say: "What would you let leave this factory? Compare the raw video with the occupancy alert."},
-    {navigation_key: "agenda", kind: "Opening", title: "Agenda",
-      say: "First we’ll draw the data boundary. Then we’ll follow five streams through the factory and defend the minimum data path."}
-  ];
-  const lessonLength = 51;
-  // The original encrypted bundle also contains ten carryover scripts.
-  // Use stable navigation IDs, including the two separate closing visits.
-  function lessonPages(pages) {
-    const lesson = pages.filter(({navigation_key: key}) =>
-      /^(?:SLD-L02-\d{2}(?:-p\d+)?|VDM-L02-S\d{2}|closing-assignment(?:-2)?)$/.test(key));
-    if (lesson.length !== lessonLength || lesson[0].navigation_key !== "SLD-L02-01" ||
-        new Set(lesson.map(page => page.navigation_key)).size !== lessonLength) {
-      throw Error("Incomplete Lesson 2 navigation");
-    }
-    return lesson;
-  }
+  const approved = "a4958ec3ec2756e05b70f37958188168272b8db125d71d37e5775b6630a7d055";
+  const revision = "SPC-Class2-slides-v004";
+  let source = "";
   let notesByKey = null;
-  let usingSlideCues = false;
   let expectedKeys = [];
   let latest = null;
   let lastRendered = "";
@@ -79,7 +63,7 @@
     for (const id of ["notes-brand", "notes-footer", "page-kind", "page-title", "say-head"]) {
       byId(id).hidden = active;
     }
-    setText("say-head", active ? "" : (usingSlideCues ? "Slide cues" : "Read aloud"));
+    setText("say-head", active ? "" : "Read aloud");
   }
 
   function showMessage(title, message) {
@@ -89,22 +73,24 @@
     byId("page-message").hidden = false;
     for (const section of ["read-box", "ask-box", "do-box", "after-box", "connect-box",
       "deeper-box", "branches-box", "sources-box", "cautions-box"]) byId(section).hidden = true;
-    setText("say", "");
+    for (const id of ["say","ask","after","connect","deeper","artifact-fields","page-kind","say-head"]) setText(id, "");
+    for (const id of ["actions","branches","cautions","sources"]) byId(id).replaceChildren();
+    byId("notes-footer").hidden = true;
   }
 
   function render(state, synced = true) {
     if (!notesByKey || !state) return;
     const signature = [state.total, state.page, state.navigation_key].join("/");
-    if (state.total !== expectedKeys.length || expectedKeys[state.page - 1] !== state.navigation_key) {
+    if (state.page < 1 || state.page > expectedKeys.length || state.total !== expectedKeys.length || expectedKeys[state.page - 1] !== state.navigation_key) {
       if (signature === lastRejected) return;
       lastRejected = signature;
       lastRendered = "";
       lastSignal = 0;
       byId("notes-navigation").hidden = false;
-      setText("page-num", `Page ${state.page} / ${state.total}`);
+      setText("page-num", "Page unavailable");
       setText("page-kind", "");
       setText("sync-state", "Deck and notes differ");
-      showMessage("Choose a slide", "Choose a slide above to read its notes manually.");
+      showMessage("Slide mismatch", "Automatic reading paused. Check the deck version or select the correct page manually.");
       return;
     }
     if (synced) {
@@ -122,10 +108,17 @@
     document.querySelectorAll("main details").forEach(section => { section.open = false; });
     window.scrollTo(0, 0);
     setText("page-num", `Page ${state.page} / ${expectedKeys.length}`);
-    setText("sync-state", usingSlideCues ? (synced ? "Synced · slide cues" : "Manual slide cues")
-      : (synced ? "Synced to presentation" : "Manual notes"));
+    const status = synced ? "Synced to presentation" : "Manual notes";
     const record = notesByKey.get(state.navigation_key);
-    const readAloud = !usingSlideCues && !nonSlideKeys.has(state.navigation_key) && record.path_mode === "read_aloud";
+    if (!record || (nonSlideKeys.has(state.navigation_key) && source !== "private")) {
+      setText("sync-state", "Outside slide scripts");
+      const demo = state.page < 44;
+      showMessage(demo ? "Factory walkthrough" : "Group activity",
+        "This slide-only copy resumes on page " + (demo ? "44" : "52") + ". Use the original instructor session for this section.");
+      return;
+    }
+    setText("sync-state", source === "private" ? status : status + (source === "local" ? " · local copy" : " · preview"));
+    const readAloud = !nonSlideKeys.has(state.navigation_key);
     setReadAloud(readAloud);
     // The original renderer clears every field and list on each navigation.
     // Give it only the spoken text on slides, including both assignment visits.
@@ -172,12 +165,20 @@
     }
   }
 
-  const channel = /^[\da-f]{48}$/i.test(session) && typeof BroadcastChannel === "function"
-    ? new BroadcastChannel("spc.class2.notes." + session) : null;
+  let channel = null;
+  try {
+    if (/^[\da-f]{48}$/i.test(session) && typeof BroadcastChannel === "function") {
+      channel = new BroadcastChannel("spc.class2.notes.v004." + session);
+    }
+  } catch { /* The verified copy is still available with manual navigation. */ }
   channel?.addEventListener("message", event => {
     const data = event.data;
     if (!data || data.type !== "state") return;
-    if (!Number.isInteger(data.page) || !Number.isInteger(data.total) || typeof data.navigation_key !== "string") return;
+    if (!Number.isInteger(data.page) || !Number.isInteger(data.total) || typeof data.navigation_key !== "string") {
+      latest = {page: 0, total: 0, navigation_key: ""};
+      render(latest);
+      return;
+    }
     latest = data;
     render(data);
   });
@@ -189,6 +190,11 @@
 
   function showLinkedSlide() {
     const index = expectedKeys.indexOf(connection.get("key"));
+    const hint = connection.get("page");
+    if ((connection.has("key") && index < 0) || (hint && Number(hint) !== index+1)) {
+      render({page:0,total:0,navigation_key:""},false);
+      return;
+    }
     manual(index < 0 ? currentIndex : index);
   }
 
@@ -201,7 +207,7 @@
       lastSignal = 0;
       manual();
     }
-    channel?.postMessage({type: "ready"});
+    try { channel?.postMessage({type: "ready"}); } catch { channel = null; lastSignal = 0; manual(); }
   };
   window.addEventListener("pageshow", hello);
   window.addEventListener("hashchange", () => {
@@ -210,89 +216,154 @@
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) hello(); });
 
-  async function unlock() {
-    const url = new URL("speaker-notes.enc", location.href);
-    if (connection.has("v")) url.searchParams.set("v", connection.get("v"));
-    const response = await fetch(url, {cache: "no-store"});
-    if (!response.ok) throw Error("The hosted notes could not be loaded.");
-    const encrypted = new Uint8Array(await response.arrayBuffer());
-    const bytes = Uint8Array.from(access.match(/../g), pair => parseInt(pair, 16));
-    const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
-    const plaintext = await crypto.subtle.decrypt({
-      name: "AES-GCM",
-      iv: encrypted.subarray(0, 12),
-      additionalData: new TextEncoder().encode("SPC Class 2 speaker notes v1")
-    }, key, encrypted.subarray(12));
-    return JSON.parse(new TextDecoder().decode(plaintext));
+  // Only an exact, versioned script may populate the reader. Never read deck copy.
+  const itemPages = lessonOrder.flatMap((id,i) => nonSlideKeys.has(id) ? [] : [i+1]);
+  const number = n => String(n).padStart(2,"0");
+  const recovery = byId("recovery");
+  const picker = byId("backup");
+  const instructions = {
+    access: "Open the private instructor link in this browser, then choose Speaker Notes in that presentation. You can also select the private V4 Markdown below.",
+    network: "The encrypted file could not be loaded. Check your connection and retry, or select your private V4 Markdown.",
+    unlock: "This instructor session could not unlock the notes. Reopen the correct private presentation link or use your V4 Markdown.",
+    revision: "These notes do not match the V4 deck. Reopen the current instructor release, or select the matching private V4 Markdown.",
+    file: "That file does not match the complete V4 reading copy. Select the original, unedited V4 Markdown.",
+    browser: "This tab cannot verify the script. Open the presentation over HTTPS or the local launcher. The Markdown can also be read separately."
+  };
+  let attempt = 0;
+
+  async function checksum(text) {
+    if (!globalThis.crypto?.subtle) throw Error("browser");
+    const bytes = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,"0")).join("");
   }
 
-  function start(pages, intro = opening) {
-    notesByKey = new Map([...intro, ...pages].map(page => [page.navigation_key, page]));
-    expectedKeys = [...notesByKey.keys()];
-    for (const [index, key] of expectedKeys.entries()) {
-      const title = notesByKey.get(key).title;
-      jump.append(new Option(`${index + 1} · ${title}`, String(index)));
+  function markdown(records) {
+    return itemPages.map(n => "## " + number(n) + "\n\n" + records[n-1].say).join("\n\n") + "\n";
+  }
+
+  async function validate(data) {
+    const arr = data?.pages;
+    const intro = data?.slide_opening;
+    if (data?.slide_revision !== revision || !Array.isArray(arr) || ![51,61].includes(arr.length) ||
+        !Array.isArray(intro) || intro.length !== 2 ||
+        !arr.every((p,i) => p?.page === i+1 && typeof p.navigation_key === "string" && typeof p.say === "string" && p.say.trim()) ||
+        new Set(arr.map(p => p.navigation_key)).size !== arr.length ||
+        (arr.length === 61 && !arr.slice(0,10).every(p => p.navigation_key.startsWith("SPC-L01-CARRY-")))) throw Error("revision");
+    const records = [...intro, ...arr.slice(-51)];
+    if (records.some((p,i) => p?.navigation_key !== lessonOrder[i] ||
+      (!nonSlideKeys.has(p.navigation_key) && (p.path_mode !== "read_aloud" || typeof p.say !== "string" || !p.say.trim())))) {
+      throw Error("revision");
     }
+    if (await checksum(markdown(records)) !== approved) throw Error("revision");
+    return records;
+  }
+
+  async function unlock() {
+    if (!/^[\da-f]{64}$/i.test(access)) throw Error("access");
+    if (!globalThis.crypto?.subtle) throw Error("browser");
+    const url = new URL("speaker-notes.enc", location.href);
+    url.searchParams.set("v", "read4-" + approved.slice(0,12));
+    const request = new AbortController();
+    const timer = setTimeout(() => request.abort(), 10000);
+    let encrypted;
+    try {
+      const response = await fetch(url, {cache:"no-store", redirect:"error", signal:request.signal});
+      if (!response.ok) throw Error();
+      encrypted = new Uint8Array(await response.arrayBuffer());
+    } catch { throw Error("network"); }
+    finally { clearTimeout(timer); }
+    let data;
+    try {
+      const bytes = Uint8Array.from(access.match(/../g), pair => parseInt(pair,16));
+      const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
+      const body = await crypto.subtle.decrypt({
+        name:"AES-GCM", iv:encrypted.subarray(0,12),
+        additionalData:new TextEncoder().encode("SPC Class 2 speaker notes v1")
+      }, key, encrypted.subarray(12));
+      data = JSON.parse(new TextDecoder().decode(body));
+    } catch { throw Error("unlock"); }
+    const records = await validate(data);
+    return {records, kind: data.preview === true ? "preview" : "private"};
+  }
+
+  async function importCopy(file) {
+    if (!file || file.size > 131072) throw Error("file");
+    const text = (await file.text()).replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
+    if (await checksum(text) !== approved) throw Error("file");
+    const parts = text.trimEnd().split(/\n\n(?=## \d\d\n\n)/);
+    if (parts.length !== itemPages.length) throw Error("file");
+    const records = lessonOrder.map((navigation_key,i) => {
+      const n = i+1;
+      const header = "## " + number(n) + "\n\n";
+      if (nonSlideKeys.has(navigation_key)) return {navigation_key, title:n<44 ? "Walkthrough" : "Activity"};
+      const block = parts[itemPages.indexOf(n)];
+      if (!block?.startsWith(header)) throw Error("file");
+      return {navigation_key, path_mode:"read_aloud", say:block.slice(header.length), title:"Slide " + number(n)};
+    });
+    if (markdown(records) !== text) throw Error("file");
+    return {records, kind:"local"};
+  }
+
+  function block(code) {
+    notesByKey = null;
+    source = "";
+    expectedKeys = [];
+    lastRendered = lastRejected = "";
+    lastSignal = 0;
+    jump.replaceChildren();
+    byId("load-hint").hidden = true;
+    byId("notes-navigation").hidden = true;
+    setText("page-num", "");
+    setText("sync-state", "Script unavailable");
+    showMessage("Private script unavailable", instructions[code] || instructions.revision);
+    recovery.hidden = false;
+  }
+
+  function start(records, kind) {
+    source = kind;
+    notesByKey = new Map(records.map(p => [p.navigation_key,p]));
+    expectedKeys = lessonOrder.slice();
+    jump.replaceChildren();
+    for (const [i,key] of expectedKeys.entries()) {
+      jump.append(new Option(number(i+1) + " · " + (notesByKey.get(key).title || "Page"), String(i)));
+    }
+    lastRendered = lastRejected = "";
+    lastSignal = 0;
+    byId("load-hint").hidden = true;
+    recovery.hidden = true;
     if (latest) render(latest);
     else showLinkedSlide();
     hello();
   }
 
-  async function loadSlideCues() {
-    const url = new URL("./", location.href);
-    if (connection.has("v")) url.searchParams.set("v", connection.get("v"));
-    const response = await fetch(url, {cache: "no-store"});
-    if (!response.ok) throw Error("Slides unavailable");
-    const presentation = new DOMParser().parseFromString(await response.text(), "text/html");
-    const stops = [...presentation.querySelectorAll("#deck > article"), ...presentation.querySelectorAll("#deck .closing-anchor")];
-    return stops.map(stop => {
-      const slide = stop.closest("article");
-      const body = slide.querySelector(".story-body") || slide;
-      const copied = Array.from(body.querySelectorAll("p, li, td"), node => node.textContent.trim());
-      const title = slide.querySelector("h1").textContent;
-      return {navigation_key: stop.id, title, kind: "Slide cues", say: [...new Set(copied.filter(Boolean))].join("\n\n") || title};
-    });
-  }
-
-  async function loadNotes() {
+  async function load(file) {
+    const token = ++attempt;
     try {
-      if (!/^[\da-f]{64}$/i.test(access)) throw Error("No script access in this browser");
-      const data = await unlock();
-      if (!Array.isArray(data.pages) || ![61, lessonLength].includes(data.pages.length) ||
-          data.pages.some((p, i) => p.page !== i + 1 || !p.navigation_key || typeof p.say !== "string" || !p.say.trim()) ||
-          new Set(data.pages.map(page => page.navigation_key)).size !== data.pages.length) {
-        throw Error("Invalid or incomplete notes data");
+      if (!file) access = incoming || sessionAccess(window.opener) || sessionAccess(window) || access;
+      const result = file ? await importCopy(file) : await unlock();
+      if (token !== attempt) return;
+      if (result.kind !== "local") {
+        try {
+          if (session) sessionStorage.setItem("spc.class2.notes.session", session);
+          sessionStorage.setItem(accessStorage, access);
+        } catch { /* Reading can continue in this tab. */ }
       }
-      const pages = lessonPages(data.pages);
-      const slideIntros = data.slide_opening;
-      if (!Array.isArray(slideIntros) || slideIntros.length !== 2 ||
-          [...slideIntros, ...pages].some((p, i) => p?.navigation_key !== lessonOrder[i] ||
-            (!nonSlideKeys.has(p.navigation_key) &&
-              (p.path_mode !== "read_aloud" || typeof p.say !== "string" || !p.say.trim())))) {
-        throw Error("Opening or slide scripts do not match this release");
-      }
-      try {
-        if (session) sessionStorage.setItem("spc.class2.notes.session", session);
-        sessionStorage.setItem(accessStorage, access);
-      } catch { /* This tab can still display the notes. */ }
-      start(pages, slideIntros);
-    } catch {
-      try {
-        const cues = lessonPages(await loadSlideCues());
-        usingSlideCues = true;
-        document.title = "Class 2 | Slide cues";
-        byId("notes-brand").querySelector(".eyebrow").textContent = "CLASS 2";
-        byId("notes-brand").querySelector("h1").textContent = "Slide cues";
-        setText("notes-footer", "These cues follow the public presentation.");
-        start(cues);
-      } catch {
-        setText("sync-state", "Slides unavailable");
-        showMessage("Speaker Notes", "The presentation could not load. Refresh this tab to try again.");
-      }
+      start(result.records, result.kind);
+    } catch (err) {
+      if (token !== attempt) return;
+      const code = err?.message;
+      block(Object.prototype.hasOwnProperty.call(instructions, code) ? code : (file ? "file" : "revision"));
     }
   }
-  loadNotes();
 
-  // Recover when the presenter tab refreshes but this notes tab remains open.
+  byId("retry").addEventListener("click", () => load());
+  byId("pick").addEventListener("click", () => picker.click());
+  picker.addEventListener("change", () => {
+    const file = picker.files?.[0];
+    picker.value = "";
+    if (file) load(file);
+  });
+  load();
   if (channel) setInterval(hello, 3000);
 })();
