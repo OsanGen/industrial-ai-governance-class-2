@@ -201,7 +201,7 @@ async function run() {
   }
 }
 
-run().then(() => console.log("PASS V4 "+mode+" · 53 stops both ways, 43 scripts, reload, reopen, public isolation, missing file, wrong key and local recovery"))
+run().then(() => console.log("PASS V5 "+mode+" · 53 stops both ways, 43 scripts, reload, reopen, public isolation, missing file, wrong key and local recovery"))
   .catch(() => {
     console.error("FAIL " + stage);
     process.exitCode = 1;

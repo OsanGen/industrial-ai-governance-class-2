@@ -29,8 +29,8 @@
     return "";
   }
   if (!access) access = sessionAccess(window.opener) || sessionAccess(window) || "";
-  const approved = "a4958ec3ec2756e05b70f37958188168272b8db125d71d37e5775b6630a7d055";
-  const revision = "SPC-Class2-slides-v004";
+  const approved = "c9cd331f2a59c198794651c14139d49f7fded0becafdf58e1f94c98c44ae5bec";
+  const revision = "SPC-Class2-slides-v005";
   let source = "";
   let notesByKey = null;
   let expectedKeys = [];
@@ -168,7 +168,7 @@
   let channel = null;
   try {
     if (/^[\da-f]{48}$/i.test(session) && typeof BroadcastChannel === "function") {
-      channel = new BroadcastChannel("spc.class2.notes.v004." + session);
+      channel = new BroadcastChannel("spc.class2.notes.v005." + session);
     }
   } catch { /* The verified copy is still available with manual navigation. */ }
   channel?.addEventListener("message", event => {
@@ -222,11 +222,11 @@
   const recovery = byId("recovery");
   const picker = byId("backup");
   const instructions = {
-    access: "Open the private instructor link in this browser, then choose Speaker Notes in that presentation. You can also select the private V4 Markdown below.",
-    network: "The encrypted file could not be loaded. Check your connection and retry, or select your private V4 Markdown.",
-    unlock: "This instructor session could not unlock the notes. Reopen the correct private presentation link or use your V4 Markdown.",
-    revision: "These notes do not match the V4 deck. Reopen the current instructor release, or select the matching private V4 Markdown.",
-    file: "That file does not match the complete V4 reading copy. Select the original, unedited V4 Markdown.",
+    access: "Open the private instructor link in this browser, then choose Speaker Notes in that presentation. You can also select the private V5 Markdown below.",
+    network: "The encrypted file could not be loaded. Check your connection and retry, or select your private V5 Markdown.",
+    unlock: "This instructor session could not unlock the notes. Reopen the correct private presentation link or use your V5 Markdown.",
+    revision: "These notes do not match the V5 deck. Reopen the current instructor release, or select the matching private V5 Markdown.",
+    file: "That file does not match the complete V5 reading copy. Select the original, unedited V5 Markdown.",
     browser: "This tab cannot verify the script. Open the presentation over HTTPS or the local launcher. The Markdown can also be read separately."
   };
   let attempt = 0;
@@ -263,7 +263,7 @@
     if (!/^[\da-f]{64}$/i.test(access)) throw Error("access");
     if (!globalThis.crypto?.subtle) throw Error("browser");
     const url = new URL("speaker-notes.enc", location.href);
-    url.searchParams.set("v", "read4-" + approved.slice(0,12));
+    url.searchParams.set("v", "read5-" + approved.slice(0,12));
     const request = new AbortController();
     const timer = setTimeout(() => request.abort(), 10000);
     let encrypted;

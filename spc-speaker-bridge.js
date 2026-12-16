@@ -71,13 +71,13 @@ function attachNotes(unstoredAccess, version) {
     try { sessionStorage.setItem(tokenKey, token); }
     catch { /* The token stays available in this tab for its current session. */ }
   }
-  link.target = "spc-class-2-notes-v004-" + token;
+  link.target = "spc-class-2-notes-v005-" + token;
   const notesUrl = new URL("speaker-notes.html", location.href);
-  notesUrl.searchParams.set("v", "read4-" + version);
+  notesUrl.searchParams.set("v", "read5-" + version);
   notesUrl.searchParams.set("session", token);
   let channel = null;
   try {
-    if (typeof BroadcastChannel === "function") channel = new BroadcastChannel("spc.class2.notes.v004." + token);
+    if (typeof BroadcastChannel === "function") channel = new BroadcastChannel("spc.class2.notes.v005." + token);
   } catch { /* No channel. Keep manual private reading available. */ }
 
   // Normally the new tab receives a copy of sessionStorage. Keep credentials
